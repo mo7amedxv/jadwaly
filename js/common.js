@@ -46,8 +46,8 @@
           ${saving > 0 ? `<p class="pcard-save">وفّري ${fmt.format(saving)} ج.م عن شراء الباقتين لوحدهم</p>` : ""}
           <div class="pcard-footer">
             <p class="pcard-price">
-              <span class="amount">${fmt.format(p.price)}</span>
-              <span class="currency">ج.م</span>
+              ${p.price ? `<span class="amount">${fmt.format(p.price)}</span>
+              <span class="currency">ج.م</span>` : `<span class="amount">مجاني</span>`}
               ${p.was ? `<s class="pcard-was">${fmt.format(p.was)}</s>` : ""}
             </p>
             <a href="${esc(href)}" class="pcard-btn">${label}</a>

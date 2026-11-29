@@ -13,14 +13,14 @@
       <h3 id="pt">منتج جديد</h3><input type="hidden" id="p-id">
       <div class="grid2">
         <div><label>النوع</label><select id="p-type"><option value="pdf">ملف PDF</option><option value="course">كورس</option></select></div>
-        <div><label>الاسم</label><input id="p-name"></div>
-        <div><label>السعر (ج.م)</label><input id="p-price" type="number" min="0"></div>
+        <div><label>الاسم *</label><input id="p-name"></div>
+        <div><label>السعر (ج.م) — اختياري، فاضي = مجاني</label><input id="p-price" type="number" min="0"></div>
         <div><label>السعر قبل الخصم (اختياري)</label><input id="p-was" type="number" min="0"></div>
         <div><label>شارة (اختياري)</label><input id="p-badge"></div>
         <div><label>الترتيب</label><input id="p-sort" type="number" value="0"></div>
       </div>
-      <label>الوصف</label><textarea id="p-desc" rows="3"></textarea>
-      <label>رابط الصورة أو ارفعي صورة</label>
+      <label>الوصف *</label><textarea id="p-desc" rows="3"></textarea>
+      <label>الصورة * (رابط أو ارفعي صورة)</label>
       <input id="p-img" dir="ltr" placeholder="imgs/pdf1.avif أو https://..."><input id="p-file" type="file" accept="image/*" style="margin-top:6px">
       <label>رابط التحميل / الدخول (بيظهر للعميلة بعد التأكيد بس)</label><input id="p-url" dir="ltr" placeholder="https://drive.google.com/...">
       <p><label style="display:inline"><input type="checkbox" id="p-featured">مميز</label> &nbsp; <label style="display:inline"><input type="checkbox" id="p-active" checked>ظاهر في الموقع</label></p>
@@ -92,8 +92,9 @@ $("plist").onclick = (e) => { const id = e.target.dataset.edit; if (id) { fillFo
 $("pf").onsubmit = async (e) => {
   e.preventDefault();
   const msg = $("pmsg"); msg.className = "msg err";
-  const name = $("p-name").value.trim(), price = parseFloat($("p-price").value);
-  if (!name || isNaN(price)) return (msg.textContent = "الاسم والسعر مطلوبين.");
+  const name = $("p-name").value.trim(), desc = $("p-desc").value.trim(), price = parseFloat($("p-price").value) || 0;
+  if (!name || !desc) return (msg.textContent = "الاسم والوصف مطلوبين.");
+  if (!$("p-img").value.trim() && !$("p-file").files[0]) return (msg.textContent = "الصورة مطلوبة: حطي رابط أو ارفعي صورة.");
   const url = $("p-url").value.trim();
   if (url && !/^https?:\/\//i.test(url)) return (msg.textContent = "رابط التحميل لازم يبدأ بـ https://");
   $("psave").disabled = true;
@@ -104,7 +105,7 @@ $("pf").onsubmit = async (e) => {
     if (up.error) { $("psave").disabled = false; return (msg.textContent = "رفع الصورة فشل."); }
     img = sb.storage.from("product-images").getPublicUrl(path).data.publicUrl;
   }
-  const row = { type: $("p-type").value, name, description: $("p-desc").value.trim(), price, was_price: parseFloat($("p-was").value) || null,
+  const row = { type: $("p-type").value, name, description: desc, price, was_price: parseFloat($("p-was").value) || null,
     badge: $("p-badge").value.trim() || null, featured: $("p-featured").checked, active: $("p-active").checked,
     sort_order: parseInt($("p-sort").value) || 0, image_url: img || null };
   let id = $("p-id").value;

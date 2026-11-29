@@ -24,7 +24,8 @@ async function loadOrders(user) {
     const name = o.products ? o.products.name : "";
     const code = o.id.slice(0, 8);
     let extra = "";
-    if (o.status === "pending") extra = `<div class="note">حوّلي <b>${J.fmt.format(o.price)} ج.م</b> فودافون كاش على <b dir="ltr">${esc(J.C.PAY_NUMBER)}</b>، وابعتي صورة التحويل واكتبي رقم الطلب <b dir="ltr">${code}</b> على <a href="${esc(J.wa("السلام عليكم، حوّلت مبلغ طلب رقم " + code + " (" + name + ")"))}" target="_blank" rel="noopener">واتساب</a>.</div>`;
+    if (o.status === "pending" && !+o.price) extra = `<div class="note">طلبك اتسجّل، وهنأكده قريب.</div>`;
+    else if (o.status === "pending") extra = `<div class="note">حوّلي <b>${J.fmt.format(o.price)} ج.م</b> فودافون كاش على <b dir="ltr">${esc(J.C.PAY_NUMBER)}</b>، وابعتي صورة التحويل واكتبي رقم الطلب <b dir="ltr">${code}</b> على <a href="${esc(J.wa("السلام عليكم، حوّلت مبلغ طلب رقم " + code + " (" + name + ")"))}" target="_blank" rel="noopener">واتساب</a>.</div>`;
     if (o.status === "confirmed") extra = `<button class="btn sm" data-open="${esc(o.product_id)}">فتح / تحميل</button>`;
     return `<div class="row"><div><b>${esc(name)}</b><br><span class="tag ${o.status}">${label[o.status]}</span> <small>#${code}</small></div>${extra}</div>`;
   }).join("");
