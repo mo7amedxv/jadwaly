@@ -6,6 +6,7 @@ async function renderProducts() {
   const J = window.Jadwaly;
   const pdfGrid = document.getElementById("pdf-grid");
   const courseGrid = document.getElementById("courses-grid");
+  const schoolGrid = document.getElementById("school-grid");
   if (!J || !pdfGrid || !courseGrid) return;
 
   if (J.configured) {
@@ -15,6 +16,7 @@ async function renderProducts() {
       );
     pdfGrid.innerHTML = skeleton;
     courseGrid.innerHTML = skeleton;
+    if (schoolGrid) schoolGrid.innerHTML = skeleton;
   }
 
   try {
@@ -27,12 +29,14 @@ async function renderProducts() {
     };
     fill(pdfGrid, "pdf");
     fill(courseGrid, "course");
+    if (schoolGrid) fill(schoolGrid, "school");
   } catch (err) {
     console.error("Failed to load products:", err);
     const msg =
       '<p class="grid-empty">حصلت مشكلة في تحميل المنتجات. جرّبي تحدّثي الصفحة.</p>';
     pdfGrid.innerHTML = msg;
     courseGrid.innerHTML = msg;
+    if (schoolGrid) schoolGrid.innerHTML = msg;
   }
 }
 

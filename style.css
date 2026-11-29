@@ -85,7 +85,8 @@ body {
 
 .testimonials,
 .pdf-products,
-#courses {
+#courses,
+#school {
   padding-top: var(--space-xl);
   padding-bottom: var(--space-xl);
 }
@@ -416,7 +417,8 @@ header ul {
   grid-template-columns: repeat(2, 1fr);
 }
 
-#courses-grid {
+#courses-grid ,
+#school-grid {
   grid-template-columns: repeat(3, 1fr);
 }
 
@@ -468,7 +470,8 @@ header ul {
   object-fit: contain;
 }
 
-#courses-grid .pcard-media img {
+#courses-grid .pcard-media img ,
+#school-grid .pcard-media img {
   object-fit: cover;
 }
 
@@ -645,7 +648,8 @@ header ul {
 
 /* Small screens: the grids become swipeable rows */
 @media (max-width: 859px) {
-  #courses-grid {
+  #courses-grid ,
+  #school-grid {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -653,16 +657,19 @@ header ul {
     scrollbar-width: none;
   }
 
-  #courses-grid::-webkit-scrollbar {
+  #courses-grid::-webkit-scrollbar ,
+  #school-grid::-webkit-scrollbar {
     display: none;
   }
 
-  #courses-grid .pcard {
+  #courses-grid .pcard ,
+  #school-grid .pcard {
     flex: 0 0 min(78vw, 320px);
     scroll-snap-align: start;
   }
 
-  #courses-grid + .scroll-indicator-wrap {
+  #courses-grid + .scroll-indicator-wrap ,
+  #school-grid + .scroll-indicator-wrap {
     display: block;
   }
 }
