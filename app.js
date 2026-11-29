@@ -1,104 +1,97 @@
 const whatsappNumber = "201024165262";
 
+// badge: small label on the image. was: combined price of the pieces (shows the saving).
 const pdfs = [
   {
     img: "imgs/pdf1.avif",
-    name: "ملف الأنشطة الصيفية",
-    desc: "برنامج صيفي جاهز للحضانات يشمل أنشطة تعليمية وترفيهية منظمة للفترة من مايو إلى أغسطس.",
-    price: 400,
-  },
-  {
-    img: "imgs/pdf3.avif",
-    name: "الخطة التعليمية الصيفية (مايو – أغسطس)",
-    desc: "مخطط مرن وجاهز للطباعة لتنظيم المهام والأنشطة اليومية.",
-    price: 400,
+    name: "خطة تنشيط الحضانة",
+    desc: "الحضانة هادية؟ الملف ده فيه أنشطة للأطفال وجدول تعليمي وترفيهي جاهز تطبّقيه.",
+    price: 200,
   },
   {
     img: "imgs/pdf2.avif",
-    name: "حقيبة جدولي الإدارية والتنظيمية للحضانات",
-    desc: "حقيبة إدارية متكاملة للحضانات تضم نماذج التسجيل والتقييم والعقود واللوائح الجاهزة للاستخدام.",
+    name: "الباقة الإدارية",
+    desc: "ملفات الأطفال والمعلمات، والعقود، والحضور والانصراف، واللوائح، والمصروفات والمخزون. ورق الحضانة كله في مكان واحد.",
     price: 300,
+    badge: "للإدارة",
   },
   {
     img: "imgs/pdf4.avif",
-    name: "الخطط التعليمية (مايو – سبتمبر)",
-    desc: " خطة سنوية متكاملة تساعد الحضانة على تنظيم العام الدراسي خطوة بخطوة، بدايةً من التهيئة والاستقبال وتقييم الأطفال، مرورًا بالموضوعات التعليمية المتنوعة والأنشطة الفنية والحركية والتجارب العلمية البسيطة والفعاليات الأسبوعية، وصولًا إلى المراجعة والتقييم والاستعداد للانتقال للمرحلة التالية.",
-    price: 600,
+    name: "الباقة التعليمية السنوية",
+    desc: "خطط شهرية وأسبوعية ويومية، وتحضيرات عربي وإنجليزي وماث، وأنشطة STEM وFun Day، ودليل المعلمة وتقييمات الأطفال. السنة كلها متحضرة.",
+    price: 800,
+    badge: "للمعلمات",
   },
   {
     img: "imgs/pdf5.avif",
-    name: "الباقة الإدارية والتعليمية الشاملة للحضانات – السعودية والدول العربية",
-    desc: "باقة متكاملة تساعدك على تنظيم وإدارة الحضانة بشكل احترافي، وتوفر لكِ نماذج وملفات إدارية وتعليمية جاهزة للاستخدام، تساعد على تقليل العشوائية وتوفير الوقت والجهد. مناسبة للحضانات في السعودية ومختلف الدول العربية، ويمكن تكييف بعض النماذج حسب نظام كل حضانة واحتياجاتها.",
+    name: "الباقة الشاملة",
+    desc: "التعليمية والإدارية مع بعض. اشتري مرة، وخلّصي السنة.",
     price: 1000,
+    was: 1100,
+    badge: "الأوفر",
+    featured: true,
   },
 ];
+
 const courses = [
   {
     img: "imgs/course1.avif",
-    name: "كورس إعداد معلمة اللغة العربية (نور البيان)",
-    desc: "تأسيس القراءة والكتابة، الحركات والمدود، وأنشطة تطبيقية لتعليم الطفل خطوة بخطوة.",
-    price: 600,
+    name: "تأسيس اللغة العربية: نور البيان",
+    desc: "تعلّمي الأطفال القراءة والكتابة خطوة بخطوة، مع تطبيقات عملية وشهادة معتمدة.",
+    price: 500,
+    badge: "بشهادة معتمدة",
   },
   {
     img: "imgs/course2.avif",
-    name: "كورس إعداد معلمة اللغة الإنجليزية",
-    desc: "Jolly Phonics، المنهج، لغة الفصل، وخطط دروس وأنشطة تفاعلية للأطفال.",
-    price: 600,
-  },
-  {
-    img: "imgs/course3.avif",
-    name: "كورس إعداد معلمة رياضيات رياض الأطفال",
-    desc: "تأسيس الأعداد، العمليات الحسابية، وألعاب تعليمية وأنشطة حسية ممتعة.",
-    price: 600,
-  },
-  {
-    img: "imgs/course4.avif",
-    name: "كورس معلمة القرآن الكريم والتربية الإسلامية",
-    desc: "تحفيظ القرآن، السلوكيات الإسلامية، وقصص الأنبياء للأطفال بأسلوب مبسط.",
+    name: "تأسيس الإنجليزية: Jolly Phonics",
+    desc: "الأصوات الـ42 والحركات والقراءة المبكرة، بطريقة الأطفال بيحبوها.",
     price: 600,
   },
   {
     img: "imgs/course5.avif",
-    name: "كورس إدارة الحضانات والأكاديميات",
-    desc: "إدارة الحضانة، الملفات، التسويق، التعامل مع الأهالي وتحسين الأداء الإداري.",
-    price: 600,
-  },
-  {
-    img: "imgs/course6.avif",
-    name: "كورس إدارة الصف والمهارات المهنية للمعلمات",
-    desc: "إدارة الفصل، ضبط السلوك، حل المشكلات والتواصل الفعال مع أولياء الأمور.",
-    price: 400,
+    name: "إدارة وتنظيم الحضانات",
+    desc: "من التخطيط للتشغيل: الجودة والجداول والتسويق. بشهادة معتمدة.",
+    price: 900,
+    badge: "بشهادة معتمدة",
   },
 ];
-function renderCards(itemsArray, containerId, itemTypeLabel) {
-  let cardsHtml = "";
+
+const formatPrice = new Intl.NumberFormat("ar-EG");
+
+function renderCards(itemsArray, containerId, itemTypeLabel, buttonLabel) {
   const container = document.getElementById(containerId);
   if (!container) return;
-  for (let i = 0; i < itemsArray.length; i++) {
-    const item = itemsArray[i];
-    const message = `مرحباً، أود شراء ${itemTypeLabel}: ${item.name}`;
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-    cardsHtml += `
-      <div class="card">
-      <div class="card-img-wrapper">
-        <img width="400" height="200" loading="lazy" src="${item.img}" alt="${item.name}">
-        </div>
-        <div class="card-content">
-          <h3>${item.name}</h3>
-          <p  class="desc">${item.desc}</p>
-        <div class="card-footer">
-          <p class="price">${item.price} <span class="currency">ج.م</span></p>
-          <a href="${whatsappUrl}" target="_blank" class="buy-btn">شراء عبر واتساب</a>
-        </div>
-        </div>
-        </div>
-    `;
-    container.innerHTML = cardsHtml;
-  }
+  container.innerHTML = itemsArray
+    .map((item) => {
+      const message = `السلام عليكم، حابة أشتري ${itemTypeLabel}: ${item.name}`;
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      const saving = item.was ? item.was - item.price : 0;
+      return `
+        <article class="pcard${item.featured ? " pcard--featured" : ""}">
+          <div class="pcard-media">
+            <img width="400" height="300" loading="lazy" src="${item.img}" alt="${item.name}">
+            ${item.badge ? `<span class="pcard-badge">${item.badge}</span>` : ""}
+          </div>
+          <div class="pcard-body">
+            <h3 class="pcard-title">${item.name}</h3>
+            <p class="pcard-desc">${item.desc}</p>
+            ${saving > 0 ? `<p class="pcard-save">وفّري ${formatPrice.format(saving)} ج.م عن شراء الباقتين لوحدهم</p>` : ""}
+            <div class="pcard-footer">
+              <p class="pcard-price">
+                <span class="amount">${formatPrice.format(item.price)}</span>
+                <span class="currency">ج.م</span>
+                ${item.was ? `<s class="pcard-was">${formatPrice.format(item.was)}</s>` : ""}
+              </p>
+              <a href="${whatsappUrl}" target="_blank" rel="noopener" class="pcard-btn">${buttonLabel}</a>
+            </div>
+          </div>
+        </article>`;
+    })
+    .join("");
 }
 
-renderCards(pdfs, "pdf-grid", "PDF");
-renderCards(courses, "courses-grid", "Course");
+renderCards(pdfs, "pdf-grid", "ملف", "اشتري الآن");
+renderCards(courses, "courses-grid", "دورة", "سجّلي الآن");
 
 function initGrid(grid) {
   const wrap = document.createElement("div");
@@ -153,3 +146,208 @@ function initGrid(grid) {
 }
 
 document.querySelectorAll(".product-grid").forEach(initGrid);
+
+(function () {
+  const root = document.querySelector(".curricula-marquee");
+  if (!root) return;
+
+  const viewport = root.querySelector(".viewport");
+  const track = root.querySelector(".track");
+
+  const originals = Array.from(track.children);
+  for (let i = 0; i < 3; i++) {
+    originals.forEach((el) => {
+      const clone = el.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
+    });
+  }
+
+  const SPEED = 40;
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  let loopWidth = 0;
+  let pos = 0;
+  let last = 0;
+  let hovering = false;
+  let dragging = false;
+  let touching = false;
+  let resumeTimer = null;
+  let startX = 0;
+  let startScroll = 0;
+
+  function measure() {
+    loopWidth = track.scrollWidth / 4;
+    if (!pos) pos = loopWidth;
+    viewport.scrollLeft = pos;
+  }
+
+  function wrap() {
+    if (!loopWidth) return;
+    if (viewport.scrollLeft >= loopWidth * 2) {
+      viewport.scrollLeft -= loopWidth;
+      pos = viewport.scrollLeft;
+    } else if (viewport.scrollLeft <= 1) {
+      viewport.scrollLeft += loopWidth;
+      pos = viewport.scrollLeft;
+    }
+  }
+
+  function isPaused() {
+    return hovering || dragging || touching;
+  }
+
+  function tick(t) {
+    const dt = last ? (t - last) / 1000 : 0;
+    last = t;
+    if (!isPaused() && !reduceMotion) {
+      pos += SPEED * dt;
+      viewport.scrollLeft = pos;
+      wrap();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  viewport.addEventListener(
+    "scroll",
+    () => {
+      if (isPaused()) {
+        pos = viewport.scrollLeft;
+        wrap();
+      }
+    },
+    { passive: true },
+  );
+
+  viewport.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse") hovering = true;
+  });
+
+  viewport.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    hovering = false;
+    pos = viewport.scrollLeft;
+  });
+
+  viewport.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse") return;
+    dragging = true;
+    startX = e.clientX;
+    startScroll = viewport.scrollLeft;
+    viewport.classList.add("is-dragging");
+    viewport.setPointerCapture(e.pointerId);
+  });
+
+  viewport.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    viewport.scrollLeft = startScroll - (e.clientX - startX);
+    wrap();
+  });
+
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = false;
+    viewport.classList.remove("is-dragging");
+    pos = viewport.scrollLeft;
+    if (viewport.hasPointerCapture(e.pointerId)) {
+      viewport.releasePointerCapture(e.pointerId);
+    }
+  }
+
+  viewport.addEventListener("pointerup", endDrag);
+  viewport.addEventListener("pointercancel", endDrag);
+
+  viewport.addEventListener(
+    "touchstart",
+    () => {
+      touching = true;
+      clearTimeout(resumeTimer);
+    },
+    { passive: true },
+  );
+
+  viewport.addEventListener(
+    "touchend",
+    () => {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        touching = false;
+        pos = viewport.scrollLeft;
+      }, 1500);
+    },
+    { passive: true },
+  );
+
+  window.addEventListener("resize", () => {
+    const ratio = loopWidth ? viewport.scrollLeft / loopWidth : 1;
+    loopWidth = track.scrollWidth / 4;
+    pos = ratio * loopWidth;
+    viewport.scrollLeft = pos;
+  });
+
+  window.addEventListener("load", measure);
+  measure();
+  requestAnimationFrame(tick);
+})();
+
+(function () {
+  const items = document.querySelectorAll(".stat-number");
+  if (!items.length) return;
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+  const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+  const toNumber = (s) =>
+    parseInt(
+      s.replace(/[٠-٩]/g, (d) => arabicDigits.indexOf(d)).replace(/[٬,]/g, ""),
+      10,
+    );
+  const format = new Intl.NumberFormat("ar-EG");
+  const DURATION = 1600;
+
+  const data = [];
+  items.forEach((el) => {
+    const match = el.textContent
+      .trim()
+      .match(/^([^٠-٩0-9٬,]*)([٠-٩0-9٬,]+)([^٠-٩0-9٬,]*)$/);
+    if (!match) return;
+    const target = toNumber(match[2]);
+    if (!target) return;
+    const item = { el, prefix: match[1], suffix: match[3], target };
+    el.textContent = item.prefix + format.format(0) + item.suffix;
+    data.push(item);
+  });
+
+  function run(item) {
+    const start = performance.now();
+    function frame(now) {
+      const t = Math.min((now - start) / DURATION, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      item.el.textContent =
+        item.prefix +
+        format.format(Math.round(item.target * eased)) +
+        item.suffix;
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const item = data.find((d) => d.el === entry.target);
+        if (item) run(item);
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.4 },
+  );
+
+  data.forEach((d) => observer.observe(d.el));
+})();
