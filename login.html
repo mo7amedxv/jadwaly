@@ -1,43 +1,154 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="panel.css"><title>حسابي — جدولي</title></head><body>
-<div class="bar"><a href="index.html">← جدولي</a></div>
-<div class="card narrow">
-  <div class="tabs"><button id="t-in" class="on">دخول</button><button id="t-up">حساب جديد</button></div>
-  <form id="f" novalidate>
-    <div id="nameBox" hidden><label for="name">الاسم</label><input id="name" autocomplete="name"></div>
-    <label for="phone">رقم التليفون</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" dir="ltr">
-    <label for="pw">كلمة السر</label><input id="pw" type="password" autocomplete="current-password" dir="ltr">
-    <p class="msg" id="msg" role="alert"></p>
-    <button class="btn" id="go" style="width:100%">دخول</button>
-  </form>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js"></script><script src="js/catalog.js"></script><script src="js/common.js"></script>
-<script>
-const J = window.Jadwaly, $ = (id) => document.getElementById(id);
-let mode = "in";
-const next = (() => { const n = new URLSearchParams(location.search).get("next"); return n && /^account\.html/.test(n) ? n : "account.html"; })();
-function setMode(m) {
-  mode = m;
-  $("t-in").classList.toggle("on", m === "in"); $("t-up").classList.toggle("on", m === "up");
-  $("nameBox").hidden = m === "in"; $("go").textContent = m === "in" ? "دخول" : "إنشاء الحساب"; $("msg").textContent = "";
-}
-$("t-in").onclick = () => setMode("in"); $("t-up").onclick = () => setMode("up");
-J.getUser().then((u) => u && location.replace(next));
-$("f").onsubmit = async (e) => {
-  e.preventDefault();
-  const msg = $("msg"); msg.className = "msg err";
-  if (!J.configured) return (msg.textContent = "النظام لسه متظبطش (js/config.js).");
-  const phone = J.normPhone($("phone").value), pw = $("pw").value, name = $("name").value.trim();
-  if (!J.validPhone(phone)) return (msg.textContent = "اكتبي رقم تليفون مصري صحيح (11 رقم).");
-  if (mode === "up" && !name) return (msg.textContent = "اكتبي اسمك.");
-  if (pw.length < 6) return (msg.textContent = "كلمة السر لازم تكون ٦ حروف أو أكتر.");
-  $("go").disabled = true;
-  const { data, error } = mode === "in" ? await J.signIn(phone, pw) : await J.signUp(name, phone, pw);
-  $("go").disabled = false;
-  if (error) return (msg.textContent = J.errMsg(error));
-  if (!data.session) return (msg.textContent = "لازم تقفلي Confirm email من إعدادات Supabase.");
-  location.replace(next);
-};
-</script></body></html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="imgs/fav.avif" />
+    <link rel="stylesheet" href="style.css" />
+    <title>حسابي — جدولي</title>
+  </head>
+  <body class="login-page">
+    <aside class="side">
+      <a class="logo" href="index.html"
+        ><img src="imgs/logo.avif" alt="جدولي" width="110" height="73"
+      /></a>
+      <div>
+        <h2>صفحتك فيها ملفاتك وكورساتك كلها</h2>
+        <ul>
+          <li>حساب برقم تليفونك وكلمة سر، بيجهز في دقيقة.</li>
+          <li>الدفع بفودافون كاش.</li>
+          <li>أول ما نأكد التحويل، التحميل بيظهرلك في صفحتك.</li>
+        </ul>
+      </div>
+    </aside>
+    <main class="main">
+      <a class="back" href="index.html"
+        ><svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6" /></svg
+        >الرجوع للموقع</a
+      >
+      <div class="box">
+        <div class="seg" role="tablist">
+          <button
+            id="t-in"
+            class="on"
+            type="button"
+            role="tab"
+            aria-selected="true"
+          >
+            دخول</button
+          ><button id="t-up" type="button" role="tab" aria-selected="false">
+            حساب جديد
+          </button>
+        </div>
+        <h1 id="ttl"><span>أهلاً بيكي تاني</span></h1>
+        <p class="sub" id="sub">ادخلي برقم تليفونك وكلمة السر.</p>
+        <form id="f" novalidate>
+          <div id="nameBox" hidden>
+            <label for="name">الاسم</label
+            ><input id="name" autocomplete="name" />
+          </div>
+          <label for="phone">رقم التليفون</label
+          ><input
+            id="phone"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="01XXXXXXXXX"
+            dir="ltr"
+          />
+          <label for="pw">كلمة السر</label>
+          <div class="pw">
+            <input
+              id="pw"
+              type="password"
+              autocomplete="current-password"
+              dir="ltr"
+            /><button type="button" id="eye" aria-label="إظهار كلمة السر">
+              إظهار
+            </button>
+          </div>
+          <p class="msg" id="msg" role="alert"></p>
+          <button class="btn" id="go">دخول</button>
+        </form>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/common.js"></script>
+    <script>
+      const J = window.Jadwaly,
+        $ = (id) => document.getElementById(id);
+      let mode = "in";
+      const next = (() => {
+        const n = new URLSearchParams(location.search).get("next");
+        return n && /^account\.html/.test(n) ? n : "account.html";
+      })();
+      const copy = {
+        in: ["أهلاً بيكي تاني", "ادخلي برقم تليفونك وكلمة السر."],
+        up: ["ابدئي حسابك في دقيقة", "اسمك ورقم تليفونك وكلمة سر، وبس."],
+      };
+      function setMode(m) {
+        mode = m;
+        $("t-in").classList.toggle("on", m === "in");
+        $("t-up").classList.toggle("on", m === "up");
+        $("t-in").setAttribute("aria-selected", m === "in");
+        $("t-up").setAttribute("aria-selected", m === "up");
+        $("nameBox").hidden = m === "in";
+        $("go").textContent = m === "in" ? "دخول" : "إنشاء الحساب";
+        $("msg").textContent = "";
+        $("ttl").innerHTML = "<span></span>";
+        $("ttl").firstChild.textContent = copy[m][0];
+        $("sub").textContent = copy[m][1];
+        $("pw").autocomplete = m === "in" ? "current-password" : "new-password";
+      }
+      $("t-in").onclick = () => setMode("in");
+      $("t-up").onclick = () => setMode("up");
+      $("eye").onclick = () => {
+        const s = $("pw").type === "password";
+        $("pw").type = s ? "text" : "password";
+        $("eye").textContent = s ? "إخفاء" : "إظهار";
+        $("eye").setAttribute(
+          "aria-label",
+          s ? "إخفاء كلمة السر" : "إظهار كلمة السر",
+        );
+      };
+      J.getUser().then((u) => u && location.replace(next));
+      $("f").onsubmit = async (e) => {
+        e.preventDefault();
+        const msg = $("msg");
+        if (!J.configured)
+          return (msg.textContent = "النظام لسه متظبطش (js/config.js).");
+        const phone = J.normPhone($("phone").value),
+          pw = $("pw").value,
+          name = $("name").value.trim();
+        if (!J.validPhone(phone))
+          return (msg.textContent = "اكتبي رقم تليفون مصري صحيح (11 رقم).");
+        if (mode === "up" && !name) return (msg.textContent = "اكتبي اسمك.");
+        if (pw.length < 6)
+          return (msg.textContent = "كلمة السر لازم تكون ٦ حروف أو أكتر.");
+        $("go").disabled = true;
+        const { data, error } =
+          mode === "in"
+            ? await J.signIn(phone, pw)
+            : await J.signUp(name, phone, pw);
+        $("go").disabled = false;
+        if (error) return (msg.textContent = J.errMsg(error));
+        if (!data.session)
+          return (msg.textContent =
+            "لازم تقفلي Confirm email من إعدادات Supabase.");
+        location.replace(next);
+      };
+    </script>
+  </body>
+</html>
