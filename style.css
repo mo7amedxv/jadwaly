@@ -604,6 +604,45 @@ header ul {
   background-color: var(--primary-hover);
 }
 
+.pcard.is-skeleton {
+  min-height: 22rem;
+  background: linear-gradient(100deg, #f1f1f1 30%, #fafafa 50%, #f1f1f1 70%);
+  background-size: 200% 100%;
+  animation: pcard-shimmer 1.4s linear infinite;
+  box-shadow: none;
+}
+
+.pcard.is-skeleton:hover {
+  transform: none;
+}
+
+@keyframes pcard-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.grid-empty {
+  grid-column: 1 / -1;
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.pcard-title a {
+  color: inherit;
+}
+
+.pcard-media {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcard.is-skeleton {
+    animation: none;
+  }
+}
+
 /* Small screens: the grids become swipeable rows */
 @media (max-width: 859px) {
   #courses-grid {
