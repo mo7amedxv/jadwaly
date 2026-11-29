@@ -14,7 +14,7 @@
       <div class="grid2">
         <div><label>النوع</label><select id="p-type"><option value="pdf">ملف PDF</option><option value="course">كورس</option></select></div>
         <div><label>الاسم *</label><input id="p-name"></div>
-        <div><label>السعر (ج.م) — اختياري، فاضي = مجاني</label><input id="p-price" type="number" min="0"></div>
+        <div><label>السعر (ج.م) — اختياري، سيبيه فاضي لو مش عايزة سعر يظهر</label><input id="p-price" type="number" min="0"></div>
         <div><label>السعر قبل الخصم (اختياري)</label><input id="p-was" type="number" min="0"></div>
         <div><label>شارة (اختياري)</label><input id="p-badge"></div>
         <div><label>الترتيب</label><input id="p-sort" type="number" value="0"></div>
@@ -60,12 +60,12 @@ async function loadAll() {
 
   $("orders").innerHTML = `<table><tr><th>العميلة</th><th>التليفون</th><th>المنتج</th><th>السعر</th><th>الحالة</th><th>التاريخ</th><th></th></tr>${orders.map((x) => `<tr>
     <td>${esc(x.profiles && x.profiles.full_name)}</td><td dir="ltr">${esc(x.profiles && x.profiles.phone)}</td><td>${esc(x.products && x.products.name)}</td>
-    <td>${J.fmt.format(x.price)}</td><td><span class="tag ${x.status}">${label[x.status]}</span></td><td>${date(x.created_at)}</td>
+    <td>${x.price != null ? J.fmt.format(x.price) : "—"}</td><td><span class="tag ${x.status}">${label[x.status]}</span></td><td>${date(x.created_at)}</td>
     <td>${x.status !== "confirmed" ? `<button class="btn sm" data-s="confirmed" data-id="${x.id}">تأكيد</button>` : ""}
     ${x.status === "pending" ? `<button class="btn ghost sm" data-s="rejected" data-id="${x.id}">رفض</button>` : ""}
     ${x.status !== "pending" ? `<button class="btn ghost sm" data-s="pending" data-id="${x.id}">إرجاع</button>` : ""}</td></tr>`).join("")}</table>`;
 
-  $("plist").innerHTML = products.map((x) => `<div class="row"><div><b>${esc(x.name)}</b> <small>${x.type === "pdf" ? "ملف" : "كورس"} — ${J.fmt.format(x.price)} ج.م ${x.active ? "" : "(مخفي)"}</small></div><button class="btn ghost sm" data-edit="${x.id}">تعديل</button></div>`).join("") || "مفيش منتجات لسه.";
+  $("plist").innerHTML = products.map((x) => `<div class="row"><div><b>${esc(x.name)}</b> <small>${x.type === "pdf" ? "ملف" : "كورس"} — ${x.price != null ? J.fmt.format(x.price) + " ج.م" : "بدون سعر"} ${x.active ? "" : "(مخفي)"}</small></div><button class="btn ghost sm" data-edit="${x.id}">تعديل</button></div>`).join("") || "مفيش منتجات لسه.";
 
   $("customers").innerHTML = `<table><tr><th>الاسم</th><th>التليفون</th><th>تاريخ التسجيل</th></tr>${cust.map((x) => `<tr><td>${esc(x.full_name)}${x.is_admin ? " (أدمن)" : ""}</td><td dir="ltr">${esc(x.phone)}</td><td>${date(x.created_at)}</td></tr>`).join("")}</table>`;
 }
@@ -81,7 +81,7 @@ function fillForm(p) {
   const sec = p && p.product_secrets, url = Array.isArray(sec) ? sec[0] && sec[0].delivery_url : sec && sec.delivery_url;
   $("pt").textContent = p ? "تعديل منتج" : "منتج جديد";
   $("p-id").value = p ? p.id : ""; $("p-type").value = p ? p.type : "pdf"; $("p-name").value = p ? p.name : "";
-  $("p-price").value = p ? p.price : ""; $("p-was").value = (p && p.was_price) || ""; $("p-badge").value = (p && p.badge) || "";
+  $("p-price").value = p && p.price != null ? p.price : ""; $("p-was").value = (p && p.was_price) || ""; $("p-badge").value = (p && p.badge) || "";
   $("p-sort").value = p ? p.sort_order : 0; $("p-desc").value = (p && p.description) || ""; $("p-img").value = (p && p.image_url) || "";
   $("p-url").value = url || ""; $("p-featured").checked = !!(p && p.featured); $("p-active").checked = p ? p.active : true;
   $("p-file").value = ""; $("pmsg").textContent = "";
@@ -92,7 +92,8 @@ $("plist").onclick = (e) => { const id = e.target.dataset.edit; if (id) { fillFo
 $("pf").onsubmit = async (e) => {
   e.preventDefault();
   const msg = $("pmsg"); msg.className = "msg err";
-  const name = $("p-name").value.trim(), desc = $("p-desc").value.trim(), price = parseFloat($("p-price").value) || 0;
+  const name = $("p-name").value.trim(), desc = $("p-desc").value.trim();
+  const priceRaw = $("p-price").value.trim(), price = priceRaw === "" ? null : parseFloat(priceRaw);
   if (!name || !desc) return (msg.textContent = "الاسم والوصف مطلوبين.");
   if (!$("p-img").value.trim() && !$("p-file").files[0]) return (msg.textContent = "الصورة مطلوبة: حطي رابط أو ارفعي صورة.");
   const url = $("p-url").value.trim();

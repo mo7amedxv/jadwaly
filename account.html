@@ -44,7 +44,7 @@ async function showBuy(id, user, reload) {
   const box = $("buyBox");
   if (!p) return;
   box.hidden = false;
-  box.innerHTML = `<h3>تأكيد الطلب</h3><p>${esc(p.name)} — <b>${J.fmt.format(p.price)} ج.م</b></p><button class="btn" id="confirmBuy">اطلبي دلوقتي</button> <p class="msg" id="bmsg"></p>`;
+  box.innerHTML = `<h3>تأكيد الطلب</h3><p>${esc(p.name)}${+p.price ? ` — <b>${J.fmt.format(p.price)} ج.م</b>` : ""}</p><button class="btn" id="confirmBuy">اطلبي دلوقتي</button> <p class="msg" id="bmsg"></p>`;
   $("confirmBuy").onclick = async () => {
     $("confirmBuy").disabled = true;
     const { error } = await J.sb.from("orders").insert({ user_id: user.id, product_id: p.id });
