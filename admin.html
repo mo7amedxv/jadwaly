@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="panel.css"><title>لوحة الأدمن — جدولي</title></head><body>
+<div class="bar"><a href="index.html">← الموقع</a><b>لوحة الأدمن</b><button class="btn ghost sm" id="out">خروج</button></div>
+<div class="wrap" id="app" hidden>
+  <div class="stats" id="stats"></div>
+  <div class="tabs"><button data-t="orders" class="on">الطلبات</button><button data-t="products">المنتجات</button><button data-t="customers">العميلات</button></div>
+
+  <div id="orders" class="card tbl"></div>
+
+  <div id="products" hidden>
+    <form id="pf" class="card" novalidate>
+      <h3 id="pt">منتج جديد</h3><input type="hidden" id="p-id">
+      <div class="grid2">
+        <div><label>النوع</label><select id="p-type"><option value="pdf">ملف PDF</option><option value="course">كورس</option></select></div>
+        <div><label>الاسم</label><input id="p-name"></div>
+        <div><label>السعر (ج.م)</label><input id="p-price" type="number" min="0"></div>
+        <div><label>السعر قبل الخصم (اختياري)</label><input id="p-was" type="number" min="0"></div>
+        <div><label>شارة (اختياري)</label><input id="p-badge"></div>
+        <div><label>الترتيب</label><input id="p-sort" type="number" value="0"></div>
+      </div>
+      <label>الوصف</label><textarea id="p-desc" rows="3"></textarea>
+      <label>رابط الصورة أو ارفعي صورة</label>
+      <input id="p-img" dir="ltr" placeholder="imgs/pdf1.avif أو https://..."><input id="p-file" type="file" accept="image/*" style="margin-top:6px">
+      <label>رابط التحميل / الدخول (بيظهر للعميلة بعد التأكيد بس)</label><input id="p-url" dir="ltr" placeholder="https://drive.google.com/...">
+      <p><label style="display:inline"><input type="checkbox" id="p-featured">مميز</label> &nbsp; <label style="display:inline"><input type="checkbox" id="p-active" checked>ظاهر في الموقع</label></p>
+      <p class="msg" id="pmsg"></p>
+      <button class="btn" id="psave">حفظ</button> <button type="button" class="btn ghost" id="pnew">جديد</button>
+    </form>
+    <div class="card" id="plist"></div>
+  </div>
+
+  <div id="customers" class="card tbl" hidden></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script><script src="js/catalog.js"></script><script src="js/common.js"></script>
+<script>
+const J = window.Jadwaly, $ = (id) => document.getElementById(id), esc = J.esc, sb = J.sb;
+const label = { pending: "بانتظار", confirmed: "مؤكد", rejected: "مرفوض" };
+let products = [];
+$("out").onclick = async () => { await J.signOut(); location.href = "index.html"; };
+document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
+  ["orders", "products", "customers"].forEach((t) => ($(t).hidden = t !== b.dataset.t));
+}));
+const date = (d) => new Date(d).toLocaleDateString("ar-EG");
+
+async function loadAll() {
+  const [o, p, c] = await Promise.all([
+    sb.from("orders").select("id,status,price,created_at,profiles(full_name,phone),products(name)").order("created_at", { ascending: false }),
+    sb.from("products").select("*,product_secrets(delivery_url)").order("sort_order"),
+    sb.from("profiles").select("*").order("created_at", { ascending: false }),
+  ]);
+  const orders = o.data || []; products = p.data || []; const cust = c.data || [];
+  const conf = orders.filter((x) => x.status === "confirmed");
+  $("stats").innerHTML = [
+    [orders.filter((x) => x.status === "pending").length, "طلبات منتظرة"], [conf.length, "طلبات مؤكدة"],
+    [J.fmt.format(conf.reduce((s, x) => s + +x.price, 0)), "الإيراد (ج.م)"], [cust.filter((x) => !x.is_admin).length, "عميلات"],
+  ].map(([n, l]) => `<div class="stat"><b>${n}</b>${l}</div>`).join("");
+
+  $("orders").innerHTML = `<table><tr><th>العميلة</th><th>التليفون</th><th>المنتج</th><th>السعر</th><th>الحالة</th><th>التاريخ</th><th></th></tr>${orders.map((x) => `<tr>
+    <td>${esc(x.profiles && x.profiles.full_name)}</td><td dir="ltr">${esc(x.profiles && x.profiles.phone)}</td><td>${esc(x.products && x.products.name)}</td>
+    <td>${J.fmt.format(x.price)}</td><td><span class="tag ${x.status}">${label[x.status]}</span></td><td>${date(x.created_at)}</td>
+    <td>${x.status !== "confirmed" ? `<button class="btn sm" data-s="confirmed" data-id="${x.id}">تأكيد</button>` : ""}
+    ${x.status === "pending" ? `<button class="btn ghost sm" data-s="rejected" data-id="${x.id}">رفض</button>` : ""}
+    ${x.status !== "pending" ? `<button class="btn ghost sm" data-s="pending" data-id="${x.id}">إرجاع</button>` : ""}</td></tr>`).join("")}</table>`;
+
+  $("plist").innerHTML = products.map((x) => `<div class="row"><div><b>${esc(x.name)}</b> <small>${x.type === "pdf" ? "ملف" : "كورس"} — ${J.fmt.format(x.price)} ج.م ${x.active ? "" : "(مخفي)"}</small></div><button class="btn ghost sm" data-edit="${x.id}">تعديل</button></div>`).join("") || "مفيش منتجات لسه.";
+
+  $("customers").innerHTML = `<table><tr><th>الاسم</th><th>التليفون</th><th>تاريخ التسجيل</th></tr>${cust.map((x) => `<tr><td>${esc(x.full_name)}${x.is_admin ? " (أدمن)" : ""}</td><td dir="ltr">${esc(x.phone)}</td><td>${date(x.created_at)}</td></tr>`).join("")}</table>`;
+}
+
+$("orders").onclick = async (e) => {
+  const { s, id } = e.target.dataset;
+  if (!s) return;
+  const { error } = await sb.from("orders").update({ status: s }).eq("id", id);
+  if (error) alert("معرفتش أحدّث الطلب."); else loadAll();
+};
+
+function fillForm(p) {
+  const sec = p && p.product_secrets, url = Array.isArray(sec) ? sec[0] && sec[0].delivery_url : sec && sec.delivery_url;
+  $("pt").textContent = p ? "تعديل منتج" : "منتج جديد";
+  $("p-id").value = p ? p.id : ""; $("p-type").value = p ? p.type : "pdf"; $("p-name").value = p ? p.name : "";
+  $("p-price").value = p ? p.price : ""; $("p-was").value = (p && p.was_price) || ""; $("p-badge").value = (p && p.badge) || "";
+  $("p-sort").value = p ? p.sort_order : 0; $("p-desc").value = (p && p.description) || ""; $("p-img").value = (p && p.image_url) || "";
+  $("p-url").value = url || ""; $("p-featured").checked = !!(p && p.featured); $("p-active").checked = p ? p.active : true;
+  $("p-file").value = ""; $("pmsg").textContent = "";
+}
+$("pnew").onclick = () => fillForm(null);
+$("plist").onclick = (e) => { const id = e.target.dataset.edit; if (id) { fillForm(products.find((x) => x.id === id)); scrollTo(0, 0); } };
+
+$("pf").onsubmit = async (e) => {
+  e.preventDefault();
+  const msg = $("pmsg"); msg.className = "msg err";
+  const name = $("p-name").value.trim(), price = parseFloat($("p-price").value);
+  if (!name || isNaN(price)) return (msg.textContent = "الاسم والسعر مطلوبين.");
+  const url = $("p-url").value.trim();
+  if (url && !/^https?:\/\//i.test(url)) return (msg.textContent = "رابط التحميل لازم يبدأ بـ https://");
+  $("psave").disabled = true;
+  let img = $("p-img").value.trim(); const f = $("p-file").files[0];
+  if (f) {
+    const path = Date.now() + "-" + f.name.replace(/[^\w.-]/g, "_");
+    const up = await sb.storage.from("product-images").upload(path, f);
+    if (up.error) { $("psave").disabled = false; return (msg.textContent = "رفع الصورة فشل."); }
+    img = sb.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+  }
+  const row = { type: $("p-type").value, name, description: $("p-desc").value.trim(), price, was_price: parseFloat($("p-was").value) || null,
+    badge: $("p-badge").value.trim() || null, featured: $("p-featured").checked, active: $("p-active").checked,
+    sort_order: parseInt($("p-sort").value) || 0, image_url: img || null };
+  let id = $("p-id").value;
+  const res = id ? await sb.from("products").update(row).eq("id", id).select("id").single() : await sb.from("products").insert(row).select("id").single();
+  if (res.error) { $("psave").disabled = false; return (msg.textContent = "الحفظ فشل."); }
+  id = res.data.id;
+  const sec = await sb.from("product_secrets").upsert({ product_id: id, delivery_url: url || null });
+  $("psave").disabled = false;
+  if (sec.error) return (msg.textContent = "المنتج اتحفظ بس رابط التحميل فشل.");
+  msg.className = "msg ok"; msg.textContent = "اتحفظ ✓"; fillForm(null); loadAll();
+};
+
+(async () => {
+  if (!J.configured) return alert("النظام لسه متظبطش (js/config.js).");
+  const prof = await J.getProfile();
+  if (!prof) return location.replace("login.html?next=account.html");
+  if (!prof.is_admin) return location.replace("account.html");
+  $("app").hidden = false; loadAll();
+})();
+</script></body></html>
