@@ -86,7 +86,8 @@ body {
 .testimonials,
 .pdf-products,
 #courses,
-#school {
+#school,
+#extra {
   padding-top: var(--space-xl);
   padding-bottom: var(--space-xl);
 }
@@ -418,7 +419,8 @@ header ul {
 }
 
 #courses-grid ,
-#school-grid {
+#school-grid,
+#extra-grid {
   grid-template-columns: repeat(3, 1fr);
 }
 
@@ -471,7 +473,8 @@ header ul {
 }
 
 #courses-grid .pcard-media img ,
-#school-grid .pcard-media img {
+#school-grid .pcard-media img,
+#extra-grid .pcard-media img {
   object-fit: cover;
 }
 
@@ -649,7 +652,8 @@ header ul {
 /* Small screens: the grids become swipeable rows */
 @media (max-width: 859px) {
   #courses-grid ,
-  #school-grid {
+  #school-grid,
+  #extra-grid {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -658,18 +662,21 @@ header ul {
   }
 
   #courses-grid::-webkit-scrollbar ,
-  #school-grid::-webkit-scrollbar {
+  #school-grid::-webkit-scrollbar,
+  #extra-grid::-webkit-scrollbar {
     display: none;
   }
 
   #courses-grid .pcard ,
-  #school-grid .pcard {
+  #school-grid .pcard,
+  #extra-grid .pcard {
     flex: 0 0 min(78vw, 320px);
     scroll-snap-align: start;
   }
 
   #courses-grid + .scroll-indicator-wrap ,
-  #school-grid + .scroll-indicator-wrap {
+  #school-grid + .scroll-indicator-wrap,
+  #extra-grid + .scroll-indicator-wrap {
     display: block;
   }
 }
@@ -2494,4 +2501,23 @@ footer {
 .tips-card {
   flex: 0 0 min(84vw, 22rem);
   scroll-snap-align: start;
+}
+
+/* سكشن التقوية المدرسية: سكرول جانبي على كل الشاشات */
+#school-grid {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-block: var(--space-xs);
+  scrollbar-width: none;
+}
+#school-grid::-webkit-scrollbar {
+  display: none;
+}
+#school-grid .pcard {
+  flex: 0 0 min(78vw, 320px);
+  scroll-snap-align: start;
+}
+#school-grid + .scroll-indicator-wrap {
+  display: block;
 }

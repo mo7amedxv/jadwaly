@@ -12,7 +12,7 @@
     <form id="pf" class="card" novalidate>
       <h3 id="pt">منتج جديد</h3><input type="hidden" id="p-id">
       <div class="grid2">
-        <div><label>النوع</label><select id="p-type"><option value="pdf">ملف PDF</option><option value="course">كورس</option><option value="school">تقوية مدرسية</option></select></div>
+        <div><label>النوع</label><select id="p-type"><option value="pdf">ملف PDF</option><option value="course">كورس</option><option value="school">تقوية مدرسية</option><option value="extra">منتجات إضافية</option></select></div>
         <div><label>الاسم *</label><input id="p-name"></div>
         <div><label>السعر (ج.م) — اختياري، سيبيه فاضي لو مش عايزة سعر يظهر</label><input id="p-price" type="number" min="0"></div>
         <div><label>السعر قبل الخصم (اختياري)</label><input id="p-was" type="number" min="0"></div>
@@ -65,7 +65,7 @@ async function loadAll() {
     ${x.status === "pending" ? `<button class="btn ghost sm" data-s="rejected" data-id="${x.id}">رفض</button>` : ""}
     ${x.status !== "pending" ? `<button class="btn ghost sm" data-s="pending" data-id="${x.id}">إرجاع</button>` : ""}</td></tr>`).join("")}</table>`;
 
-  $("plist").innerHTML = products.map((x) => `<div class="row"><div><b>${esc(x.name)}</b> <small>${{ pdf: "ملف", course: "كورس", school: "تقوية" }[x.type] || x.type} — ${x.price != null ? J.fmt.format(x.price) + " ج.م" : "بدون سعر"} ${x.active ? "" : "(مخفي)"}</small></div><button class="btn ghost sm" data-edit="${x.id}">تعديل</button></div>`).join("") || "مفيش منتجات لسه.";
+  $("plist").innerHTML = products.map((x) => `<div class="row"><div><b>${esc(x.name)}</b> <small>${{ pdf: "ملف", course: "كورس", school: "تقوية", extra: "إضافي" }[x.type] || x.type} — ${x.price != null ? J.fmt.format(x.price) + " ج.م" : "بدون سعر"} ${x.active ? "" : "(مخفي)"}</small></div><button class="btn ghost sm" data-edit="${x.id}">تعديل</button></div>`).join("") || "مفيش منتجات لسه.";
 
   $("customers").innerHTML = `<table><tr><th>الاسم</th><th>التليفون</th><th>تاريخ التسجيل</th></tr>${cust.map((x) => `<tr><td>${esc(x.full_name)}${x.is_admin ? " (أدمن)" : ""}</td><td dir="ltr">${esc(x.phone)}</td><td>${date(x.created_at)}</td></tr>`).join("")}</table>`;
 }
@@ -111,7 +111,7 @@ $("pf").onsubmit = async (e) => {
     sort_order: parseInt($("p-sort").value) || 0, image_url: img || null };
   let id = $("p-id").value;
   const res = id ? await sb.from("products").update(row).eq("id", id).select("id").single() : await sb.from("products").insert(row).select("id").single();
-  if (res.error) { $("psave").disabled = false; return (msg.textContent = "الحفظ فشل."); }
+  if (res.error) { $("psave").disabled = false; return (msg.textContent = "الحفظ فشل: " + (res.error.message || res.error.code)); }
   id = res.data.id;
   const sec = await sb.from("product_secrets").upsert({ product_id: id, delivery_url: url || null });
   $("psave").disabled = false;

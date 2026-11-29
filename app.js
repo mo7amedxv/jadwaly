@@ -7,6 +7,7 @@ async function renderProducts() {
   const pdfGrid = document.getElementById("pdf-grid");
   const courseGrid = document.getElementById("courses-grid");
   const schoolGrid = document.getElementById("school-grid");
+  const extraGrid = document.getElementById("extra-grid");
   if (!J || !pdfGrid || !courseGrid) return;
 
   if (J.configured) {
@@ -17,6 +18,7 @@ async function renderProducts() {
     pdfGrid.innerHTML = skeleton;
     courseGrid.innerHTML = skeleton;
     if (schoolGrid) schoolGrid.innerHTML = skeleton;
+    if (extraGrid) extraGrid.innerHTML = skeleton;
   }
 
   try {
@@ -30,6 +32,7 @@ async function renderProducts() {
     fill(pdfGrid, "pdf");
     fill(courseGrid, "course");
     if (schoolGrid) fill(schoolGrid, "school");
+    if (extraGrid) fill(extraGrid, "extra");
   } catch (err) {
     console.error("Failed to load products:", err);
     const msg =
@@ -37,6 +40,7 @@ async function renderProducts() {
     pdfGrid.innerHTML = msg;
     courseGrid.innerHTML = msg;
     if (schoolGrid) schoolGrid.innerHTML = msg;
+    if (extraGrid) extraGrid.innerHTML = msg;
   }
 }
 

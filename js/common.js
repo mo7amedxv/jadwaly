@@ -24,14 +24,14 @@
     return {
       fromDb: true,
       products: data.map((r) => ({
-        id: r.id, type: r.type, name: r.name, desc: r.description, price: +r.price,
+        id: r.id, type: r.type, name: r.name, desc: r.description, price: r.price != null ? +r.price : null,
         was: r.was_price ? +r.was_price : 0, badge: r.badge, featured: r.featured, img: r.image_url,
       })),
     };
   }
 
   function cardHTML(p) {
-    const saving = p.was ? p.was - p.price : 0;
+    const saving = p.was && p.price ? p.was - p.price : 0;
     const label = p.type === "course" ? "سجّلي الآن" : "اشتري الآن";
     const href = p.id ? `account.html?buy=${encodeURIComponent(p.id)}` : wa(`السلام عليكم، حابة أشتري: ${p.name}`);
     return `
@@ -47,8 +47,8 @@
           <div class="pcard-footer">
             <p class="pcard-price">
               ${p.price ? `<span class="amount">${fmt.format(p.price)}</span>
-              <span class="currency">ج.م</span>` : `<span class="amount">مجاني</span>`}
-              ${p.was ? `<s class="pcard-was">${fmt.format(p.was)}</s>` : ""}
+              <span class="currency">ج.م</span>` : ""}
+              ${p.price && p.was ? `<s class="pcard-was">${fmt.format(p.was)}</s>` : ""}
             </p>
             <a href="${esc(href)}" class="pcard-btn">${label}</a>
           </div>
