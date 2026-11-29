@@ -1455,6 +1455,7 @@ header {
 
 .testimonials,
 .articles-section,
+.tips-section,
 .cta-section,
 footer {
   content-visibility: auto;
@@ -1477,5 +1478,78 @@ footer {
   .pcard:hover,
   .hero-btn:hover {
     transform: none;
+  }
+}
+
+/* ===== رؤى تربوية ونصائح للأهل ===== */
+.tips-section {
+  padding: 60px 0;
+}
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+.tips-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 24px 28px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.tips-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 8px;
+  background: linear-gradient(270deg, #c0185a, #e8508a);
+}
+.tips-card:nth-child(even)::before {
+  background: linear-gradient(270deg, #fcd34d, #f59e0b);
+}
+.tips-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+.tips-cat {
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary-hover);
+}
+.tips-title {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #1b2540;
+}
+.tips-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: var(--text-muted);
+}
+@media (max-width: 1000px) {
+  .tips-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .tips-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tips-card {
+    transition: none;
   }
 }
