@@ -2546,3 +2546,16 @@ footer {
     display: none;
   }
 }
+
+/* منع الـ overflow الأفقي بسبب كروت الهيرو العايمة */
+.hero {
+  overflow-x: clip;
+}
+@media (min-width: 821px) and (max-width: 1100px) {
+  .hero-chip-top {
+    inset-inline-start: 0;
+  }
+  .hero-chip-quote {
+    inset-inline-end: 0;
+  }
+}
