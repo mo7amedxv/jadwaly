@@ -59,19 +59,35 @@
             <img width="150" height="100" src="imgs/logo.avif" alt="logo"
           /></a>
         </div>
-        <input type="checkbox" name="" id="menu-toggle" />
-        <label for="menu-toggle" class="menu-btn">
+        <button
+          class="menu-btn"
+          type="button"
+          aria-label="فتح القائمة"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
           <span></span>
           <span></span>
           <span></span>
-        </label>
-        <ul>
-          <li><a href="#">الرئيسية</a></li>
-          <li><a href="#pdfs">الملفات</a></li>
-          <li><a href="#courses">الكورسات</a></li>
-          <li><a href="#extra">الدورات</a></li>
-          <li><a href="login.html" data-account-link>حسابي</a></li>
-        </ul>
+        </button>
+        <div class="nav-overlay" aria-hidden="true"></div>
+        <nav id="site-nav" class="site-nav" aria-label="القائمة الرئيسية">
+          <div class="nav-head">
+            <span class="nav-title">القائمة</span>
+            <button class="nav-close" type="button" aria-label="إغلاق القائمة"></button>
+          </div>
+          <ul>
+            <li><a href="#">الرئيسية</a></li>
+            <li><a href="#pdfs">الملفات</a></li>
+            <li><a href="#courses">الكورسات</a></li>
+            <li><a href="#extra">الدورات</a></li>
+            <li><a href="login.html" data-account-link>حسابي</a></li>
+          </ul>
+          <a href="https://wa.me/201221339731?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%83%D9%86%D8%AA%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%AC%D8%AF%D9%88%D9%84%D9%8A%20%D9%88%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA" class="nav-cta" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            تواصلي معنا
+          </a>
+        </nav>
         <a
           href="https://wa.me/201221339731?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%83%D9%86%D8%AA%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%AC%D8%AF%D9%88%D9%84%D9%8A%20%D9%88%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA"
           class="cta-btn header-cta"
@@ -556,170 +572,187 @@
           <h2 class="heading">مركز الخدمات والتقييم</h2>
         </div>
         <div class="svc-wrap">
-          <div class="svc-tabs" role="tablist">
-            <button
-              type="button"
-              role="tab"
-              class="on"
-              aria-selected="true"
-              data-t="job"
-            >
-              <b>باحثة عن عمل؟</b
-              ><span>سجّلي بياناتك وسنرشحك لأفضل الحضانات.</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-t="eval"
-            >
-              <b>قيّم حضانتك مع جدولي</b
-              ><span>احصل على تقرير تقييم احترافي وخطة تطوير.</span>
-            </button>
+          <div class="svc-side">
+            <div class="svc-tabs" role="tablist" aria-label="اختاري الخدمة">
+              <button type="button" role="tab" class="on" id="tab-job" aria-selected="true" aria-controls="form-job" data-t="job">
+                <span class="svc-ico" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
+                <b>باحثة عن عمل؟</b>
+                <span class="svc-d">سجّلي بياناتك وسنرشحك لأفضل الحضانات.</span>
+              </button>
+              <button type="button" role="tab" id="tab-eval" aria-selected="false" aria-controls="form-eval" tabindex="-1" data-t="eval">
+                <span class="svc-ico" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></span>
+                <b>قيّم حضانتك مع جدولي</b>
+                <span class="svc-d">احصل على تقرير تقييم احترافي وخطة تطوير.</span>
+              </button>
+            </div>
+            <p class="svc-note">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              <span>رسالتك بتتفتح على واتساب جاهزة، وانتِ بتضغطي إرسال بس.</span>
+            </p>
           </div>
 
-          <form class="svc-form" data-wa="job" novalidate>
-            <h3 class="svc-title">باحثة عن عمل؟</h3>
-            <div class="svc-fields">
-              <div class="f">
-                <label for="j-name">الاسم بالكامل</label
-                ><input
-                  id="j-name"
-                  name="الاسم بالكامل"
-                  autocomplete="name"
-                  required
-                />
+          <div class="svc-forms">
+            <form class="svc-form" id="form-job" role="tabpanel" aria-labelledby="tab-job" data-wa="job" novalidate>
+              <div class="svc-head">
+                <h3 class="svc-title">باحثة عن عمل؟</h3>
+                <p class="svc-sub">اكتبي بياناتك وهنرشحك للحضانات المناسبة.</p>
               </div>
-              <div class="f">
-                <label for="j-phone">رقم الهاتف</label
-                ><input
-                  id="j-phone"
-                  name="رقم الهاتف"
-                  inputmode="tel"
-                  autocomplete="tel"
-                  dir="ltr"
-                  placeholder="01XXXXXXXXX"
-                  required
-                />
+              <div class="svc-fields">
+                <div class="f">
+                  <label class="req" for="j-name">الاسم بالكامل</label>
+                  <input id="j-name" name="الاسم بالكامل" autocomplete="name" required />
+                </div>
+                <div class="f">
+                  <label class="req" for="j-phone">رقم الهاتف</label>
+                  <input id="j-phone" name="رقم الهاتف" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01XXXXXXXXX" required />
+                </div>
+                <div class="f f-full">
+                  <label for="j-city">المدينة</label>
+                  <input id="j-city" name="المدينة" autocomplete="address-level2" />
+                </div>
+                <fieldset class="f f-full">
+                  <legend>سنوات الخبرة</legend>
+                  <div class="svc-chips">
+                    <label><input type="radio" name="سنوات الخبرة" value="بدون خبرة" /><span>بدون خبرة</span></label>
+                    <label><input type="radio" name="سنوات الخبرة" value="أقل من سنتين" /><span>أقل من سنتين</span></label>
+                    <label><input type="radio" name="سنوات الخبرة" value="من ٢ إلى ٥ سنين" /><span>٢ – ٥ سنين</span></label>
+                    <label><input type="radio" name="سنوات الخبرة" value="أكتر من ٥ سنين" /><span>أكتر من ٥ سنين</span></label>
+                  </div>
+                </fieldset>
+                <div class="f f-full">
+                  <label for="j-more">تفاصيل إضافية (اختياري)</label>
+                  <textarea id="j-more" name="تفاصيل إضافية (اختياري)" rows="2"></textarea>
+                </div>
               </div>
-              <div class="f">
-                <label for="j-city">المدينة</label
-                ><input id="j-city" name="المدينة" />
+              <p class="svc-msg" role="alert"></p>
+              <button class="svc-btn" type="submit"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>أرسلي الطلب عبر واتساب</button>
+            </form>
+
+            <form class="svc-form" id="form-eval" role="tabpanel" aria-labelledby="tab-eval" data-wa="eval" novalidate hidden>
+              <div class="svc-head">
+                <h3 class="svc-title">قيّم حضانتك مع جدولي</h3>
+                <p class="svc-sub">عرّفينا بالحضانة وهنجهّز تقرير تقييم وخطة تطوير.</p>
               </div>
-              <div class="f">
-                <label for="j-exp">سنوات الخبرة</label
-                ><input id="j-exp" name="سنوات الخبرة" inputmode="numeric" />
+              <div class="svc-fields">
+                <div class="f">
+                  <label class="req" for="e-nur">اسم الحضانة</label>
+                  <input id="e-nur" name="اسم الحضانة" required />
+                </div>
+                <div class="f">
+                  <label class="req" for="e-name">اسم المسؤول</label>
+                  <input id="e-name" name="اسم المسؤول" autocomplete="name" required />
+                </div>
+                <div class="f f-full">
+                  <label class="req" for="e-phone">رقم الهاتف</label>
+                  <input id="e-phone" name="رقم الهاتف" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01XXXXXXXXX" required />
+                </div>
+                <fieldset class="f f-full">
+                  <legend>عدد الأطفال</legend>
+                  <div class="svc-chips">
+                    <label><input type="radio" name="عدد الأطفال" value="أقل من ٣٠ طفل" /><span>أقل من ٣٠</span></label>
+                    <label><input type="radio" name="عدد الأطفال" value="من ٣٠ إلى ٦٠ طفل" /><span>٣٠ – ٦٠</span></label>
+                    <label><input type="radio" name="عدد الأطفال" value="من ٦٠ إلى ١٠٠ طفل" /><span>٦٠ – ١٠٠</span></label>
+                    <label><input type="radio" name="عدد الأطفال" value="أكتر من ١٠٠ طفل" /><span>أكتر من ١٠٠</span></label>
+                  </div>
+                </fieldset>
+                <div class="f f-full">
+                  <label for="e-more">تفاصيل إضافية (اختياري)</label>
+                  <textarea id="e-more" name="تفاصيل إضافية (اختياري)" rows="2"></textarea>
+                </div>
               </div>
-              <div class="f f-full">
-                <label for="j-more">تفاصيل إضافية (اختياري)</label
-                ><textarea
-                  id="j-more"
-                  name="تفاصيل إضافية (اختياري)"
-                  rows="3"
-                ></textarea>
-              </div>
-            </div>
-            <p class="svc-msg" role="alert"></p>
-            <button class="svc-btn" type="submit">إرسال الطلب</button>
-          </form>
-          <form class="svc-form" data-wa="eval" novalidate hidden>
-            <h3 class="svc-title">قيّم حضانتك مع جدولي</h3>
-            <div class="svc-fields">
-              <div class="f">
-                <label for="e-nur">اسم الحضانة</label
-                ><input id="e-nur" name="اسم الحضانة" required />
-              </div>
-              <div class="f">
-                <label for="e-name">اسم المسؤول</label
-                ><input
-                  id="e-name"
-                  name="اسم المسؤول"
-                  autocomplete="name"
-                  required
-                />
-              </div>
-              <div class="f">
-                <label for="e-phone">رقم الهاتف</label
-                ><input
-                  id="e-phone"
-                  name="رقم الهاتف"
-                  inputmode="tel"
-                  autocomplete="tel"
-                  dir="ltr"
-                  placeholder="01XXXXXXXXX"
-                  required
-                />
-              </div>
-              <div class="f">
-                <label for="e-kids">عدد الأطفال</label
-                ><input id="e-kids" name="عدد الأطفال" inputmode="numeric" />
-              </div>
-              <div class="f f-full">
-                <label for="e-more">تفاصيل إضافية (اختياري)</label
-                ><textarea
-                  id="e-more"
-                  name="تفاصيل إضافية (اختياري)"
-                  rows="3"
-                ></textarea>
-              </div>
-            </div>
-            <p class="svc-msg" role="alert"></p>
-            <button class="svc-btn" type="submit">إرسال الطلب</button>
-          </form>
+              <p class="svc-msg" role="alert"></p>
+              <button class="svc-btn" type="submit"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>أرسلي الطلب عبر واتساب</button>
+            </form>
+          </div>
         </div>
       </div>
       <script>
-        document.querySelectorAll(".svc-tabs button").forEach(function (b) {
-          b.addEventListener("click", function () {
-            document.querySelectorAll(".svc-tabs button").forEach(function (x) {
-              x.classList.toggle("on", x === b);
-              x.setAttribute("aria-selected", x === b);
+        (function () {
+          var tabs = [].slice.call(document.querySelectorAll(".svc-tabs [role=tab]"));
+          var forms = [].slice.call(document.querySelectorAll(".svc-form"));
+
+          function select(tab, focus) {
+            tabs.forEach(function (t) {
+              var on = t === tab;
+              t.classList.toggle("on", on);
+              t.setAttribute("aria-selected", on);
+              t.tabIndex = on ? 0 : -1;
             });
-            document.querySelectorAll(".svc-form").forEach(function (f) {
-              f.hidden = f.dataset.wa !== b.dataset.t;
+            forms.forEach(function (f) {
+              f.hidden = f.dataset.wa !== tab.dataset.t;
+            });
+            if (focus) tab.focus();
+          }
+          tabs.forEach(function (t, i) {
+            t.addEventListener("click", function () { select(t); });
+            t.addEventListener("keydown", function (e) {
+              var k = e.key, n = -1;
+              if (k === "ArrowDown" || k === "ArrowLeft") n = (i + 1) % tabs.length;
+              else if (k === "ArrowUp" || k === "ArrowRight") n = (i - 1 + tabs.length) % tabs.length;
+              else if (k === "Home") n = 0;
+              else if (k === "End") n = tabs.length - 1;
+              if (n < 0) return;
+              e.preventDefault();
+              select(tabs[n], true);
             });
           });
-        });
-        document.querySelectorAll(".svc-form").forEach(function (f) {
-          f.addEventListener("submit", function (e) {
-            e.preventDefault();
-            var msg = f.querySelector(".svc-msg"),
-              lines = [],
-              ok = true,
-              phone = "";
-            msg.className = "svc-msg";
-            f.querySelectorAll("input,textarea").forEach(function (el) {
-              var v = el.value.trim();
-              if (el.required && !v) ok = false;
-              if (el.type === "tel" || el.inputMode === "tel")
-                phone = v
-                  .replace(/[٠-٩]/g, function (d) {
-                    return d.charCodeAt(0) - 1632;
-                  })
-                  .replace(/\D/g, "");
-              if (v) lines.push(el.name + ": " + v);
+
+          function digits(s) {
+            return s
+              .replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; })
+              .replace(/\D/g, "");
+          }
+
+          forms.forEach(function (f) {
+            var msg = f.querySelector(".svc-msg");
+            f.addEventListener("input", function (e) {
+              e.target.removeAttribute("aria-invalid");
+              msg.className = "svc-msg";
+              msg.textContent = "";
             });
-            if (!ok) {
-              msg.textContent = "املأ الحقول المطلوبة.";
-              return;
-            }
-            if (!/^01\d{9}$/.test(phone)) {
-              msg.textContent = "اكتب رقم تليفون مصري صحيح (11 رقم).";
-              return;
-            }
-            var title = f.querySelector(".svc-title").textContent;
-            window.open(
-              "https://wa.me/201221339731?text=" +
-                encodeURIComponent(
-                  "السلام عليكم، " + title + "\n" + lines.join("\n"),
-                ),
-              "_blank",
-              "noopener",
-            );
-            msg.className = "svc-msg ok";
-            msg.textContent = "جهّزنا رسالتك على واتساب، كمّل الإرسال من هناك.";
+            f.addEventListener("submit", function (e) {
+              e.preventDefault();
+              var lines = [], phone = "", bad = null, phoneEl = null;
+              msg.className = "svc-msg";
+              msg.textContent = "";
+              f.querySelectorAll("[aria-invalid]").forEach(function (x) { x.removeAttribute("aria-invalid"); });
+
+              f.querySelectorAll("input:not([type=radio]),textarea").forEach(function (el) {
+                var v = el.value.trim();
+                if (el.required && !v) {
+                  el.setAttribute("aria-invalid", "true");
+                  bad = bad || el;
+                }
+                if (el.inputMode === "tel") { phone = digits(v); phoneEl = el; }
+                if (v) lines.push(el.name + ": " + v);
+              });
+              f.querySelectorAll("input[type=radio]:checked").forEach(function (el) {
+                lines.push(el.name + ": " + el.value);
+              });
+
+              if (bad) {
+                msg.textContent = "املأ الحقول المطلوبة.";
+                bad.focus();
+                return;
+              }
+              if (!/^01\d{9}$/.test(phone)) {
+                phoneEl.setAttribute("aria-invalid", "true");
+                msg.textContent = "اكتب رقم تليفون مصري صحيح (11 رقم).";
+                phoneEl.focus();
+                return;
+              }
+              var title = f.querySelector(".svc-title").textContent;
+              window.open(
+                "https://wa.me/201221339731?text=" +
+                  encodeURIComponent("السلام عليكم، " + title + "\n" + lines.join("\n")),
+                "_blank",
+                "noopener"
+              );
+              msg.className = "svc-msg ok";
+              msg.textContent = "جهّزنا رسالتك على واتساب، كمّل الإرسال من هناك.";
+            });
           });
-        });
+        })();
       </script>
     </section>
     <section id="faq" class="faq-section">
@@ -1042,5 +1075,6 @@
     <script src="js/catalog.js" defer></script>
     <script src="js/common.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="js/nav.js" defer></script>
   </body>
 </html>

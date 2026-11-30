@@ -25,6 +25,8 @@ async function renderProducts() {
     const { products } = await J.loadProducts();
     const fill = (grid, type) => {
       const list = products.filter((p) => p.type === type);
+      // منتج واحد: بنشيل السكرول بار والكارت ياخد العرض كله في النص
+      grid.classList.toggle("is-single", list.length === 1);
       grid.innerHTML = list.length
         ? list.map(J.cardHTML).join("")
         : '<p class="grid-empty">المنتجات هتتضاف هنا قريب.</p>';
@@ -35,6 +37,7 @@ async function renderProducts() {
     if (extraGrid) fill(extraGrid, "extra");
   } catch (err) {
     console.error("Failed to load products:", err);
+    document.querySelectorAll(".product-grid").forEach((g) => g.classList.remove("is-single"));
     const msg =
       '<p class="grid-empty">حصلت مشكلة في تحميل المنتجات. جرّبي تحدّثي الصفحة.</p>';
     pdfGrid.innerHTML = msg;
