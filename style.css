@@ -331,7 +331,8 @@ header ul {
   .hero-btn {
     flex: 1 1 100%;
   }
-}.heading {
+}
+.heading {
   font-size: var(--fs-title);
   position: relative;
   width: fit-content;
@@ -1233,7 +1234,6 @@ header {
   text-underline-offset: 4px;
 }
 
-
 @media (max-width: 768px) {
   .steps-grid {
     grid-template-columns: 1fr;
@@ -2038,6 +2038,7 @@ header {
 .pcard-desc {
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-size: var(--fs-lg);
@@ -2851,7 +2852,6 @@ header {
   }
 }
 
-
 /* ================= scrollbars: موحّدة ومينيمال ================= */
 :root {
   --sb-size: 6px;
@@ -2946,7 +2946,9 @@ header {
   font-weight: var(--fw-bold);
   font-size: var(--fs-md);
   border-radius: var(--radius-lg);
-  transition: background-color var(--transition), color var(--transition);
+  transition:
+    background-color var(--transition),
+    color var(--transition);
 }
 .cta-bar-btn:hover {
   background: var(--primary-hover);
@@ -2966,7 +2968,6 @@ header {
 .cta-bar-link:hover {
   color: var(--primary-light);
 }
-
 
 @media (max-width: 768px) {
   .cta-inline-row,
@@ -3067,7 +3068,8 @@ header {
   color: #fff;
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
-  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--cta-accent) 70%, transparent);
+  box-shadow: 0 10px 24px -10px
+    color-mix(in srgb, var(--cta-accent) 70%, transparent);
   transition:
     transform var(--transition),
     background-color var(--transition),
@@ -3079,7 +3081,8 @@ header {
 .cta-reg__btn:hover {
   transform: translateY(-3px);
   background-color: color-mix(in srgb, var(--cta-accent) 86%, #000);
-  box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--cta-accent) 80%, transparent);
+  box-shadow: 0 14px 28px -10px
+    color-mix(in srgb, var(--cta-accent) 80%, transparent);
 }
 .cta-reg__btn:hover .icon {
   transform: translateX(-4px);
@@ -3737,13 +3740,18 @@ header a.logo:hover .logo-svg {
 
 /* ================= layout-shift fixes ================= */
 /* reserve a card row while products load (JS fills the grids later) */
-.product-grid:empty { min-height: 22rem; }
-:is(#pdf-grid, #courses-grid, #school-grid, #extra-grid).is-single { min-height: 18rem; }
+.product-grid:empty {
+  min-height: 22rem;
+}
+:is(#pdf-grid, #courses-grid, #school-grid, #extra-grid).is-single {
+  min-height: 18rem;
+}
 
 /* single-product grids: keep the (invisible) slider indicator's space on phones,
    so it does not collapse/expand when .is-single toggles */
 @media (max-width: 859px) {
-  :is(#courses-grid, #school-grid, #extra-grid).is-single + .scroll-indicator-wrap {
+  :is(#courses-grid, #school-grid, #extra-grid).is-single
+    + .scroll-indicator-wrap {
     display: block !important;
     visibility: hidden;
   }
@@ -3789,7 +3797,9 @@ header a.logo:hover .logo-svg {
   border: 0;
   border-radius: var(--radius-lg);
   font-size: var(--fs-lg);
-  transition: background-color var(--transition), transform var(--transition);
+  transition:
+    background-color var(--transition),
+    transform var(--transition);
 }
 .cta-inline-link:hover {
   background: var(--primary-hover);
@@ -3839,22 +3849,74 @@ header a.logo:hover .logo-svg {
   --pastel-yellow: #fff8e5;
   --wv-h: clamp(20px, 3.2vw, 44px);
 }
-.steps-section { background: var(--pastel-blue); --wv-from: var(--bg); }
-.method-section { --wv-from: var(--pastel-blue); }
-#pdfs { background: var(--pastel-yellow); --wv-from: var(--bg); }
-#courses { --wv-from: var(--pastel-yellow); }
-#school { background: var(--pastel-pink); --wv-from: var(--bg); }
-#extra { --wv-from: var(--pastel-pink); }
-.testimonials { background: var(--pastel-blue); --wv-from: var(--bg); }
-.svc-section { background: var(--pastel-yellow); --wv-from: var(--pastel-blue); }
-.faq-section { background: var(--pastel-pink); --wv-from: var(--pastel-yellow); }
-.tips-section { --wv-from: var(--pastel-pink); }
-.cta-reg { --wv-from: var(--bg); }
+.steps-section {
+  background: var(--pastel-blue);
+  --wv-from: var(--bg);
+}
+.method-section {
+  --wv-from: var(--pastel-blue);
+}
+#pdfs {
+  background: var(--pastel-yellow);
+  --wv-from: var(--bg);
+}
+#courses {
+  --wv-from: var(--pastel-yellow);
+}
+#school {
+  background: var(--pastel-pink);
+  --wv-from: var(--bg);
+}
+#extra {
+  --wv-from: var(--pastel-pink);
+}
+.testimonials {
+  background: var(--pastel-blue);
+  --wv-from: var(--bg);
+}
+.svc-section {
+  background: var(--pastel-yellow);
+  --wv-from: var(--pastel-blue);
+}
+.faq-section {
+  background: var(--pastel-pink);
+  --wv-from: var(--pastel-yellow);
+}
+.tips-section {
+  --wv-from: var(--pastel-pink);
+}
+.cta-reg {
+  --wv-from: var(--bg);
+}
 
-:is(.steps-section, .method-section, #pdfs, #courses, #school, #extra, .testimonials, .svc-section, .faq-section, .tips-section, .cta-reg) {
+:is(
+  .steps-section,
+  .method-section,
+  #pdfs,
+  #courses,
+  #school,
+  #extra,
+  .testimonials,
+  .svc-section,
+  .faq-section,
+  .tips-section,
+  .cta-reg
+) {
   position: relative;
 }
-:is(.steps-section, .method-section, #pdfs, #courses, #school, #extra, .testimonials, .svc-section, .faq-section, .tips-section, .cta-reg)::before {
+:is(
+  .steps-section,
+  .method-section,
+  #pdfs,
+  #courses,
+  #school,
+  #extra,
+  .testimonials,
+  .svc-section,
+  .faq-section,
+  .tips-section,
+  .cta-reg
+)::before {
   content: "";
   position: absolute;
   top: -1px;
@@ -3862,8 +3924,10 @@ header a.logo:hover .logo-svg {
   height: var(--wv-h);
   background: var(--wv-from, var(--bg));
   pointer-events: none;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V30C1000 62 800 0 600 28S200 58 0 24Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V30C1000 62 800 0 600 28S200 58 0 24Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V30C1000 62 800 0 600 28S200 58 0 24Z'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V30C1000 62 800 0 600 28S200 58 0 24Z'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
 }
 /* السكاشن اللي بادينجها صغير: مساحة للموجة فوق العنوان */
 :is(.steps-section, #pdfs, #courses, #school, #extra, .testimonials) {
@@ -3874,13 +3938,18 @@ header a.logo:hover .logo-svg {
 /* ميلة الكروت مع الماوس (JS بيحط --rx/--ry) */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .pcard.is-tilting {
-    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
-    transition: transform 90ms linear, box-shadow var(--transition);
+    transform: perspective(900px) rotateX(var(--rx, 0deg))
+      rotateY(var(--ry, 0deg)) translateY(-4px);
+    transition:
+      transform 90ms linear,
+      box-shadow var(--transition);
     will-change: transform;
   }
 }
 /* نبضة واتساب خفيفة كل كام ثانية */
-.header-cta { position: relative; }
+.header-cta {
+  position: relative;
+}
 .header-cta::after,
 .wa-float::after {
   content: "";
@@ -3893,26 +3962,47 @@ header a.logo:hover .logo-svg {
 }
 @media (prefers-reduced-motion: no-preference) {
   .header-cta::after,
-  .wa-float::after { animation: wa-ring 6s ease-out 2s infinite; }
+  .wa-float::after {
+    animation: wa-ring 6s ease-out 2s infinite;
+  }
 }
 @keyframes wa-ring {
-  0% { transform: scale(1); opacity: 0.7; }
-  14% { transform: scale(1.28, 1.5); opacity: 0; }
-  100% { transform: scale(1.28, 1.5); opacity: 0; }
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  14% {
+    transform: scale(1.28, 1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28, 1.5);
+    opacity: 0;
+  }
 }
 /* السهم يتحرك عند الوقوف */
-.cta-inline-link .icon { transition: transform 200ms ease; }
-.cta-inline-link:hover .icon { transform: translateX(-4px); }
+.cta-inline-link .icon {
+  transition: transform 200ms ease;
+}
+.cta-inline-link:hover .icon {
+  transform: translateX(-4px);
+}
 /* الأسئلة الشائعة تفتح بحركة ناعمة (المتصفحات اللي بتدعم ::details-content) */
 @media (prefers-reduced-motion: no-preference) {
   @supports selector(::details-content) {
-    .faq-list { interpolate-size: allow-keywords; }
+    .faq-list {
+      interpolate-size: allow-keywords;
+    }
     .faq-list details::details-content {
       block-size: 0;
       overflow: clip;
-      transition: block-size 0.3s ease, content-visibility 0.3s ease allow-discrete;
+      transition:
+        block-size 0.3s ease,
+        content-visibility 0.3s ease allow-discrete;
     }
-    .faq-list details[open]::details-content { block-size: auto; }
+    .faq-list details[open]::details-content {
+      block-size: auto;
+    }
   }
 }
 
@@ -3920,7 +4010,10 @@ header a.logo:hover .logo-svg {
 .steps-grid.steps-js .step-num {
   background-color: #e6e9f2;
   color: var(--text-muted);
-  transition: background-color 0.4s ease, color 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4);
 }
 .steps-grid.steps-js .step.is-on .step-num {
   background-color: var(--primary-hover);
@@ -3928,7 +4021,11 @@ header a.logo:hover .logo-svg {
   transform: scale(1.12);
 }
 @media (min-width: 761px) {
-  .steps-grid.steps-js { position: relative; padding-top: 2.75rem; margin-top: var(--space-lg); }
+  .steps-grid.steps-js {
+    position: relative;
+    padding-top: 2.75rem;
+    margin-top: var(--space-lg);
+  }
   .steps-grid.steps-js::before,
   .steps-grid.steps-js::after {
     content: "";
@@ -3939,14 +4036,18 @@ header a.logo:hover .logo-svg {
     inset-inline-start: calc((100% - 2 * var(--space-lg)) / 6);
     width: calc((200% + 2 * var(--space-lg)) / 3);
   }
-  .steps-grid.steps-js::before { background: rgba(0, 0, 0, 0.08); }
+  .steps-grid.steps-js::before {
+    background: rgba(0, 0, 0, 0.08);
+  }
   .steps-grid.steps-js::after {
     background: var(--primary-hover);
     transform: scaleX(var(--sp, 0));
     transform-origin: right;
     will-change: transform;
   }
-  .steps-grid.steps-js .step { position: relative; }
+  .steps-grid.steps-js .step {
+    position: relative;
+  }
   .steps-grid.steps-js .step::before {
     content: "";
     position: absolute;
@@ -3960,7 +4061,10 @@ header a.logo:hover .logo-svg {
     background: #fff;
     border: 3px solid #d3d8e6;
     z-index: 1;
-    transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
   }
   .steps-grid.steps-js .step.is-on::before {
     background: var(--primary-hover);
@@ -3970,7 +4074,9 @@ header a.logo:hover .logo-svg {
 }
 
 /* ---------- 7) زرار واتساب عايم (موبايل بس) ---------- */
-.wa-float { display: none; }
+.wa-float {
+  display: none;
+}
 @media (max-width: 768px) {
   .wa-float {
     position: fixed;
@@ -3990,17 +4096,31 @@ header a.logo:hover .logo-svg {
     opacity: 0;
     visibility: hidden;
     transform: translateY(12px);
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0.25s;
   }
-  .wa-float.is-on { opacity: 1; visibility: visible; transform: none; }
-  .wa-float .icon-whatsapp { color: #fff; font-size: 1.3rem; }
+  .wa-float.is-on {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .wa-float .icon-whatsapp {
+    color: #fff;
+    font-size: 1.3rem;
+  }
 }
 
 /* ===== حقل كلمة السر: أيقونة عين (SVG) ===== */
 /* الأيقونة على الشمال والنص LTR بيبدأ من الشمال، فالمسافة لازم تكون على نفس الجنب */
-.login-page .pw input { padding: 0 1rem 0 3rem; }
+.login-page .pw input {
+  padding: 0 1rem 0 3rem;
+}
 .login-page .pw input::-ms-reveal,
-.login-page .pw input::-ms-clear { display: none; }
+.login-page .pw input::-ms-clear {
+  display: none;
+}
 .login-page .pw button {
   inset-inline-end: auto;
   left: 0.4rem;
@@ -4011,13 +4131,25 @@ header a.logo:hover .logo-svg {
   height: 2.4rem;
   padding: 0;
   color: var(--text-muted);
-  transition: color 0.2s, background-color 0.2s;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
 }
-.login-page .pw button:hover { color: var(--primary-hover); background-color: var(--bg-tag); }
-.login-page .pw button svg { width: 1.3rem; height: 1.3rem; }
+.login-page .pw button:hover {
+  color: var(--primary-hover);
+  background-color: var(--bg-tag);
+}
+.login-page .pw button svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
 .login-page .pw button .eye-hide,
-.login-page .pw button[aria-pressed="true"] .eye-show { display: none; }
-.login-page .pw button[aria-pressed="true"] .eye-hide { display: block; }
+.login-page .pw button[aria-pressed="true"] .eye-show {
+  display: none;
+}
+.login-page .pw button[aria-pressed="true"] .eye-hide {
+  display: block;
+}
 
 /* ===== أسهم السلايدر + مؤشر صغير (بدل الشريط الطويل) ===== */
 .slider-ctrl {
@@ -4028,7 +4160,9 @@ header a.logo:hover .logo-svg {
   height: 2.5rem;
   margin-top: var(--space-md);
 }
-.slider-ctrl[data-off] { visibility: hidden; }
+.slider-ctrl[data-off] {
+  visibility: hidden;
+}
 .slider-btn {
   display: grid;
   place-items: center;
@@ -4041,12 +4175,29 @@ header a.logo:hover .logo-svg {
   background: #fff;
   color: var(--primary);
   cursor: pointer;
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition), opacity var(--transition);
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    opacity var(--transition);
 }
-.slider-btn svg { width: 1rem; height: 1rem; }
-.slider-btn:hover:not(:disabled) { background: var(--primary); border-color: var(--primary); color: #fff; }
-.slider-btn:disabled { opacity: 0.35; cursor: default; }
-.slider-btn:focus-visible { outline: 3px solid var(--primary-hover); outline-offset: 2px; }
+.slider-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+.slider-btn:hover:not(:disabled) {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.slider-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.slider-btn:focus-visible {
+  outline: 3px solid var(--primary-hover);
+  outline-offset: 2px;
+}
 .slider-track {
   position: relative;
   width: 64px;
