@@ -1,14 +1,21 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="panel.css"><title>لوحة الأدمن — جدولي</title></head><body>
-<div class="bar"><a href="index.html">← الموقع</a><b>لوحة الأدمن</b><button class="btn ghost sm" id="out">خروج</button></div>
-<div class="wrap" id="app" hidden>
+<div class="shell" id="app" hidden>
+<aside class="side">
+  <a class="brand" href="index.html"><img src="imgs/logo.avif" alt="جدولي"></a>
+  <nav class="nav tabs">
+    <button data-t="orders" class="on">الطلبات <span class="n" id="n-pending"></span></button>
+    <button data-t="products">المنتجات</button>
+    <button data-t="customers">العميلات</button>
+  </nav>
+  <div class="foot"><a href="index.html">← الموقع</a><button class="btn ghost sm" id="out">خروج</button></div>
+</aside>
+<main class="main">
+  <header><h1 id="title">الطلبات</h1></header>
   <div class="stats" id="stats"></div>
-  <div class="tabs"><button data-t="orders" class="on">الطلبات</button><button data-t="products">المنتجات</button><button data-t="customers">العميلات</button></div>
-
   <div id="orders" class="card tbl"></div>
-
-  <div id="products" hidden>
+  <div id="products" class="pgrid" hidden>
     <form id="pf" class="card" novalidate>
       <h3 id="pt">منتج جديد</h3><input type="hidden" id="p-id">
       <div class="grid2">
@@ -29,8 +36,8 @@
     </form>
     <div class="card" id="plist"></div>
   </div>
-
   <div id="customers" class="card tbl" hidden></div>
+</main>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script><script src="js/catalog.js"></script><script src="js/common.js"></script>
@@ -39,8 +46,11 @@ const J = window.Jadwaly, $ = (id) => document.getElementById(id), esc = J.esc, 
 const label = { pending: "بانتظار", confirmed: "مؤكد", rejected: "مرفوض" };
 let products = [];
 $("out").onclick = async () => { await J.signOut(); location.href = "index.html"; };
+const titles = { orders: "الطلبات", products: "المنتجات", customers: "العميلات" };
 document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => {
   document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
+  $("title").textContent = titles[b.dataset.t];
+  $("stats").hidden = b.dataset.t !== "orders";
   ["orders", "products", "customers"].forEach((t) => ($(t).hidden = t !== b.dataset.t));
 }));
 const date = (d) => new Date(d).toLocaleDateString("ar-EG");
@@ -56,16 +66,18 @@ async function loadAll() {
   $("stats").innerHTML = [
     [orders.filter((x) => x.status === "pending").length, "طلبات منتظرة"], [conf.length, "طلبات مؤكدة"],
     [J.fmt.format(conf.reduce((s, x) => s + +x.price, 0)), "الإيراد (ج.م)"], [cust.filter((x) => !x.is_admin).length, "عميلات"],
-  ].map(([n, l]) => `<div class="stat"><b>${n}</b>${l}</div>`).join("");
+  ].map(([n, l], i) => `<div class="stat k${i + 1}"><b>${n}</b>${l}</div>`).join("");
+  const pend = orders.filter((x) => x.status === "pending").length;
+  $("n-pending").textContent = pend || "";
 
   $("orders").innerHTML = `<table><tr><th>العميلة</th><th>التليفون</th><th>المنتج</th><th>السعر</th><th>الحالة</th><th>التاريخ</th><th></th></tr>${orders.map((x) => `<tr>
-    <td>${esc(x.profiles && x.profiles.full_name)}</td><td dir="ltr">${esc(x.profiles && x.profiles.phone)}</td><td>${esc(x.products && x.products.name)}</td>
-    <td>${x.price != null ? J.fmt.format(x.price) : "—"}</td><td><span class="tag ${x.status}">${label[x.status]}</span></td><td>${date(x.created_at)}</td>
+    <td data-l="العميلة">${esc(x.profiles && x.profiles.full_name)}</td><td data-l="التليفون" dir="ltr">${esc(x.profiles && x.profiles.phone)}</td><td data-l="المنتج">${esc(x.products && x.products.name)}</td>
+    <td data-l="السعر">${x.price != null ? J.fmt.format(x.price) : "—"}</td><td data-l="الحالة"><span class="tag ${x.status}">${label[x.status]}</span></td><td data-l="التاريخ">${date(x.created_at)}</td>
     <td>${x.status !== "confirmed" ? `<button class="btn sm" data-s="confirmed" data-id="${x.id}">تأكيد</button>` : ""}
     ${x.status === "pending" ? `<button class="btn ghost sm" data-s="rejected" data-id="${x.id}">رفض</button>` : ""}
     ${x.status !== "pending" ? `<button class="btn ghost sm" data-s="pending" data-id="${x.id}">إرجاع</button>` : ""}</td></tr>`).join("")}</table>`;
 
-  $("plist").innerHTML = products.map((x) => `<div class="row"><div><b>${esc(x.name)}</b> <small>${{ pdf: "ملف", course: "كورس", school: "تقوية", extra: "دورات" }[x.type] || x.type} — ${x.price != null ? J.fmt.format(x.price) + " ج.م" : "بدون سعر"} ${x.active ? "" : "(مخفي)"}</small></div><button class="btn ghost sm" data-edit="${x.id}">تعديل</button></div>`).join("") || "مفيش منتجات لسه.";
+  $("plist").innerHTML = products.map((x) => `<div class="row"><div><b>${esc(x.name)}</b><small>${{ pdf: "ملف", course: "كورس", school: "تقوية", extra: "دورات" }[x.type] || x.type} — ${x.price != null ? J.fmt.format(x.price) + " ج.م" : "بدون سعر"} ${x.active ? "" : "(مخفي)"}</small></div><button class="btn ghost sm" data-edit="${x.id}">تعديل</button></div>`).join("") || "مفيش منتجات لسه.";
 
   $("customers").innerHTML = `<table><tr><th>الاسم</th><th>التليفون</th><th>تاريخ التسجيل</th></tr>${cust.map((x) => `<tr><td>${esc(x.full_name)}${x.is_admin ? " (أدمن)" : ""}</td><td dir="ltr">${esc(x.phone)}</td><td>${date(x.created_at)}</td></tr>`).join("")}</table>`;
 }

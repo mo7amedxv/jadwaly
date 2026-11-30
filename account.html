@@ -1,13 +1,15 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="panel.css"><title>حسابي — جدولي</title></head><body>
-<div class="bar"><a href="index.html">← جدولي</a><span id="hello"></span>
-  <span><a id="adminLink" href="admin.html" hidden>لوحة الأدمن</a> <button class="btn ghost sm" id="out">خروج</button></span></div>
-<div class="wrap" id="app">
-  <div class="card" id="buyBox" hidden></div>
-  <h2>طلباتي</h2>
-  <div class="card" id="orders">جاري التحميل...</div>
-</div>
+<header class="top">
+  <a href="index.html"><img src="imgs/logo.avif" alt="جدولي"></a>
+  <div class="acts"><a href="index.html#pdfs">الملفات والكورسات</a><a id="adminLink" href="admin.html" hidden>لوحة الأدمن</a><button class="btn ghost sm" id="out">خروج</button></div>
+</header>
+<main class="wrap" id="app">
+  <div class="hero"><div><h1 id="hello">أهلاً بيكي</h1><p>هنا طلباتك وملفاتك وكورساتك.</p></div></div>
+  <div class="card buybox" id="buyBox" hidden></div>
+  <div class="ogrid" id="orders"><div class="empty">جاري التحميل...</div></div>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script><script src="js/catalog.js"></script><script src="js/common.js"></script>
 <script>
@@ -18,8 +20,8 @@ $("out").onclick = async () => { await J.signOut(); location.href = "index.html"
 async function loadOrders(user) {
   const { data, error } = await J.sb.from("orders").select("id,status,price,created_at,product_id,products(name)").eq("user_id", user.id).order("created_at", { ascending: false });
   const box = $("orders");
-  if (error) return (box.textContent = "مقدرتش أحمّل الطلبات.");
-  if (!data.length) return (box.innerHTML = 'لسه مفيش طلبات. <a href="index.html#pdfs">شوفي الملفات والكورسات</a>');
+  if (error) return (box.innerHTML = '<div class="empty">مقدرتش أحمّل الطلبات.</div>');
+  if (!data.length) return (box.innerHTML = '<div class="empty" style="grid-column:1/-1">لسه مفيش طلبات. <a href="index.html#pdfs">شوفي الملفات والكورسات</a></div>');
   box.innerHTML = data.map((o) => {
     const name = o.products ? o.products.name : "";
     const code = o.id.slice(0, 8);
@@ -27,7 +29,7 @@ async function loadOrders(user) {
     if (o.status === "pending" && !+o.price) extra = `<div class="note">طلبك اتسجّل، وهنأكده قريب.</div>`;
     else if (o.status === "pending") extra = `<div class="note">حوّلي <b>${J.fmt.format(o.price)} ج.م</b> فودافون كاش على <b dir="ltr">${esc(J.C.PAY_NUMBER)}</b>، وابعتي صورة التحويل واكتبي رقم الطلب <b dir="ltr">${code}</b> على <a href="${esc(J.wa("السلام عليكم، حوّلت مبلغ طلب رقم " + code + " (" + name + ")"))}" target="_blank" rel="noopener">واتساب</a>.</div>`;
     if (o.status === "confirmed") extra = `<button class="btn sm" data-open="${esc(o.product_id)}">فتح / تحميل</button>`;
-    return `<div class="row"><div><b>${esc(name)}</b><br><span class="tag ${o.status}">${label[o.status]}</span> <small>#${code}</small></div>${extra}</div>`;
+    return `<article class="oc s-${o.status}"><h3>${esc(name)}</h3><div class="meta"><span class="tag ${o.status}">${label[o.status]}</span><span dir="ltr">#${code}</span></div>${extra}</article>`;
   }).join("");
 }
 $("orders").onclick = async (e) => {
@@ -44,7 +46,7 @@ async function showBuy(id, user, reload) {
   const box = $("buyBox");
   if (!p) return;
   box.hidden = false;
-  box.innerHTML = `<h3>تأكيد الطلب</h3><p>${esc(p.name)}${+p.price ? ` — <b>${J.fmt.format(p.price)} ج.م</b>` : ""}</p><button class="btn" id="confirmBuy">اطلبي دلوقتي</button> <p class="msg" id="bmsg"></p>`;
+  box.innerHTML = `<h3>تأكيد الطلب</h3><p>${esc(p.name)}${+p.price ? ` — <b>${J.fmt.format(p.price)} ج.م</b>` : ""}</p><button class="btn" id="confirmBuy">اطلبي دلوقتي</button><p class="msg" id="bmsg"></p>`;
   $("confirmBuy").onclick = async () => {
     $("confirmBuy").disabled = true;
     const { error } = await J.sb.from("orders").insert({ user_id: user.id, product_id: p.id });
@@ -59,7 +61,7 @@ async function showBuy(id, user, reload) {
   const user = await J.getUser();
   if (!user) return location.replace("login.html?next=" + encodeURIComponent("account.html" + location.search));
   const prof = await J.getProfile();
-  $("hello").textContent = "أهلاً " + ((prof && prof.full_name) || "");
+  $("hello").textContent = "أهلاً " + ((prof && prof.full_name) || "بيكي");
   if (prof && prof.is_admin) $("adminLink").hidden = false;
   const buy = new URLSearchParams(location.search).get("buy");
   if (buy) showBuy(buy, user, () => loadOrders(user));
