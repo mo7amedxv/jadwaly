@@ -53,8 +53,10 @@
     const bar = document.createElement("div");
     bar.className = "jc-sb jc-sb-" + axis + (page ? " jc-sb-page" : "");
     bar.setAttribute("aria-hidden", "true");
-    bar.innerHTML = "<i></i>";
-    const thumb = bar.firstChild;
+    const ARR = '<svg viewBox="0 0 10 10" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 5 3.5l3 3"/></svg>';
+    bar.innerHTML = page ? `<span class="jc-arr jc-up">${ARR}</span><i></i><span class="jc-arr jc-dn">${ARR}</span>` : "<i></i>";
+    const thumb = bar.querySelector("i");
+    const upA = bar.querySelector(".jc-up"), dnA = bar.querySelector(".jc-dn");
     document.body.appendChild(bar);
 
     const scroller = () => (page ? document.scrollingElement || root : el);
@@ -93,7 +95,7 @@
       const pad = page ? 0 : 4;
 
       if (v) {
-        bar.style.cssText = `display:block;top:${top + pad}px;height:${Math.max(0, bottom - top - pad * 2)}px;width:${page ? 10 : 8}px;left:${rtl ? left + (page ? 0 : 1) : right - (page ? 10 : 9)}px`;
+        bar.style.cssText = `display:block;top:${top + pad}px;height:${Math.max(0, bottom - top - pad * 2)}px;width:${page ? 16 : 8}px;left:${page ? innerWidth - 16 : rtl ? left + 1 : right - 9}px`;
       } else {
         bar.style.cssText = `display:block;left:${left + 4}px;width:${Math.max(0, right - left - 8)}px;height:8px;top:${bottom - 9}px`;
       }
@@ -108,10 +110,11 @@
         bar.style.display = "block";
       }
 
-      const trackLen = v ? bar.clientHeight : bar.clientWidth;
+      const trackLen = (v ? bar.clientHeight : bar.clientWidth) - (page ? 40 : 0);
       const th = Math.max(28, (trackLen * size) / total);
       const max = total - size;
       const frac = clamp((v ? s.scrollTop : Math.abs(s.scrollLeft)) / max, 0, 1);
+      if (page) { upA.classList.toggle("off", s.scrollTop <= 0); dnA.classList.toggle("off", s.scrollTop >= max - 1); }
       tgt.off = frac * (trackLen - th); tgt.th = th; tgt.rtl = rtl;
       if (!cur.init) { cur.off = tgt.off; cur.th = tgt.th; cur.init = true; }
       animate();
@@ -143,6 +146,17 @@
     }
 
     bar.addEventListener("pointerdown", (e) => {
+      const arr = e.target.closest && e.target.closest(".jc-arr");
+      if (arr) {
+        const dir = arr.classList.contains("jc-up") ? -1 : 1, d = scroller();
+        d.scrollBy({ top: dir * 120, behavior: "smooth" });
+        const t0 = setTimeout(() => { rep_ = setInterval(() => d.scrollBy({ top: dir * 28, behavior: "instant" }), 16); }, 380);
+        let rep_ = 0;
+        const stopRep = () => { clearTimeout(t0); clearInterval(rep_); removeEventListener("pointerup", stopRep); removeEventListener("pointercancel", stopRep); };
+        addEventListener("pointerup", stopRep); addEventListener("pointercancel", stopRep);
+        e.preventDefault();
+        return;
+      }
       const s = scroller();
       const size = v ? s.clientHeight : s.clientWidth, total = v ? s.scrollHeight : s.scrollWidth;
       if (e.target === thumb) {
@@ -158,7 +172,7 @@
     bar.addEventListener("pointermove", (e) => {
       if (!drag) return;
       const s = scroller();
-      const trackLen = v ? bar.clientHeight : bar.clientWidth;
+      const trackLen = (v ? bar.clientHeight : bar.clientWidth) - (page ? 40 : 0);
       const th = v ? thumb.offsetHeight : thumb.offsetWidth;
       let d = (((v ? e.clientY : e.clientX) - drag.p) * (drag.total - drag.size)) / Math.max(1, trackLen - th);
       if (!v && rtl) d = -d;
