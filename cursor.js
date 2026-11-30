@@ -49,7 +49,7 @@
   }, { passive: true });
 
   /* ================= unified custom scrollbars ================= */
-  const SKIP = ".curricula-marquee, [data-no-sb], .jc-sb, .jc-dot, .jc-ring";
+  const SKIP = ".curricula-marquee, .product-grid, .tips-grid, [data-no-sb], .jc-sb, .jc-dot, .jc-ring";
   const all = new Set();
   const byEl = new Map(); // element -> { x, y }
   let raf = 0;

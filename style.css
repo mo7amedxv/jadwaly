@@ -3995,3 +3995,72 @@ header a.logo:hover .logo-svg {
   .wa-float.is-on { opacity: 1; visibility: visible; transform: none; }
   .wa-float .icon-whatsapp { color: #fff; font-size: 1.3rem; }
 }
+
+/* ===== حقل كلمة السر: أيقونة عين (SVG) ===== */
+/* الأيقونة على الشمال والنص LTR بيبدأ من الشمال، فالمسافة لازم تكون على نفس الجنب */
+.login-page .pw input { padding: 0 1rem 0 3rem; }
+.login-page .pw input::-ms-reveal,
+.login-page .pw input::-ms-clear { display: none; }
+.login-page .pw button {
+  inset-inline-end: auto;
+  left: 0.4rem;
+  right: auto;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  color: var(--text-muted);
+  transition: color 0.2s, background-color 0.2s;
+}
+.login-page .pw button:hover { color: var(--primary-hover); background-color: var(--bg-tag); }
+.login-page .pw button svg { width: 1.3rem; height: 1.3rem; }
+.login-page .pw button .eye-hide,
+.login-page .pw button[aria-pressed="true"] .eye-show { display: none; }
+.login-page .pw button[aria-pressed="true"] .eye-hide { display: block; }
+
+/* ===== أسهم السلايدر + مؤشر صغير (بدل الشريط الطويل) ===== */
+.slider-ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: 2.5rem;
+  margin-top: var(--space-md);
+}
+.slider-ctrl[data-off] { visibility: hidden; }
+.slider-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid #e0e3ea;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--primary);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), opacity var(--transition);
+}
+.slider-btn svg { width: 1rem; height: 1rem; }
+.slider-btn:hover:not(:disabled) { background: var(--primary); border-color: var(--primary); color: #fff; }
+.slider-btn:disabled { opacity: 0.35; cursor: default; }
+.slider-btn:focus-visible { outline: 3px solid var(--primary-hover); outline-offset: 2px; }
+.slider-track {
+  position: relative;
+  width: 64px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.09);
+}
+.slider-thumb {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 30%;
+  border-radius: inherit;
+  background: var(--primary-hover);
+  will-change: transform;
+}

@@ -49,69 +49,61 @@ async function renderProducts() {
 
 const productsReady = renderProducts();
 
-function initGrid(grid) {
-  if (grid.dataset.indicator) return;
-  grid.dataset.indicator = "1";
-  const wrap = document.createElement("div");
-  wrap.className = "scroll-indicator-wrap";
-  wrap.innerHTML =
-    '<div class="scroll-track"><div class="scroll-thumb"></div></div>';
-  grid.after(wrap);
+const SLIDER_ARROW = (d) =>
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
 
-  const track = wrap.querySelector(".scroll-track");
-  const thumb = wrap.querySelector(".scroll-thumb");
+// small controls under every horizontal slider: prev arrow, tiny progress pill, next arrow
+function initSlider(grid) {
+  if (grid.dataset.slider) return;
+  grid.dataset.slider = "1";
 
-  function updateThumb() {
+  const ctrl = document.createElement("div");
+  ctrl.className = "slider-ctrl";
+  ctrl.setAttribute("data-off", "");
+  ctrl.innerHTML =
+    '<button type="button" class="slider-btn" data-dir="-1" aria-label="السابق">' + SLIDER_ARROW("m9 6 6 6-6 6") + "</button>" +
+    '<div class="slider-track" aria-hidden="true"><div class="slider-thumb"></div></div>' +
+    '<button type="button" class="slider-btn" data-dir="1" aria-label="التالي">' + SLIDER_ARROW("m15 6-6 6 6 6") + "</button>";
+  grid.after(ctrl);
+
+  const [prev, next] = ctrl.querySelectorAll(".slider-btn");
+  const track = ctrl.querySelector(".slider-track");
+  const thumb = ctrl.querySelector(".slider-thumb");
+  const isRtl = () => getComputedStyle(grid).direction === "rtl";
+
+  function update() {
     const max = grid.scrollWidth - grid.clientWidth;
-    const pct = max > 0 ? Math.abs(grid.scrollLeft) / max : 0;
-    const tw = (grid.clientWidth / grid.scrollWidth) * 100;
-    thumb.style.width = tw.toFixed(1) + "%";
-    thumb.style.marginRight = (pct * (100 - tw)).toFixed(2) + "%";
+    const off = max <= 1 || grid.classList.contains("is-single");
+    ctrl.toggleAttribute("data-off", off);
+    if (off) return;
+    const pos = Math.abs(grid.scrollLeft);
+    const pct = Math.min(1, Math.max(0, pos / max));
+    const tw = Math.max(20, (track.clientWidth * grid.clientWidth) / grid.scrollWidth);
+    const x = pct * (track.clientWidth - tw);
+    thumb.style.width = tw.toFixed(1) + "px";
+    thumb.style.transform = "translateX(" + (isRtl() ? -x : x).toFixed(1) + "px)";
+    prev.disabled = pos <= 1;
+    next.disabled = pos >= max - 1;
   }
 
-  grid._updateThumb = updateThumb;
-  grid.addEventListener("scroll", updateThumb, { passive: true });
-  window.addEventListener("resize", updateThumb, { passive: true });
-  updateThumb();
-
-  let isDragging = false;
-  let startX = 0;
-  let startScroll = 0;
-
-  thumb.style.cursor = "grab";
-
-  thumb.addEventListener("mousedown", (e) => {
-    isDragging = true;
-    startX = e.pageX;
-    startScroll = grid.scrollLeft;
-    thumb.style.cursor = "grabbing";
-    thumb.style.transition = "none";
-    e.preventDefault();
+  ctrl.addEventListener("click", (e) => {
+    const b = e.target.closest(".slider-btn");
+    if (!b || b.disabled) return;
+    const card = grid.firstElementChild;
+    const gap = parseFloat(getComputedStyle(grid).columnGap) || 16;
+    const step = (card ? card.getBoundingClientRect().width : grid.clientWidth * 0.8) + gap;
+    grid.scrollBy({ left: +b.dataset.dir * (isRtl() ? -1 : 1) * step, behavior: "smooth" });
   });
 
-  document.addEventListener("mousemove", (e) => {
-    if (!isDragging) return;
-    const delta = e.pageX - startX;
-    const scrollRatio = grid.scrollWidth / track.clientWidth;
-    grid.scrollLeft = startScroll + delta * scrollRatio;
-  });
-
-  document.addEventListener("mouseup", () => {
-    if (!isDragging) return;
-    isDragging = false;
-    thumb.style.cursor = "grab";
-    thumb.style.transition = "";
-  });
+  grid.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update, { passive: true });
+  window.addEventListener("load", update);
+  if ("ResizeObserver" in window) new ResizeObserver(update).observe(grid);
+  new MutationObserver(update).observe(grid, { childList: true });
+  update();
 }
 
-// indicators are created up-front (no late insertion below the grids); after the
-// products render we only refresh the thumb size
-document.querySelectorAll(".product-grid").forEach(initGrid);
-productsReady.then(() =>
-  document
-    .querySelectorAll(".product-grid")
-    .forEach((g) => g._updateThumb && g._updateThumb()),
-);
+document.querySelectorAll(".product-grid, .tips-grid").forEach(initSlider);
 
 (function () {
   const root = document.querySelector(".curricula-marquee");
