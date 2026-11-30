@@ -311,3 +311,31 @@ productsReady.then(() =>
 
   data.forEach((d) => observer.observe(d.el));
 })();
+
+(function () {
+  const el = document.querySelector(".cta-reg");
+  if (!el) return;
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+  el.classList.add("is-armed");
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      el.classList.add("is-in");
+      io.disconnect();
+    },
+    { threshold: 0.2 },
+  );
+  io.observe(el);
+})();
+
+(function () {
+  const header = document.querySelector("header");
+  if (!header) return;
+  const update = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+})();
