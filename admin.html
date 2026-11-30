@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="panel.css"><title>لوحة الأدمن — جدولي</title></head><body>
-<div class="shell" id="app" hidden>
-<aside class="side">
+<div class="desk" id="app" hidden>
+<header class="mast">
   <a class="brand" href="index.html"><img src="imgs/logo.avif" alt="جدولي"></a>
-  <nav class="nav tabs">
+  <nav class="tabs">
     <button data-t="orders" class="on">الطلبات <span class="n" id="n-pending"></span></button>
     <button data-t="products">المنتجات</button>
     <button data-t="customers">العميلات</button>
   </nav>
-  <div class="foot"><a href="index.html">← الموقع</a><button class="btn ghost sm" id="out">خروج</button></div>
-</aside>
-<main class="main">
-  <header><h1 id="title">الطلبات</h1></header>
+  <div class="foot"><a href="index.html">الموقع</a><button class="btn ghost sm" id="out">خروج</button></div>
+</header>
+<main class="sheet">
+  <h1 id="title">الطلبات</h1>
   <div class="stats" id="stats"></div>
   <div id="orders" class="card tbl"></div>
   <div id="products" class="pgrid" hidden>
