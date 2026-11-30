@@ -165,15 +165,19 @@ productsReady.then(() =>
     return hovering || dragging || touching;
   }
 
+  let rafId = 0;
+  let visible = true;
   function tick(t) {
-    const dt = last ? (t - last) / 1000 : 0;
+    rafId = 0;
+    if (!visible) { last = 0; return; }
+    const dt = last ? Math.min((t - last) / 1000, 0.1) : 0;
     last = t;
     if (!isPaused() && !reduceMotion) {
       pos += SPEED * dt;
       viewport.scrollLeft = pos;
       wrap();
     }
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
   }
 
   viewport.addEventListener(
@@ -255,7 +259,15 @@ productsReady.then(() =>
 
   window.addEventListener("load", measure);
   measure();
-  requestAnimationFrame(tick);
+  if (!reduceMotion) {
+    rafId = requestAnimationFrame(tick);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((es) => {
+        visible = es[0].isIntersecting;
+        if (visible && !rafId) { last = 0; rafId = requestAnimationFrame(tick); }
+      }).observe(root);
+    }
+  }
 })();
 
 (function () {

@@ -68,7 +68,7 @@
     document.body.appendChild(bar);
 
     const scroller = () => (page ? document.scrollingElement || root : el);
-    let drag = null, hE = false, hB = false, timer = 0, rtl = false;
+    let drag = null, hE = false, hB = false, timer = 0, rtl = false, rtlKnown = null, lastHit = 0, covered = false;
     const hold = () => hE || hB || !!drag;
 
     function show() {
@@ -93,7 +93,8 @@
         r = el.getBoundingClientRect();
         if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return hide();
       }
-      rtl = getComputedStyle(page ? root : el).direction === "rtl";
+      if (rtlKnown === null) rtlKnown = getComputedStyle(page ? root : el).direction === "rtl";
+      rtl = rtlKnown;
       bar.dir = rtl ? "rtl" : "ltr";
 
       const top = page ? 0 : clamp(r.top, 0, innerHeight);
@@ -112,12 +113,16 @@
 
       // keep the bar hidden when something else (modal/overlay) covers the scroller
       if (!page) {
-        bar.style.display = "none";
-        const px = v ? (rtl ? left + 24 : right - 24) : clamp((left + right) / 2, 0, innerWidth - 1);
-        const py = v ? clamp((top + bottom) / 2, 0, innerHeight - 1) : bottom - 24;
-        const hit = document.elementFromPoint(px, py);
-        if (hit && !el.contains(hit) && !hit.closest(".jc-sb")) return;
-        bar.style.display = "block";
+        // hit-testing is expensive: re-check at most every 300ms and reuse the answer in between
+        const now = performance.now();
+        if (now - lastHit > 300) {
+          lastHit = now;
+          const px = v ? (rtl ? left + 24 : right - 24) : clamp((left + right) / 2, 0, innerWidth - 1);
+          const py = v ? clamp((top + bottom) / 2, 0, innerHeight - 1) : bottom - 24;
+          const hit = document.elementFromPoint(px, py);
+          covered = !!(hit && !el.contains(hit) && !hit.closest(".jc-sb"));
+        }
+        if (covered) { bar.style.display = "none"; return; }
       }
 
       const trackLen = (v ? bar.clientHeight : bar.clientWidth) - (page ? 40 : 0);
@@ -224,22 +229,27 @@
 
   // page scrollbar + wheel smoothing removed: the page uses the browser's native scrolling
   addEventListener("scroll", (e) => {
-    const m = byEl.get(e.target === document ? root : e.target);
+    const t = e.target === document ? root : e.target;
+    const m = byEl.get(t);
+    // ignore scrolls that no custom bar cares about (e.g. the auto-scrolling marquee, every frame)
+    if (!m && t !== root) return;
     if (m) { if (m.x) m.x.show(); if (m.y) m.y.show(); }
     schedule();
   }, { passive: true, capture: true });
   let rsT = 0;
-  addEventListener("resize", () => { schedule(); clearTimeout(rsT); rsT = setTimeout(scan, 300); }, { passive: true });
+  addEventListener("resize", () => { schedule(); clearTimeout(rsT); rsT = setTimeout(() => idle(scan), 300); }, { passive: true });
   if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(document.body);
 
   const own = (n) => n.nodeType === 1 && n.closest && n.closest(".jc-sb,.jc-dot,.jc-ring");
   let scanT = 0;
   new MutationObserver((muts) => {
     if (!muts.some((m) => !own(m.target) && (m.type === "attributes" || [...m.addedNodes, ...m.removedNodes].some((n) => !own(n))))) return;
-    clearTimeout(scanT); scanT = setTimeout(scan, 500);
+    clearTimeout(scanT); scanT = setTimeout(() => idle(scan), 600);
   }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
 
-  scan();
-  addEventListener("load", scan);
-  setTimeout(scan, 1500);
+  // the full-DOM scan is heavy: run it when the browser is idle, not during page load
+  function idle(f) { "requestIdleCallback" in window ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 200); }
+  if (document.readyState === "complete") idle(scan);
+  else addEventListener("load", () => idle(scan));
+  setTimeout(() => idle(scan), 1500);
 })();
