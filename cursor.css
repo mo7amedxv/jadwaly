@@ -37,8 +37,12 @@ html.jc-on :disabled { cursor: not-allowed !important; }
 @media (prefers-reduced-motion: reduce) { .jc-ring { transition: opacity .25s; } }
 
 /* ===== scrollbars: native ones hidden, replaced by unified custom bars (cursor.js) ===== */
-html.jc-on, html.jc-on * { scrollbar-width: none !important; }
-html.jc-on *::-webkit-scrollbar, html.jc-on::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+/* same condition cursor.js checks, so the scrollbar never "disappears" after load */
+@media (hover: hover) and (pointer: fine) {
+  /* only inner scrollers are replaced; the page keeps its native scrollbar */
+  html body * { scrollbar-width: none !important; }
+  html body *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+}
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* old per-slider indicator is replaced by the unified bar */

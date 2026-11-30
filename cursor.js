@@ -26,19 +26,27 @@
     set("jc-text", !!text);
     set("jc-label", !!card && !text);
     set("jc-link", !!link && !card);
-    if (card) label.textContent = card.dataset.cursor || "شوفي";
+    if (card) {
+      const buy = t.closest(".pcard-btn:not(:disabled):not([aria-disabled='true'])");
+      label.textContent = (buy && buy.dataset.cursor) || (buy ? "شراء" : card.dataset.cursor || "شوفي");
+    }
   }, { passive: true });
   addEventListener("pointerdown", () => set("jc-down", true));
   addEventListener("pointerup", () => set("jc-down", false));
   document.addEventListener("mouseleave", () => set("jc-show", false));
   document.addEventListener("mouseenter", () => set("jc-show", true));
 
-  (function loop() {
+  let running = false;
+  function loop() {
     rx += (x - rx) * (reduce ? 1 : 0.18);
     ry += (y - ry) * (reduce ? 1 : 0.18);
     ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
-    requestAnimationFrame(loop);
-  })();
+    running = !reduce && (Math.abs(x - rx) > 0.1 || Math.abs(y - ry) > 0.1);
+    if (running) requestAnimationFrame(loop);
+  }
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType === "mouse" && !running) { running = true; requestAnimationFrame(loop); }
+  }, { passive: true });
 
   /* ================= unified custom scrollbars ================= */
   const SKIP = ".curricula-marquee, [data-no-sb], .jc-sb, .jc-dot, .jc-ring";
@@ -93,11 +101,13 @@
       const left = page ? 0 : clamp(r.left, 0, innerWidth);
       const right = page ? innerWidth : clamp(r.right, 0, innerWidth);
       const pad = page ? 0 : 4;
+      // product sliders: sit the bar below the cards instead of over their bottom edge
+      const gap = !page && el.matches && el.matches(".product-grid") ? 18 : 0;
 
       if (v) {
         bar.style.cssText = `display:block;top:${top + pad}px;height:${Math.max(0, bottom - top - pad * 2)}px;width:${page ? 16 : 8}px;left:${page ? innerWidth - 16 : rtl ? left + 1 : right - 9}px`;
       } else {
-        bar.style.cssText = `display:block;left:${left + 4}px;width:${Math.max(0, right - left - 8)}px;height:8px;top:${bottom - 9}px`;
+        bar.style.cssText = `display:block;left:${left + 4}px;width:${Math.max(0, right - left - 8)}px;height:8px;top:${Math.min(bottom - 9 + gap, innerHeight - 9)}px`;
       }
 
       // keep the bar hidden when something else (modal/overlay) covers the scroller
@@ -212,91 +222,24 @@
     schedule();
   }
 
-  ensure(root, "y", true);
+  // page scrollbar + wheel smoothing removed: the page uses the browser's native scrolling
   addEventListener("scroll", (e) => {
     const m = byEl.get(e.target === document ? root : e.target);
     if (m) { if (m.x) m.x.show(); if (m.y) m.y.show(); }
     schedule();
   }, { passive: true, capture: true });
-  addEventListener("resize", () => { schedule(); scan(); }, { passive: true });
+  let rsT = 0;
+  addEventListener("resize", () => { schedule(); clearTimeout(rsT); rsT = setTimeout(scan, 300); }, { passive: true });
   if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(document.body);
 
   const own = (n) => n.nodeType === 1 && n.closest && n.closest(".jc-sb,.jc-dot,.jc-ring");
   let scanT = 0;
   new MutationObserver((muts) => {
     if (!muts.some((m) => !own(m.target) && (m.type === "attributes" || [...m.addedNodes, ...m.removedNodes].some((n) => !own(n))))) return;
-    clearTimeout(scanT); scanT = setTimeout(scan, 250);
-  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "style"] });
+    clearTimeout(scanT); scanT = setTimeout(scan, 500);
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
 
   scan();
   addEventListener("load", scan);
-  setTimeout(scan, 800);
-  setTimeout(scan, 2000);
-
-  /* ================= smooth mouse-wheel scrolling (free, no snapping) ================= */
-  if (!reduce) {
-    const states = new WeakMap(), active = new Set();
-    const NO = ".curricula-marquee, [data-no-sb]";
-    const page = () => document.scrollingElement || root;
-    const bodyLocked = () => getComputedStyle(document.body).overflowY === "hidden" || getComputedStyle(root).overflowY === "hidden";
-    const range = (sc, axis) => {
-      if (axis === "y") return [0, sc.scrollHeight - sc.clientHeight];
-      const m = sc.scrollWidth - sc.clientWidth;
-      return getComputedStyle(sc === page() ? root : sc).direction === "rtl" ? [-m, 0] : [0, m];
-    };
-    const can = (sc, axis, dir) => {
-      const [lo, hi] = range(sc, axis), pos = axis === "y" ? sc.scrollTop : sc.scrollLeft;
-      return dir > 0 ? pos < hi - 1 : pos > lo + 1;
-    };
-    function find(t, axis, dir) {
-      for (let el = t; el && el !== document.body && el !== root; el = el.parentElement) {
-        if (el.matches && el.matches(NO)) return null;
-        const big = axis === "y" ? el.scrollHeight > el.clientHeight + 1 : el.scrollWidth > el.clientWidth + 1;
-        if (!big) continue;
-        const cs = getComputedStyle(el);
-        if (!/(auto|scroll)/.test(axis === "y" ? cs.overflowY : cs.overflowX)) continue;
-        if (can(el, axis, dir)) return el;
-      }
-      if (bodyLocked()) return null;
-      const p = page();
-      return can(p, axis, dir) ? p : null;
-    }
-    function run(sc, s) {
-      if (s.raf) return;
-      const step = () => {
-        let busy = false;
-        for (const [key, prop] of [["ty", "top"], ["tx", "left"]]) {
-          if (s[key] == null) continue;
-          const cur = prop === "top" ? sc.scrollTop : sc.scrollLeft, d = s[key] - cur;
-          if (Math.abs(d) < 1) { sc.scrollTo({ [prop]: s[key], behavior: "instant" }); s[key] = null; continue; }
-          sc.scrollTo({ [prop]: cur + Math.sign(d) * Math.max(1, Math.abs(d) * 0.14), behavior: "instant" });
-          busy = true;
-        }
-        if (busy) s.raf = requestAnimationFrame(step); else { s.raf = 0; active.delete(s); }
-      };
-      active.add(s);
-      s.raf = requestAnimationFrame(step);
-    }
-    addEventListener("wheel", (e) => {
-      if (e.ctrlKey || e.defaultPrevented) return;
-      let dx = e.deltaX, dy = e.deltaY;
-      if (e.deltaMode === 1) { dx *= 16; dy *= 16; } else if (e.deltaMode === 2) { dx *= innerHeight; dy *= innerHeight; }
-      if (e.shiftKey && !dx) { dx = dy; dy = 0; }
-      const axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y", d = axis === "x" ? dx : dy;
-      if (!d || (e.deltaMode === 0 && Math.abs(d) < 40)) return; // trackpads are already smooth
-      const sc = find(e.target, axis, Math.sign(d));
-      if (!sc) return;
-      e.preventDefault();
-      let s = states.get(sc);
-      if (!s) states.set(sc, (s = { ty: null, tx: null, raf: 0 }));
-      const key = axis === "y" ? "ty" : "tx";
-      const [lo, hi] = range(sc, axis);
-      if (s[key] == null) s[key] = axis === "y" ? sc.scrollTop : sc.scrollLeft;
-      s[key] = clamp(s[key] + d, lo, hi);
-      run(sc, s);
-    }, { passive: false });
-    const stop = () => active.forEach((s) => { s.ty = null; s.tx = null; });
-    addEventListener("pointerdown", stop, { passive: true });
-    addEventListener("keydown", stop, { passive: true });
-  }
+  setTimeout(scan, 1500);
 })();

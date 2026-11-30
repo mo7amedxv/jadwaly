@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preload" href="fonts/readex-pro-v27-arabic-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/readex-pro-v27-arabic-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/readex-pro-v27-arabic-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="panel.css"><title>حسابي — جدولي</title><style>
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip{position:absolute;top:-100px;inset-inline-start:8px;background:#111;color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
@@ -8,6 +8,7 @@
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style><link rel="stylesheet" href="cursor.css?v=7" />
 <script src="cursor.js?v=7" defer></script>
+<link rel="stylesheet" href="motion.css?v=1" />
 </head><body>
 <a class="skip" href="#app">تخطي إلى المحتوى الرئيسي</a>
 <header class="top">
@@ -40,6 +41,42 @@ async function loadOrders(user) {
     if (o.status === "confirmed") extra = `<button type="button" class="btn sm" data-open="${esc(o.product_id)}" aria-label="فتح أو تحميل ${esc(name)} (يفتح في نافذة جديدة)">فتح / تحميل</button>`;
     return `<article class="oc s-${o.status}" aria-labelledby="oh-${code}"><div class="stub"><span>طلب رقم</span><b dir="ltr">${code}</b></div><div class="body"><h3 id="oh-${code}">${esc(name)}</h3><span class="tag ${o.status}">${label[o.status]}</span>${extra}</div></article>`;
   }).join("");
+  celebrate(data);
+}
+
+/* كونفيتي خفيف مرة واحدة لكل طلب اتأكد */
+function celebrate(list) {
+  try {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const key = "jd_celebrated";
+    let seen = [];
+    try { seen = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+    const fresh = list.filter((o) => o.status === "confirmed" && !seen.includes(o.id));
+    if (!fresh.length) return;
+    try { localStorage.setItem(key, JSON.stringify(seen.concat(fresh.map((o) => o.id)).slice(-100))); } catch (e) {}
+    burst();
+  } catch (e) {}
+}
+function burst() {
+  const colors = ["#be185d", "#ff6aa3", "#2b31a1", "#ffc83d", "#25d366"];
+  const layer = document.createElement("div");
+  layer.setAttribute("aria-hidden", "true");
+  layer.style.cssText = "position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:200";
+  document.body.appendChild(layer);
+  const w = innerWidth, h = innerHeight, N = 48;
+  let done = 0;
+  for (let i = 0; i < N; i++) {
+    const p = document.createElement("i"), s = 6 + Math.random() * 6;
+    p.style.cssText = `position:absolute;top:0;left:${w / 2}px;width:${s}px;height:${s * (Math.random() > 0.5 ? 1 : 0.45)}px;background:${colors[i % 5]};border-radius:${Math.random() > 0.6 ? "50%" : "2px"}`;
+    layer.appendChild(p);
+    const dx = (Math.random() - 0.5) * w * 0.9, up = h * (0.15 + Math.random() * 0.2), fall = h * (0.55 + Math.random() * 0.35), rot = Math.random() * 720 - 360;
+    p.animate([
+      { transform: `translate(0,${h * 0.3}px) rotate(0deg)`, opacity: 1 },
+      { transform: `translate(${dx * 0.6}px,${h * 0.3 - up}px) rotate(${rot / 2}deg)`, opacity: 1, offset: 0.35 },
+      { transform: `translate(${dx}px,${h * 0.3 + fall}px) rotate(${rot}deg)`, opacity: 0 },
+    ], { duration: 1600 + Math.random() * 900, easing: "cubic-bezier(.2,.7,.3,1)", delay: Math.random() * 150, fill: "forwards" })
+      .onfinish = () => { if (++done === N) layer.remove(); };
+  }
 }
 $("orders").onclick = async (e) => {
   const pid = e.target.dataset && e.target.dataset.open;

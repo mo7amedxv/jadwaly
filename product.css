@@ -232,3 +232,8 @@
   .pd-main > *, .pd-section, .pd-skel-media, .pd-skel-lines span { animation: none; }
   .pd-btn, .pd-rcard { transition: none; }
 }
+
+/* ===== layout-shift fixes ===== */
+.pd-wrap { min-height: 70vh; }
+.pd-skel { min-height: 420px; }
+.pd-features i, .pd-trust i { flex: none; width: 1.2rem; text-align: center; }

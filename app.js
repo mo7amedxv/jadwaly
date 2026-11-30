@@ -69,6 +69,7 @@ function initGrid(grid) {
     thumb.style.marginRight = (pct * (100 - tw)).toFixed(2) + "%";
   }
 
+  grid._updateThumb = updateThumb;
   grid.addEventListener("scroll", updateThumb, { passive: true });
   window.addEventListener("resize", updateThumb, { passive: true });
   updateThumb();
@@ -103,8 +104,13 @@ function initGrid(grid) {
   });
 }
 
+// indicators are created up-front (no late insertion below the grids); after the
+// products render we only refresh the thumb size
+document.querySelectorAll(".product-grid").forEach(initGrid);
 productsReady.then(() =>
-  document.querySelectorAll(".product-grid").forEach(initGrid),
+  document
+    .querySelectorAll(".product-grid")
+    .forEach((g) => g._updateThumb && g._updateThumb()),
 );
 
 (function () {
@@ -338,4 +344,88 @@ productsReady.then(() =>
   const update = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
   window.addEventListener("scroll", update, { passive: true });
   update();
+})();
+
+/* ===================== حياة أكتر ===================== */
+const _reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const _clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+
+/* 4) ميلة كروت المنتجات مع الماوس */
+(function () {
+  if (_reduce || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const MAX = 5;
+  let cur = null, ev = null, raf = 0;
+  const reset = () => {
+    if (!cur) return;
+    cur.classList.remove("is-tilting");
+    cur.style.removeProperty("--rx");
+    cur.style.removeProperty("--ry");
+    cur = null;
+  };
+  const apply = () => {
+    raf = 0;
+    if (!cur || !ev) return;
+    const r = cur.getBoundingClientRect();
+    const px = (ev.clientX - r.left) / r.width - 0.5;
+    const py = (ev.clientY - r.top) / r.height - 0.5;
+    cur.style.setProperty("--ry", (px * MAX * 2).toFixed(2) + "deg");
+    cur.style.setProperty("--rx", (-py * MAX * 2).toFixed(2) + "deg");
+  };
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const card = e.target.closest && e.target.closest(".pcard:not(.is-skeleton)");
+    if (!card || card.parentElement.classList.contains("is-single")) return reset();
+    if (card !== cur) { reset(); cur = card; card.classList.add("is-tilting"); }
+    ev = e;
+    if (!raf) raf = requestAnimationFrame(apply);
+  }, { passive: true });
+  document.addEventListener("mouseleave", reset);
+  addEventListener("scroll", reset, { passive: true });
+})();
+
+/* 5) الخطوات: الخط بيتملي والأرقام بتتفعّل مع السكرول */
+(function () {
+  const grid = document.querySelector(".steps-grid");
+  if (!grid || _reduce) return;
+  const steps = Array.from(grid.querySelectorAll(".step"));
+  grid.classList.add("steps-js");
+  const wide = matchMedia("(min-width: 761px)");
+  const marks = [0.05, 0.5, 0.95];
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const vh = innerHeight;
+    if (wide.matches) {
+      const p = _clamp((vh * 0.85 - grid.getBoundingClientRect().top) / (vh * 0.45), 0, 1);
+      grid.style.setProperty("--sp", p.toFixed(3));
+      steps.forEach((s, i) => s.classList.toggle("is-on", p >= (marks[i] ?? 1)));
+    } else {
+      steps.forEach((s) => s.classList.toggle("is-on", s.getBoundingClientRect().top < vh * 0.8));
+    }
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", req, { passive: true });
+  update();
+})();
+
+/* 7) زرار واتساب عايم على الموبايل بعد أول سكرول */
+(function () {
+  const src = document.querySelector(".header-cta");
+  if (!src) return;
+  const a = document.createElement("a");
+  a.className = "wa-float";
+  a.href = src.href;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.setAttribute("aria-label", "كلمينا على واتساب (يفتح في نافذة جديدة)");
+  a.innerHTML = '<svg class="icon icon-whatsapp" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>كلمينا</span>';
+  document.body.appendChild(a);
+  let scrolled = false, atFooter = false;
+  const sync = () => a.classList.toggle("is-on", scrolled && !atFooter);
+  addEventListener("scroll", () => { const s = scrollY > 400; if (s !== scrolled) { scrolled = s; sync(); } }, { passive: true });
+  const footer = document.querySelector(".site-footer");
+  if (footer && "IntersectionObserver" in window) {
+    new IntersectionObserver((es) => { atFooter = es.some((e) => e.isIntersecting); sync(); }).observe(footer);
+  }
 })();
