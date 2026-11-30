@@ -1,4 +1,4 @@
-const whatsappNumber = "201024165262"; // used by js/common.js if needed
+const whatsappNumber = "201221339731"; // used by js/common.js if needed
 
 // Products come from js/common.js: the database when accounts are set up,
 // otherwise the built-in list in js/catalog.js.
