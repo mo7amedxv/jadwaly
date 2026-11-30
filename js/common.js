@@ -26,22 +26,24 @@
       products: data.map((r) => ({
         id: r.id, type: r.type, name: r.name, desc: r.description, price: r.price != null ? +r.price : null,
         was: r.was_price ? +r.was_price : 0, badge: r.badge, featured: r.featured, img: r.image_url,
+        details: r.details, features: r.features, // اختياريين: لو الأعمدة موجودة بتتعرض في صفحة التفاصيل
       })),
     };
   }
 
   function cardHTML(p) {
     const saving = p.was && p.price ? p.was - p.price : 0;
-    const label = p.type === "course" ? "سجّلي الآن" : "اشتري الآن";
+    const label = p.type === "course" || p.type === "extra" ? "سجّلي الآن" : "اشتري الآن";
+    const details = p.id ? `product.html?id=${encodeURIComponent(p.id)}` : `product.html?n=${encodeURIComponent(p.name)}`;
     const href = p.id ? `account.html?buy=${encodeURIComponent(p.id)}` : wa(`السلام عليكم، حابة أشتري: ${p.name}`);
     return `
       <article class="pcard${p.featured ? " pcard--featured" : ""}">
         <div class="pcard-media">
-          ${p.img ? `<img width="400" height="300" loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}">` : ""}
+          ${p.img ? `<a href="${esc(details)}" class="pcard-link" tabindex="-1" aria-hidden="true"><img width="400" height="300" loading="lazy" src="${esc(p.img)}" alt=""></a>` : ""}
           ${p.badge ? `<span class="pcard-badge">${esc(p.badge)}</span>` : ""}
         </div>
         <div class="pcard-body">
-          <h3 class="pcard-title">${esc(p.name)}</h3>
+          <h3 class="pcard-title"><a href="${esc(details)}" class="pcard-link">${esc(p.name)}</a></h3>
           <p class="pcard-desc">${esc(p.desc)}</p>
           ${saving > 0 ? `<p class="pcard-save">وفّري ${fmt.format(saving)} ج.م عن شراء الباقتين لوحدهم</p>` : ""}
           <div class="pcard-footer">

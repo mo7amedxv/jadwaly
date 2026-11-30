@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="product.css" />
+    <link rel="shortcut icon" href="imgs/fav.avif" type="image/x-icon" />
+    <meta
+      name="description"
+      content="تفاصيل المنتج من جدولي"
+      id="pd-meta-desc"
+    />
+    <title>جدولي — تفاصيل المنتج</title>
+  </head>
+  <body class="pd-page">
+    <header>
+      <div class="container">
+        <div class="logo-wrapper">
+          <a href="index.html" class="logo">
+            <img width="150" height="100" src="imgs/logo.avif" alt="logo"
+          /></a>
+        </div>
+        <input type="checkbox" name="" id="menu-toggle" />
+        <label for="menu-toggle" class="menu-btn">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="index.html#pdfs">الملفات</a></li>
+          <li><a href="index.html#courses">الكورسات</a></li>
+          <li><a href="index.html#extra">الدورات</a></li>
+          <li><a href="login.html" data-account-link>حسابي</a></li>
+        </ul>
+        <a
+          href="https://wa.me/201024165262"
+          class="cta-btn header-cta"
+          target="_blank"
+          rel="noopener"
+        >
+          <i class="fab fa-whatsapp"></i>
+          تواصلي معنا
+        </a>
+      </div>
+    </header>
+
+    <main class="pd-wrap" id="pd-root">
+      <div class="pd-skel" aria-hidden="true">
+        <div class="pd-skel-media"></div>
+        <div class="pd-skel-lines">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </main>
+
+    <div class="pd-footer">
+      <a href="index.html">← الرجوع للموقع</a>
+      <span>© جدولي JADWALY</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/common.js"></script>
+    <script src="product.js"></script>
+  </body>
+</html>
