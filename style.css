@@ -2760,6 +2760,7 @@ footer {
   background: var(--primary-hover);
   color: #fff;
 }
+
 .svc-tabs [role="tab"].on .svc-d {
   color: #cbd0da;
 }
@@ -2999,6 +3000,7 @@ footer {
     row-gap: 0.5rem;
     padding: 1rem;
   }
+
   .svc-ico {
     grid-row: auto;
     width: 2.4rem;
@@ -3008,6 +3010,9 @@ footer {
     display: none;
   }
   .svc-note {
+    display: none;
+  }
+  .svc-tabs .svc-ico {
     display: none;
   }
 }
