@@ -3,7 +3,8 @@
 <link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="panel.css"><title>حسابي — جدولي</title></head><body>
 <header class="top">
   <a href="index.html"><img src="imgs/logo.avif" alt="جدولي"></a>
-  <div class="acts"><a href="index.html#pdfs">الملفات والكورسات</a><a id="adminLink" href="admin.html" hidden>لوحة الأدمن</a><button class="btn ghost sm" id="out">خروج</button></div>
+  <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="acts"><span></span><span></span><span></span></button>
+  <div class="acts" id="acts"><a href="index.html#pdfs">الملفات والكورسات</a><a id="adminLink" href="admin.html" hidden>لوحة الأدمن</a><button class="btn ghost sm" id="out">خروج</button></div>
 </header>
 <main class="wrap" id="app">
   <div class="hero"><div><h1 id="hello">أهلاً بيكي</h1><p>طلباتك وملفاتك وكورساتك كلها هنا.</p></div></div>
@@ -15,6 +16,7 @@
 <script>
 const J = window.Jadwaly, $ = (id) => document.getElementById(id), esc = J.esc;
 const label = { pending: "بانتظار التحويل", confirmed: "تم التأكيد", rejected: "مرفوض" };
+$("burger").onclick = () => { const o = $("acts").classList.toggle("open"); $("burger").setAttribute("aria-expanded", o); };
 $("out").onclick = async () => { await J.signOut(); location.href = "index.html"; };
 
 async function loadOrders(user) {

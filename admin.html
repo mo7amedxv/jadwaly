@@ -4,12 +4,15 @@
 <div class="desk" id="app" hidden>
 <header class="mast">
   <a class="brand" href="index.html"><img src="imgs/logo.avif" alt="جدولي"></a>
+  <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <div class="menu" id="menu">
   <nav class="tabs">
     <button data-t="orders" class="on">الطلبات <span class="n" id="n-pending"></span></button>
     <button data-t="products">المنتجات</button>
     <button data-t="customers">العميلات</button>
   </nav>
   <div class="foot"><a href="index.html">الموقع</a><button class="btn ghost sm" id="out">خروج</button></div>
+  </div>
 </header>
 <main class="sheet">
   <h1 id="title">الطلبات</h1>
@@ -46,10 +49,12 @@ const J = window.Jadwaly, $ = (id) => document.getElementById(id), esc = J.esc, 
 const label = { pending: "بانتظار", confirmed: "مؤكد", rejected: "مرفوض" };
 let products = [];
 $("out").onclick = async () => { await J.signOut(); location.href = "index.html"; };
+$("burger").onclick = () => { const o = $("menu").classList.toggle("open"); $("burger").setAttribute("aria-expanded", o); };
 const titles = { orders: "الطلبات", products: "المنتجات", customers: "العميلات" };
 document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => {
   document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
   $("title").textContent = titles[b.dataset.t];
+  $("menu").classList.remove("open"); $("burger").setAttribute("aria-expanded", "false");
   $("stats").hidden = b.dataset.t !== "orders";
   ["orders", "products", "customers"].forEach((t) => ($(t).hidden = t !== b.dataset.t));
 }));
