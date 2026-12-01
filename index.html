@@ -25,7 +25,18 @@
       type="font/woff2"
       crossorigin
     />
+    <script>
+      // شاشة الدخول: مرة واحدة في الجلسة
+      (function () {
+        try { if (sessionStorage.getItem("jadwaly-intro")) return; } catch (e) {}
+        var d = document.documentElement;
+        d.classList.add("has-loader");
+        setTimeout(function () { d.classList.remove("has-loader"); }, 9000);
+      })();
+    </script>
+    <link rel="stylesheet" href="loader.css?v=4" />
     <link rel="stylesheet" href="style.css" />
+    <script src="loader.js?v=4" defer></script>
     <link
       rel="shortcut icon"
       href="imgs/fav.avif"
@@ -129,6 +140,17 @@
         />
       </symbol>
     </svg>
+    <div id="loader" class="ld" role="status" aria-live="polite" aria-busy="true" aria-label="جاري تحميل الصفحة">
+      <div class="ld-stage">
+        <div class="ld-core">
+          <svg class="ld-logo" viewBox="0 0 281 165" aria-hidden="true"><use href="#logo-full" /></svg>
+          <div class="ld-grid" aria-hidden="true"></div>
+          <div class="ld-count" aria-hidden="true"><span class="ld-pct">٠</span><small>٪</small></div>
+          <div class="ld-bar" aria-hidden="true"><i></i></div>
+          <p class="ld-msg">بنجهّز جدولك…</p>
+        </div>
+      </div>
+    </div>
     <header>
       <div class="container">
         <div class="logo-wrapper">

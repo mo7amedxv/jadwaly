@@ -1,0 +1,172 @@
+/* ============ جدولي — اللودر: جدول أسبوعي بيتملي لحد ما الصفحة تجهز ============ */
+/* مخفي افتراضيًا. بيظهر بس لما سكريبت الـ head يضيف .has-loader */
+.ld { display: none; }
+html.has-loader { overflow: hidden; }
+html.has-loader .ld { display: block; }
+
+.ld {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  font-family: var(--font, "Readex Pro Arabic", sans-serif);
+  color: #1a2788;
+  --logo-word: #1a2788;
+  --logo-accent: #ff4d86;
+}
+.ld.is-exit { pointer-events: none; }
+
+/* الخلفية: كريمي دافي مع لمسة لون في الأركان */
+.ld-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(55% 45% at 88% 8%, rgba(255, 77, 134, 0.16), transparent 70%),
+    radial-gradient(60% 50% at 8% 92%, rgba(255, 209, 102, 0.3), transparent 70%),
+    radial-gradient(45% 40% at 10% 12%, rgba(157, 184, 255, 0.25), transparent 70%),
+    #fff9f2;
+  will-change: transform;
+}
+
+.ld-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1rem;
+}
+
+.ld-logo { width: min(48vw, 190px); height: auto; display: block; }
+
+/* ---------- الجدول ---------- */
+.ld-grid {
+  width: min(70vw, 250px);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+.ld-day {
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 600;
+  opacity: 0.55;
+  padding-bottom: 1px;
+}
+.ld-c {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 11px;
+  background: rgba(26, 39, 136, 0.07);
+  transition: background 0.25s ease;
+}
+/* الخانة اللي جاي دورها */
+.ld-c.next { animation: ld-next 1s ease-in-out infinite; }
+@keyframes ld-next { 50% { background: rgba(26, 39, 136, 0.16); } }
+
+/* الخانة المتملية: لون + خط صغير كإنه اسم حصة */
+.ld-c.on {
+  background: var(--c);
+  box-shadow: 0 8px 14px -8px var(--c);
+  animation: ld-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.ld-c.on::after {
+  content: "";
+  position: absolute;
+  inset-inline: 22%;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.78);
+}
+@keyframes ld-pop { from { transform: scale(0.35); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ---------- العدّاد والنص ---------- */
+.ld-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15em;
+  line-height: 1;
+  font-weight: 600;
+  font-size: clamp(2.1rem, 9vw, 2.8rem);
+  font-variant-numeric: tabular-nums;
+}
+.ld-count small { font-size: 0.45em; color: #ff4d86; }
+
+/* شريط التقدم الرفيع: بيتملي من اليمين لليسار زي اتجاه القراية */
+.ld-bar {
+  width: min(70vw, 250px);
+  height: 3px;
+  margin-top: -0.25rem;
+  border-radius: 9999px;
+  background: rgba(26, 39, 136, 0.1);
+  overflow: hidden;
+}
+.ld-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(to left, #ff4d86, #ffd166);
+  transform: scaleX(0);
+  transform-origin: right center;
+}
+[dir="ltr"] .ld-bar i, html[lang="en"] .ld-bar i { transform-origin: left center; background: linear-gradient(to right, #ff4d86, #ffd166); }
+
+.ld-msg {
+  min-height: 1.8em;
+  margin: 0;
+  font-size: var(--fs-lg, 1rem);
+  font-weight: 500;
+  opacity: 0.75;
+  animation: ld-msg 0.5s ease;
+}
+@keyframes ld-msg { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- الخروج: الخانات بتختفي واحدة واحدة والستارة بتطلع لفوق ---------- */
+.ld.is-exit .ld-c {
+  animation: ld-out 0.28s ease calc(var(--i, 0) * 7ms) forwards;
+}
+@keyframes ld-out { to { transform: scale(0); opacity: 0; } }
+
+
+/* الخروج على مراحل: العدّاد والشريط والنص الأول، بعدين اللوجو يرفع نفسه، بعدين الستارة */
+.ld-logo { transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) 0.08s; }
+.ld-count, .ld-bar, .ld-msg { transition: opacity 0.18s ease, transform 0.18s ease; }
+.ld.is-exit .ld-count,
+.ld.is-exit .ld-bar,
+.ld.is-exit .ld-msg { opacity: 0; transform: translateY(6px); animation: none; }
+.ld.is-exit .ld-logo { transform: scale(1.08); }
+
+.ld-core { transition: transform 0.3s ease 0.28s, opacity 0.25s ease 0.3s; }
+.ld.is-exit .ld-core { transform: translateY(-16px); opacity: 0; }
+
+.ld-stage {
+  border-radius: 0;
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1) 0.34s,
+              border-radius 0.6s ease 0.34s;
+}
+.ld.is-exit .ld-stage {
+  transform: translateY(-104%);
+  border-radius: 0 0 50% 50% / 0 0 12vh 12vh;
+}
+
+/* لمن المستخدم مفعّل تقليل الحركة: ظهور واختفاء ناعم بس */
+@media (prefers-reduced-motion: reduce) {
+  .ld-c.on, .ld-c.next, .ld-msg { animation: none; }
+}
+.ld.is-fade { opacity: 0; transition: opacity 0.25s ease; }
+.ld.is-fade .ld-stage, .ld.is-fade .ld-core { transition: none; }
+.ld.is-fade .ld-logo, .ld.is-fade .ld-count, .ld.is-fade .ld-bar, .ld.is-fade .ld-msg { transition: none; }
+
+/* ============ الصفحة تستنى اللودر يخلص ============ */
+/* طول ما .has-loader موجودة، كل أنيميشنات CSS في الصفحة واقفة على أول فريم.
+   أول ما loader.js يشيل الكلاس بتبدأ من الأول. اللودر نفسه مستثنى. */
+html.has-loader body > :not(#loader),
+html.has-loader body > :not(#loader) *,
+html.has-loader body > :not(#loader) *::before,
+html.has-loader body > :not(#loader) *::after {
+  animation-play-state: paused !important;
+}
