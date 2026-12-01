@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/readex-pro-v27-arabic-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/readex-pro-v27-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="panel.css"><title>حسابي — جدولي</title></head><body>
+<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="cursor.css?v=7"><script src="cursor.js?v=7" defer></script><title>حسابي — جدولي</title></head><body>
 <a class="skip" href="#app">تخطي إلى المحتوى الرئيسي</a>
 <header class="top">
   <a href="index.html" aria-label="جدولي — الصفحة الرئيسية للموقع"><img src="imgs/logo.avif" alt=""></a>
@@ -127,4 +127,5 @@ async function showBuy(id, user, reload) {
   if (buy) showBuy(buy, user, () => loadOrders(user));
   loadOrders(user);
 })();
-</script></body></html>
+</script>
+<script src="ctxmenu.js" defer></script></body></html>

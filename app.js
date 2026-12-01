@@ -103,7 +103,7 @@ function initSlider(grid) {
   update();
 }
 
-document.querySelectorAll(".product-grid, .tips-grid").forEach(initSlider);
+document.querySelectorAll(".product-grid, .tips-grid, .testimonials-grid").forEach(initSlider);
 
 (function () {
   const root = document.querySelector(".curricula-marquee");

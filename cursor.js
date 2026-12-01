@@ -48,6 +48,9 @@
     if (e.pointerType === "mouse" && !running) { running = true; requestAnimationFrame(loop); }
   }, { passive: true });
 
+  /* small screens: use the browser's native scrollbars */
+  if (matchMedia("(max-width: 859px)").matches) return;
+
   /* ================= unified custom scrollbars ================= */
   const SKIP = ".curricula-marquee, .product-grid, .tips-grid, [data-no-sb], .jc-sb, .jc-dot, .jc-ring";
   const all = new Set();
@@ -227,7 +230,8 @@
     schedule();
   }
 
-  // page scrollbar + wheel smoothing removed: the page uses the browser's native scrolling
+  // page scrollbar: the native one is browser chrome (cursor can't be styled over it), so it is replaced by the custom bar
+  ensure(root, "y", true);
   addEventListener("scroll", (e) => {
     const t = e.target === document ? root : e.target;
     const m = byEl.get(t);

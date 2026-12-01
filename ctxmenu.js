@@ -5,6 +5,10 @@
   if (window.__jdCtx) return;
   window.__jdCtx = true;
 
+  // root folder of the site = the folder this script lives in, so links work from any page depth (blogs/, etc.)
+  const cs = document.currentScript;
+  const BASE = cs && cs.src ? new URL(".", cs.src).href : new URL(".", location.href).href;
+
   const WA = (window.JADWALY_CONFIG && window.JADWALY_CONFIG.WHATSAPP) || "201221339731";
   const NATIVE = 'input,textarea,select,[contenteditable="true"],video,audio,canvas,iframe,object,embed';
   const ICON = {
@@ -15,13 +19,13 @@
     reload: "M20 12a8 8 0 11-2.3-5.7M20 4v5h-5", back: "M5 12h14M13 6l6 6-6 6",
     copy: "M9 9h11v12H9zM5 15V3h11", open: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6", image: "M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6",
   };
-  const accountHref = () => { const a = document.querySelector("[data-account-link]"); return (a && a.getAttribute("href")) || "login.html"; };
+  const accountHref = () => { const a = document.querySelector("[data-account-link]"); return (a && a.getAttribute("href")) || BASE + "account.html"; };
   const safeUrl = (u) => /^(https?:|mailto:|tel:)/i.test(u || "");
 
   const GENERAL = [
-    { t: "الرئيسية", i: "home", href: () => "index.html" },
-    { t: "الملفات", i: "file", href: () => "index.html#pdfs" },
-    { t: "الكورسات", i: "cap", href: () => "index.html#courses" },
+    { t: "الرئيسية", i: "home", href: () => BASE + "index.html" },
+    { t: "الملفات", i: "file", href: () => BASE + "index.html#pdfs" },
+    { t: "الكورسات", i: "cap", href: () => BASE + "index.html#courses" },
     { t: "حسابي", i: "user", href: accountHref },
     { sep: 1 },
     { t: "كلمينا على واتساب", i: "wa", ext: 1, href: () => "https://wa.me/" + WA + "?text=" + encodeURIComponent("السلام عليكم، كنت حابة أسأل عن ملفات ودورات جدولي") },

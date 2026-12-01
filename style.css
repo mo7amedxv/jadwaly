@@ -670,6 +670,26 @@ header ul {
   }
 }
 
+/* Small screens: swipeable row, same as product cards */
+@media (max-width: 899px) {
+  .testimonials-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-block: var(--space-xs);
+    scrollbar-width: none;
+  }
+
+  .testimonials-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .testimonials-grid .tcard {
+    flex: 0 0 min(78vw, 320px);
+    scroll-snap-align: start;
+  }
+}
+
 .tcard {
   position: relative;
   display: flex;
@@ -4242,5 +4262,27 @@ input, textarea, select, [contenteditable] { -webkit-user-select: text; user-sel
       .pcard-btn, .svc-btn, .slider-btn, .cta-bar-btn, .cta-reg__btn, .menu-btn, .nav-close, .pd-btn):active:not(:disabled, [aria-disabled="true"]) {
     transform: none;
     opacity: 0.8; /* feedback without motion */
+  }
+}
+
+/* ===== سلايدر الآراء: الكارت بيقف في النص والأسهم بتنقل كارت كارت ===== */
+@media (max-width: 899px) {
+  .testimonials .container {
+    container-type: inline-size;
+  }
+  .testimonials-grid {
+    /* عرض الشاشة كله (الكونتينر + البادينج بتاعه) عشان الكروت اللي جنب تبان */
+    --full: calc(100cqw + 2 * var(--space-md));
+    --tw: min(calc(var(--full) * 0.8), 340px);
+    --edge: calc((var(--full) - var(--tw)) / 2);
+    gap: var(--space-sm);
+    margin-inline: calc(-1 * var(--space-md));
+    padding-inline: var(--edge);
+    scroll-padding-inline: var(--edge);
+  }
+  .testimonials-grid .tcard {
+    flex: 0 0 var(--tw);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
   }
 }
