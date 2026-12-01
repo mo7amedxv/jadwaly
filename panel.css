@@ -210,3 +210,64 @@ input[type=file]::file-selector-button{margin-inline-end:.75rem;min-height:40px;
   .fbar .btn{flex:1 1 0;min-width:0;padding-inline:.75rem}
   .fbar #psave{flex:2 1 0}
 }
+
+/* ===== confirm dialog (replaces browser confirm) ===== */
+#cd{border:0;border-radius:20px;padding:0;width:min(420px,calc(100vw - 2rem));margin:auto;color:var(--ink);box-shadow:0 20px 50px rgba(20,16,24,.35)}
+#cd::backdrop{background:rgba(20,16,24,.55)}
+.cd-in{padding:1.25rem;display:grid;gap:.5rem}
+.cd-in h2{font-size:1.25rem}.cd-in p{color:var(--muted)}
+.cd-btns{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.75rem}
+.btn.bad{background:var(--bad);border-color:var(--bad)}
+.btn.bad:hover{background:#861a14;border-color:#861a14}
+@media(max-width:639px){#cd{margin-bottom:max(1rem,env(safe-area-inset-bottom))}}
+
+/* ===== editor: flat + full-screen on phones ===== */
+.lbl{font-weight:500;font-size:.9375rem;margin-top:.25rem}
+.fpick{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
+#pf .fpick-in{position:absolute;width:1px;height:1px;min-height:0;padding:0;margin:-1px;opacity:0;overflow:hidden;border:0}
+#pf .fpick-in:focus-visible+label{outline:3px solid #1a73e8;outline-offset:2px}
+.fpick .hint{margin:0;flex:1 1 8rem;overflow-wrap:anywhere}
+.check{justify-content:space-between;min-height:52px;padding-block:.25rem;border-bottom:1px solid var(--line)}
+.check input{order:2}
+.check:last-of-type{border-bottom:0}
+@media(max-width:639px){
+  #pf{inset:0;height:100dvh;max-height:none;border-radius:0}
+  .fhead{border-radius:0;padding-top:max(.5rem,env(safe-area-inset-top))}
+  .fbody{flex:1;padding:.25rem 1rem 1.5rem}
+  fieldset{padding:1.25rem 0}
+  input:not([type=checkbox]),select,textarea{border-radius:var(--r-sm);border-width:1.5px}
+  .fbar{box-shadow:none}
+}
+
+/* ===== press feedback + no accidental selection on controls ===== */
+/* Controls only: never body text, prices, phone numbers, order codes or inputs. */
+:is(button, summary, [role="button"], .btn, .btn-primary, .cta-btn, .header-cta, .nav-cta, .hero-btn,
+    .pcard-btn, .svc-btn, .slider-btn, .cta-bar-btn, .cta-reg__btn, .menu-btn, .nav-close, .pd-btn) {
+  -webkit-tap-highlight-color: transparent; /* the blue/grey flash on tap */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;               /* no double-tap delay; pinch-zoom still works */
+  transition-property: transform, background-color, color, border-color, box-shadow, opacity;
+  transition-duration: 0.15s;
+  transition-timing-function: ease;
+}
+:is(button, summary, [role="button"], .btn, .btn-primary, .cta-btn, .header-cta, .nav-cta, .hero-btn,
+    .pcard-btn, .svc-btn, .slider-btn, .cta-bar-btn, .cta-reg__btn, .menu-btn, .nav-close, .pd-btn):active:not(:disabled, [aria-disabled="true"]) {
+  transform: scale(0.96);
+}
+/* purely decorative bits */
+.icon, i[class*="fa-"], .pcard-badge, .pd-badge { -webkit-user-select: none; user-select: none; }
+/* form fields must always stay selectable (Safari breaks typing otherwise) */
+input, textarea, select, [contenteditable] { -webkit-user-select: text; user-select: text; }
+@media (prefers-reduced-motion: reduce) {
+  :is(button, summary, [role="button"], .btn, .btn-primary, .cta-btn, .header-cta, .nav-cta, .hero-btn,
+      .pcard-btn, .svc-btn, .slider-btn, .cta-bar-btn, .cta-reg__btn, .menu-btn, .nav-close, .pd-btn):active:not(:disabled, [aria-disabled="true"]) {
+    transform: none;
+    opacity: 0.8; /* feedback without motion */
+  }
+}
+/* panel extras: big list rows get a gentler press */
+@media (prefers-reduced-motion: no-preference) {
+  .row[role="button"]:active:not(:disabled) { transform: scale(0.985); }
+}

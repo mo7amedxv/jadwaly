@@ -4215,3 +4215,32 @@ header a.logo:hover .logo-svg {
   background: var(--primary-hover);
   will-change: transform;
 }
+
+/* ===== press feedback + no accidental selection on controls ===== */
+/* Controls only: never body text, prices, phone numbers, order codes or inputs. */
+:is(button, summary, [role="button"], .btn, .btn-primary, .cta-btn, .header-cta, .nav-cta, .hero-btn,
+    .pcard-btn, .svc-btn, .slider-btn, .cta-bar-btn, .cta-reg__btn, .menu-btn, .nav-close, .pd-btn) {
+  -webkit-tap-highlight-color: transparent; /* the blue/grey flash on tap */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;               /* no double-tap delay; pinch-zoom still works */
+  transition-property: transform, background-color, color, border-color, box-shadow, opacity;
+  transition-duration: 0.15s;
+  transition-timing-function: ease;
+}
+:is(button, summary, [role="button"], .btn, .btn-primary, .cta-btn, .header-cta, .nav-cta, .hero-btn,
+    .pcard-btn, .svc-btn, .slider-btn, .cta-bar-btn, .cta-reg__btn, .menu-btn, .nav-close, .pd-btn):active:not(:disabled, [aria-disabled="true"]) {
+  transform: scale(0.96);
+}
+/* purely decorative bits */
+.icon, i[class*="fa-"], .pcard-badge, .pd-badge { -webkit-user-select: none; user-select: none; }
+/* form fields must always stay selectable (Safari breaks typing otherwise) */
+input, textarea, select, [contenteditable] { -webkit-user-select: text; user-select: text; }
+@media (prefers-reduced-motion: reduce) {
+  :is(button, summary, [role="button"], .btn, .btn-primary, .cta-btn, .header-cta, .nav-cta, .hero-btn,
+      .pcard-btn, .svc-btn, .slider-btn, .cta-bar-btn, .cta-reg__btn, .menu-btn, .nav-close, .pd-btn):active:not(:disabled, [aria-disabled="true"]) {
+    transform: none;
+    opacity: 0.8; /* feedback without motion */
+  }
+}

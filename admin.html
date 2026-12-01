@@ -43,7 +43,8 @@
     </fieldset>
     <fieldset><legend>الصورة <span aria-hidden="true">*</span><span class="sr-only">(مطلوبة)</span></legend>
       <label for="p-img">رابط الصورة</label><input id="p-img" dir="ltr" aria-required="true" aria-describedby="img-hint" placeholder="imgs/pdf1.avif أو https://...">
-      <label for="p-file">أو ارفعي صورة من الجهاز</label><input id="p-file" type="file" accept="image/*" aria-describedby="img-hint">
+      <span class="lbl" id="p-file-l">أو ارفعي صورة من الجهاز</span>
+      <div class="fpick"><input id="p-file" class="fpick-in" type="file" accept="image/*" aria-labelledby="p-file-l" aria-describedby="img-hint"><label for="p-file" class="btn ghost sm">اختيار صورة</label><span class="hint" id="p-fname" aria-live="polite">لسه ما اخترتيش صورة</span></div>
       <small class="hint" id="img-hint">حطي رابط الصورة أو ارفعي صورة من الموبايل.</small>
     </fieldset>
     <fieldset><legend>رابط التحميل / الدخول</legend>
@@ -62,6 +63,8 @@
   </div>
 </form>
 </div>
+<dialog id="cd" aria-labelledby="cd-t" aria-describedby="cd-d"><div class="cd-in"><h2 id="cd-t"></h2><p id="cd-d"></p>
+  <div class="cd-btns"><button type="button" class="btn ghost" id="cd-no">رجوع</button><button type="button" class="btn bad" id="cd-yes"></button></div></div></dialog>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script><script src="js/catalog.js"></script><script src="js/common.js"></script>
@@ -73,6 +76,15 @@ let products = [], orders = [], filter = "all", firstLoad = true;
 $("out").onclick = async () => { await J.signOut(); location.href = "index.html"; };
 let tt;
 const toast = (m, err) => { const t = $("toast"); t.textContent = m; t.className = "show" + (err ? " err" : ""); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); };
+
+/* in-page confirm (replaces the browser's confirm()) */
+const ask = (title, text, yes) => new Promise((res) => {
+  const d = $("cd"); $("cd-t").textContent = title; $("cd-d").textContent = text; $("cd-yes").textContent = yes;
+  const done = (v) => { d.close(); d.onclose = null; res(v); };
+  $("cd-no").onclick = () => done(false); $("cd-yes").onclick = () => done(true);
+  d.onclose = () => res(false); d.onclick = (e) => { if (e.target === d) done(false); };
+  d.showModal(); $("cd-no").focus();
+});
 
 /* editor dialog */
 let lastFocus = null;
@@ -147,15 +159,16 @@ $("orders").onclick = async (e) => {
   if (!b) return;
   if (b.dataset.f) { filter = b.dataset.f; renderOrders(); const again = $("orders").querySelector(`[data-f="${filter}"]`); if (again) again.focus(); return; }
   if (b.dataset.del) {
-    if (!confirm("هتتمسح الطلب ده نهائيًا ومش هينفع ترجّعيه. متأكدة؟")) return;
+    if (!(await ask("حذف الطلب نهائيًا؟", "الطلب هيتمسح ومش هينفع ترجّعيه.", "حذف نهائي"))) return;
     b.disabled = true;
     const { data, error } = await sb.from("orders").delete().eq("id", b.dataset.del).select("id");
-    if (error || !data || !data.length) { b.disabled = false; toast("معرفناش نمسح الطلب. اتأكدي من صلاحية الحذف في Supabase.", true); return; }
+    if (error) { console.error(error); b.disabled = false; toast("معرفناش نمسح الطلب: " + (error.message || error.code), true); return; }
+    if (!data || !data.length) { b.disabled = false; toast("مفيش حاجة اتمسحت: الصلاحية (RLS) رفضت الحذف.", true); return; }
     await loadAll(); toast("تم حذف الطلب"); return;
   }
   const { s, id } = b.dataset;
   if (!s) return;
-  if (s === "rejected" && !confirm("متأكدة إنك عايزة ترفضي الطلب ده؟")) return;
+  if (s === "rejected" && !(await ask("رفض الطلب؟", "هيظهر للعميلة إن طلبها اترفض. تقدري ترجّعيه للانتظار بعدين.", "رفض الطلب"))) return;
   b.disabled = true;
   const { error } = await sb.from("orders").update({ status: s }).eq("id", id);
   if (error) { b.disabled = false; toast("معرفناش نحدّث الطلب. جرّبي تاني.", true); } else { await loadAll(); toast(s === "confirmed" ? "تم تأكيد الطلب" : s === "rejected" ? "تم رفض الطلب" : "رجع الطلب للانتظار"); }
@@ -168,9 +181,10 @@ function fillForm(p) {
   $("p-price").value = p && p.price != null ? p.price : ""; $("p-was").value = (p && p.was_price) || ""; $("p-badge").value = (p && p.badge) || "";
   $("p-sort").value = p ? p.sort_order : 0; $("p-desc").value = (p && p.description) || ""; $("p-img").value = (p && p.image_url) || "";
   $("p-url").value = url || ""; $("p-featured").checked = !!(p && p.featured); $("p-active").checked = p ? p.active : true;
-  $("p-file").value = ""; $("pmsg").textContent = "";
+  $("p-file").value = ""; $("p-fname").textContent = "لسه ما اخترتيش صورة"; $("pmsg").textContent = "";
   $("pf").querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
 }
+$("p-file").onchange = () => { const f = $("p-file").files[0]; $("p-fname").textContent = f ? f.name : "لسه ما اخترتيش صورة"; };
 $("pnew").onclick = () => { fillForm(null); closeEditor(); };
 $("pclose").onclick = closeEditor;
 $("pnew2").onclick = () => openEditor(null);
