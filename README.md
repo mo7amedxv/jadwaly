@@ -8,8 +8,8 @@
 
 # Jadwaly — جدولي
 
-**A storefront and order-management site for digital nursery-management files and training courses.**
-Arabic (RTL) UI · static front end · Supabase back end
+**A small storefront for nursery-management PDFs and training courses, with manual order approval.**
+Arabic (RTL) interface · static front end · Supabase back end
 
 <br/>
 
@@ -29,89 +29,72 @@ Arabic (RTL) UI · static front end · Supabase back end
 
 ## Overview
 
-Jadwaly sells PDF packs and courses to nursery owners and teachers. Customers browse the catalog, create an account with a phone number, place an order, pay manually through Vodafone Cash, and download the purchased file once an administrator confirms the payment.
+Jadwaly sells digital files and courses to nursery owners and teachers in Egypt. A customer browses the catalog, signs up with a phone number, places an order, and pays by Vodafone Cash. An admin checks the transfer by hand and marks the order confirmed, and only then does the download link appear on the customer's account page.
 
-The project is a **buildless static site**: plain HTML, CSS and JavaScript served as-is. All dynamic behavior (catalog, authentication, orders, admin tools) runs in the browser against a Supabase project. There is no application server in this repository.
+There is no application server here. The repository is plain HTML, CSS and JavaScript, served as-is, and everything dynamic (catalog, login, orders, the admin panel) is the browser talking directly to Supabase. That keeps hosting free and deployment trivial, but it also means the real access rules live in Supabase, not in this code. More on that under [Security model](#security-model).
 
-The audience for this document is a developer taking over maintenance of the site.
+If you're picking this project up to maintain it, the sections you most need are [Configuration](#configuration), [Backend schema](#backend-schema-not-in-this-repository) and [Development guidelines](#development-guidelines).
 
-## Features
+## What it does
 
-**Storefront** (`index.html`, `product.html`)
+**Storefront.** `index.html` is the landing page and catalog. Products are split into four types — `pdf`, `course`, `school` and `extra` — each with its own section and grid. `product.html` is a single detail page that reads `?id=` (or `?n=` for fallback products that have no database id) and shows price, an optional previous price with the computed saving, and up to three related products.
 
-- Product catalog in four sections — `pdf`, `course`, `school`, `extra` — loaded from Supabase, with a built-in fallback list in `js/catalog.js`.
-- Product detail page driven by query string (`product.html?id=<uuid>`, or `?n=<name>` for fallback products), including related products.
-- Price, struck-through previous price and computed saving.
-- Horizontal sliders with controls, an auto-scrolling curricula marquee, count-up statistics and a scroll-driven "how it works" section.
-- Loading intro shown once per browser session, custom cursor and context menu for pointer devices, floating WhatsApp button on small screens.
+**Accounts.** Customers log in with an Egyptian mobile number and a password. `account.html` lists their orders with a three-step status, shows the Vodafone Cash number for pending paid orders (with a copy button and a prefilled WhatsApp message), and, once an order is confirmed, opens the delivery link.
 
-**Accounts** (`login.html`, `account.html`)
+**Admin.** `admin.html` has three tabs. Orders can be filtered, confirmed, rejected, sent back to pending, or deleted once rejected, and the page keeps a running count of pending orders and confirmed revenue. Products can be created and edited in a slide-over form, including image upload to the `product-images` bucket and the private delivery URL. Customers is a read-only list.
 
-- Sign-up and sign-in with an Egyptian mobile number and a password.
-- Order review and confirmation, order history with status (`pending`, `confirmed`, `rejected`), and a copy-to-clipboard payment number for pending paid orders.
-- Confirmed orders expose an open/download button that reads the delivery URL from the database.
+**Presentation.** There's a fair amount of front-end polish layered on top: a one-time-per-session intro animation, a custom cursor and scrollbars on desktop with a fine pointer, a custom right-click menu, scroll-reveal for cards, and a floating WhatsApp button on small screens. All of it checks `prefers-reduced-motion`, and the cursor and context menu step aside on touch devices and in form fields. Accessibility work is visible in the markup (skip links, ARIA labels and live regions, focus trapping in the mobile menu and admin drawer), but no audit has been done, so don't read it as a compliance claim.
 
-**Admin** (`admin.html`)
-
-- Orders: filter by status, confirm, reject, return to pending, delete rejected orders. Summary counters and confirmed revenue.
-- Products: create and edit products, upload an image to the `product-images` storage bucket, set the private delivery URL, toggle `active` and `featured`.
-- Customers: read-only list of profiles.
-
-**Front-end quality measures present in the code**: skip links, ARIA labels and live regions, focus trapping in the mobile menu and admin drawer, `prefers-reduced-motion` handling in scripts, self-hosted Arabic font with preloads, lazy-loaded images, and HTML escaping of database values before rendering (`Jadwaly.esc`). No accessibility audit or performance measurement is included in the repository.
-
-## Technology stack
+## Tech stack
 
 | Layer | Details |
 | :-- | :-- |
-| Markup / styles / scripts | HTML5, CSS3, vanilla JavaScript (no framework, no bundler, no `package.json`) |
-| Back end | [Supabase](https://supabase.com) — Auth, Postgres tables, Storage — via `@supabase/supabase-js@2` loaded from jsDelivr |
-| Icons | Font Awesome Free 6.5.1: inline SVG sprite in `index.html`; stylesheet from cdnjs in `product.html` |
-| Typography | Readex Pro (Arabic subset, weights 400/500/600), self-hosted in `fonts/` as WOFF2 |
-| Images | AVIF, plus one PNG for the social preview |
-| Hosting | GitHub Pages (see [Deployment](#deployment)) |
+| Front end | HTML5, CSS3, vanilla JavaScript. No framework, bundler or `package.json`. |
+| Back end | [Supabase](https://supabase.com): Auth, Postgres, Storage, via `@supabase/supabase-js@2` from jsDelivr. |
+| Icons | Font Awesome Free 6.5.1. `product.html` loads the stylesheet from cdnjs; `index.html` uses inline SVG symbols. |
+| Font | Readex Pro (Arabic, weights 400/500/600), self-hosted as WOFF2 in `fonts/`. |
+| Images | AVIF, plus one PNG for the social preview. |
+| Hosting | GitHub Pages. See [Deployment](#deployment). |
 
 ## Project structure
 
 ```text
 .
-├── index.html            Landing page and catalog (sections: how, method, pdfs, courses, school, extra, services, faq, articles)
-├── product.html          Product detail page shell
-├── login.html            Sign-in / sign-up form
-├── account.html          Customer orders and checkout confirmation
-├── admin.html            Admin dashboard (orders, products, customers)
+├── index.html          Landing page and catalog
+├── product.html        Product detail page shell
+├── login.html          Sign-in / sign-up
+├── account.html        Customer orders and checkout confirmation
+├── admin.html          Admin panel (orders, products, customers)
 │
-├── app.js                Landing-page behavior: catalog rendering, sliders, marquee, counters, floating WhatsApp button
-├── product.js            Renders the product detail page from the loaded catalog
-├── loader.js             One-time intro animation
-├── motion.js             Scroll-reveal for cards
-├── cursor.js             Custom cursor (fine-pointer devices only)
-├── ctxmenu.js            Custom right-click menu
+├── app.js              Landing page: catalog rendering, sliders, marquee, counters, WhatsApp button
+├── product.js          Builds the product detail page
+├── loader.js           Intro animation
+├── motion.js           Scroll-reveal for cards
+├── cursor.js           Custom cursor and scrollbars (fine pointers only)
+├── ctxmenu.js          Custom right-click menu
 │
 ├── js/
-│   ├── config.js         Runtime configuration (window.JADWALY_CONFIG)
-│   ├── catalog.js        Fallback catalog (window.JADWALY_CATALOG)
-│   ├── common.js         Shared API: Supabase client, auth, product loading, card markup (window.Jadwaly)
-│   └── nav.js            Mobile navigation menu
+│   ├── config.js       window.JADWALY_CONFIG: Supabase keys, phone numbers
+│   ├── catalog.js      window.JADWALY_CATALOG: offline fallback products
+│   ├── common.js       window.Jadwaly: Supabase client, auth, product loading, card markup
+│   └── nav.js          Mobile navigation
 │
-├── style.css             Site-wide styles (landing, login, product pages)
-├── panel.css             Styles for account.html and admin.html
-├── product.css           Styles for product.html
-├── loader.css            Intro animation styles
-├── motion.css            Scroll-reveal styles
-├── cursor.css            Custom cursor styles
+├── style.css           Landing, login and product-page styles
+├── panel.css           Shared styles for account.html and admin.html
+├── product.css         product.html styles
+├── loader.css          Intro animation
+├── motion.css          Scroll-reveal and page transitions
+├── cursor.css          Cursor and scrollbar styles
 │
-├── fonts/                Readex Pro Arabic WOFF2 files
-└── imgs/                 Logo, favicon, hero and login images, og-image.png
+├── fonts/              Readex Pro WOFF2 files
+└── imgs/               Logo, favicon, hero and login images, og-image.png
 ```
+
+`account.html`, `admin.html` and `login.html` keep their page logic in inline `<script>` blocks rather than separate files. Everything shared between pages goes through `js/common.js`.
 
 ## Getting started
 
-### Prerequisites
-
-- Any static file server. No Node.js, package manager or build step is required.
-- A Supabase project, if you want accounts, orders and the admin dashboard to work. Without one the site still renders the fallback catalog.
-
-### Run locally
+You need a static file server and nothing else. There's no install step.
 
 ```bash
 git clone https://github.com/mo7amedxv/jadwaly.git
@@ -119,29 +102,29 @@ cd jadwaly
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000`. Python is only an example; any static server works. Serve over HTTP rather than opening the files with `file://`, since the pages load scripts and assets from relative URLs and a CDN.
+Then open `http://localhost:8000`. Python is just the shortest option; any static server will do. Serve the files rather than double-clicking them: the pages load scripts from CDNs and rely on relative links between pages, and a local server behaves much closer to GitHub Pages than `file://` does.
+
+With the default `js/config.js` the site talks to whatever Supabase project is configured there. To work against your own, point `SUPABASE_URL` and `SUPABASE_ANON_KEY` at it and create the tables described below. If Supabase isn't configured at all, the storefront still renders from the fallback catalog; login, account and admin won't work.
 
 ## Configuration
 
-All configuration lives in `js/config.js` and is exposed as `window.JADWALY_CONFIG`:
+Everything lives in `js/config.js`, which sets `window.JADWALY_CONFIG`.
 
-| Key | Purpose |
+| Key | What it's for |
 | :-- | :-- |
-| `SUPABASE_URL` | Supabase project URL. |
-| `SUPABASE_ANON_KEY` | Supabase publishable (anon) key. Never place a `service_role` key here. |
-| `EMAIL_DOMAIN` | Domain appended to the phone number to form the internal auth email (`<phone>@<EMAIL_DOMAIN>`). Defaults to `jadwaly.app` in code. No mail is sent to it. |
-| `WHATSAPP` | Number used for every `wa.me` link built through `Jadwaly.wa()`. |
-| `PAY_NUMBER` | Vodafone Cash number shown to customers on pending paid orders. |
+| `SUPABASE_URL` | Your Supabase project URL. |
+| `SUPABASE_ANON_KEY` | The publishable (anon) key. Never put a `service_role` key in this file. |
+| `EMAIL_DOMAIN` | Domain used to turn a phone number into an auth email (`<phone>@<EMAIL_DOMAIN>`). The code falls back to `jadwaly.app`. Nothing is ever sent to that address. |
+| `WHATSAPP` | Number behind every `wa.me` link built by `Jadwaly.wa()`. |
+| `PAY_NUMBER` | Vodafone Cash number shown on pending paid orders. |
 
-Behavior when Supabase is not configured (`Jadwaly.configured === false`): the catalog falls back to `js/catalog.js`, product purchase links open WhatsApp instead of the account flow, `account.html` shows a "system not configured" message, and `admin.html` reports the missing configuration.
+The whole file is served to every visitor, so treat all of it as public. When Supabase isn't configured (`Jadwaly.configured` is false), the site falls back to `js/catalog.js`, product buy buttons open WhatsApp instead of the account flow, and the account and admin pages show a "not configured" message.
 
-Everything in `js/config.js` is served to the browser. Treat it as public.
-
-## Implementation details
+## How it works
 
 ### Shared module
 
-`js/common.js` must load after `js/config.js`, `js/catalog.js` and the Supabase CDN script. It exposes `window.Jadwaly` with the Supabase client (`sb`), formatting and escaping helpers, phone normalization and validation, auth wrappers, `loadProducts()` and `cardHTML()`. Every page that needs data includes the same script sequence:
+`js/common.js` is the center of the front end. It needs the Supabase CDN script, `js/config.js` and `js/catalog.js` loaded before it, and it publishes `window.Jadwaly` with the client (`sb`), formatting and escaping helpers, phone handling, auth wrappers, `loadProducts()` and `cardHTML()`. Every page that touches data includes the same four script tags in the same order:
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -150,80 +133,82 @@ Everything in `js/config.js` is served to the browser. Treat it as public.
 <script src="js/common.js"></script>
 ```
 
-### Authentication
+### Phone-number login
 
-Customers sign in with a phone number rather than an email. The number is normalized (Arabic-Indic digits converted, non-digits stripped), validated against `^01[0125]\d{8}$`, and mapped to the email `<phone>@<EMAIL_DOMAIN>` for Supabase email/password auth. The full name and phone are passed as sign-up metadata. Redirect after login is controlled by the `next` query parameter on `login.html`.
+Supabase Auth wants an email, but customers log in with a phone number. The number is normalized (Arabic-Indic digits converted, everything else stripped), checked against `^01[0125]\d{8}$`, and turned into `<phone>@<EMAIL_DOMAIN>` for email-and-password auth. The name and phone are also sent as sign-up metadata. `login.html` honors a `next` query parameter, but only for values that start with `account.html`.
+
+One setup detail the code depends on: `login.html` tells you to turn off "Confirm email" in Supabase, because the fake addresses can never confirm. If sign-up returns no session, that's the first thing to check.
 
 ### Catalog loading
 
-`loadProducts()` queries `products` for rows where `active = true`, ordered by `sort_order`. If the query fails, or returns no rows, it returns `window.JADWALY_CATALOG` instead. Database columns are mapped to a UI shape (`description → desc`, `was_price → was`, `image_url → img`). `details` and `features` are optional columns; when present they populate the product page.
+`loadProducts()` asks Supabase for `products` where `active = true`, ordered by `sort_order`. If that errors or comes back empty, it quietly returns `window.JADWALY_CATALOG` instead, so the page is never blank. Columns are mapped to the shape the UI uses (`description` → `desc`, `was_price` → `was`, `image_url` → `img`). `details` and `features` are optional columns; if they exist, they fill the "about" and "what you get" sections on the product page.
 
 ### Order flow
 
 ```text
-catalog card ──► account.html?buy=<product id> ──► "confirm order"
-                                                       │  insert into orders (user_id, product_id)
-                                                       ▼
-                                           status = pending, payment number shown
-                                                       │  customer pays via Vodafone Cash
-                                                       ▼
-                         admin.html: confirm / reject ──► status = confirmed | rejected
-                                                       │
-                                                       ▼
-                         account.html: "open / download" reads product_secrets.delivery_url
+catalog card ─► account.html?buy=<product id> ─► customer confirms
+                                                      │ insert into orders (user_id, product_id)
+                                                      ▼
+                                         pending · payment number shown
+                                                      │ customer pays by Vodafone Cash,
+                                                      │ sends the receipt on WhatsApp
+                                                      ▼
+                        admin.html: confirm / reject ─► confirmed | rejected
+                                                      │
+                                                      ▼
+                    account.html: "open / download" reads product_secrets.delivery_url
 ```
 
-Payment is not integrated. Confirmation is a manual administrator action.
+Nothing here is automated. There is no payment gateway; a person looks at the transfer and flips the status.
 
 ### Backend schema (not in this repository)
 
-The repository contains no SQL, migrations or policy definitions. From the queries in the client code, the Supabase project must provide:
+The repo has no SQL, migrations or policy files, so this is reconstructed from the queries the client makes. The Supabase project needs:
 
-| Object | Columns referenced by the client |
+| Object | Columns the client uses |
 | :-- | :-- |
 | `profiles` | `id`, `full_name`, `phone`, `is_admin`, `created_at` |
-| `products` | `id`, `type`, `name`, `description`, `price`, `was_price`, `badge`, `featured`, `active`, `sort_order`, `image_url`; optional `details`, `features` |
+| `products` | `id`, `type`, `name`, `description`, `price`, `was_price`, `badge`, `featured`, `active`, `sort_order`, `image_url`; optionally `details`, `features` |
 | `product_secrets` | `product_id`, `delivery_url` |
-| `orders` | `id`, `user_id`, `product_id`, `status`, `price`, `created_at` |
-| Storage bucket `product-images` | Public read, used for admin image uploads |
+| `orders` | `id`, `user_id`, `product_id`, `status` (`pending` / `confirmed` / `rejected`), `price`, `created_at` |
+| Storage bucket `product-images` | Publicly readable; the admin form uploads here |
 
-Requires confirmation against the live project: how `profiles` rows are created at sign-up, how `orders.price` is populated (the client never sets it), the uniqueness constraint that makes duplicate orders return error code `23505`, and the Row Level Security policies.
+A few things can't be verified from the front-end code and need checking against the live project: how a `profiles` row gets created at sign-up, how `orders.price` is filled in (the client never sends it), which constraint makes a duplicate order return error code `23505` (the account page treats that as success), and what the Row Level Security policies actually say.
 
 ### Security model
 
-- The anon key is public by design. **Authorization must be enforced by Row Level Security in Supabase.** The `is_admin` check in `admin.html` only redirects the browser and is not a security boundary.
-- `product_secrets.delivery_url` must only be readable by the purchasing user and by admins; this depends entirely on RLS, which is not versioned here.
-- Delivery URLs entered in the admin form must start with `http(s)://`, and the account page re-checks this before opening.
+The anon key is meant to be public, so everything depends on Row Level Security. The `is_admin` check in `admin.html` only redirects the browser; anyone can call Supabase directly, so RLS must restrict order updates, product writes and customer reads to admins. Likewise `product_secrets.delivery_url` should be readable only by admins and by the customer who owns a confirmed order for that product. Since none of those policies are versioned here, exporting them into the repo would be a worthwhile first improvement.
+
+On the client side, database values are escaped with `Jadwaly.esc()` before going into HTML strings, and delivery URLs must start with `http://` or `https://` both when saved in the admin form and again before the account page opens them.
 
 ## Deployment
 
-The site is served from GitHub Pages at `https://mo7amedxv.github.io/jadwaly/` (referenced by `og:url` in `index.html` and the existing README). Because there is no build step, deploying means pushing the static files to the branch Pages publishes from. The repository does not contain a workflow, `CNAME` or Pages configuration, so the publishing source (branch and folder) must be confirmed in the repository's Pages settings.
+The live site is at `https://mo7amedxv.github.io/jadwaly/` (the same URL appears in `og:url` in `index.html`). With no build step, a deploy is just pushing the files to whatever branch GitHub Pages publishes from. The repository has no workflow, `CNAME` or Pages config, so check the Pages settings on GitHub to confirm which branch and folder that is.
 
 ## Development guidelines
 
-- **Adding or changing products**: use `admin.html` for live data. Edit `js/catalog.js` only for the offline fallback.
-- **Adding a product type**: update the `type` options in `admin.html`, the section markup and `fill(...)` calls in `index.html` / `app.js`, and the `typeLabel` / `typeAnchor` maps in `product.js`.
-- **Cache busting**: some assets are versioned manually through query strings (`cursor.js?v=7`, `cursor.css?v=7`, `loader.js?v=4`, `loader.css?v=4`, `motion.js?v=1`, `motion.css?v=1`). Increment the value in every HTML file that references the asset when you change it.
-- **Contact number**: the WhatsApp number is hard-coded in `index.html` (10 lines), `product.html` (2 lines), `app.js` (an unused constant), and as a fallback in `ctxmenu.js`, in addition to `js/config.js`. Changing it requires updating all of them.
-- **Rendering database values**: pass them through `Jadwaly.esc()` before interpolating into HTML strings, as the existing code does.
-- **Testing**: the repository has no automated tests or CI. Verify changes manually on `index.html`, `product.html`, `login.html`, `account.html` and `admin.html`, in both configured and unconfigured states, at mobile and desktop widths.
+- **Products:** manage the live catalog from `admin.html`. Only touch `js/catalog.js` for the offline fallback.
+- **New product type:** add it to the `<select>` in `admin.html`, add a section and a `fill(...)` call in `index.html` and `app.js`, and extend the `typeLabel` and `typeAnchor` maps in `product.js`.
+- **Cache busting:** a few assets are versioned by hand with query strings — `cursor.js` and `cursor.css` (`?v=7`), `loader.js` and `loader.css` (`?v=4`), `motion.js` and `motion.css` (`?v=1`). If you change one, bump the number in every HTML file that references it.
+- **Changing the WhatsApp number:** `js/config.js` is the intended source, but the number is also hard-coded on 10 lines of `index.html`, 2 lines of `product.html`, in an unused constant at the top of `app.js`, and as a fallback in `ctxmenu.js`. Search for it and update all of them.
+- **Rendering data:** anything that comes from the database goes through `Jadwaly.esc()` before it's interpolated into a template string. Keep it that way.
+- **Testing:** there are no automated tests and no CI. Click through `index.html`, `product.html`, `login.html`, `account.html` and `admin.html`, with and without Supabase configured, on a phone-sized viewport and a desktop one.
 
-## Limitations
+## Known limitations
 
-- The fallback catalog references `imgs/pdf1.avif`, `pdf2.avif`, `pdf4.avif`, `pdf5.avif`, `course1.avif`, `course2.avif` and `course5.avif`, none of which exist in `imgs/`. Fallback cards will show broken images.
-- Backend schema, policies and storage configuration are not versioned, so the project cannot be recreated from this repository alone.
-- Payment verification is fully manual; there is no payment gateway, receipt upload or notification system.
-- All UI text is Arabic (Egyptian dialect, `lang="ar" dir="rtl"`). There is no localization layer.
-- Dependencies are loaded from CDNs (`jsdelivr`, `cdnjs`) with no integrity hashes or version pinning for `@supabase/supabase-js@2`.
-- Several pages have inline `<script>` blocks (`account.html`, `admin.html`, `login.html`) rather than separate files.
+- The fallback catalog points at `imgs/pdf1.avif`, `pdf2.avif`, `pdf4.avif`, `pdf5.avif`, `course1.avif`, `course2.avif` and `course5.avif`. None of those exist in `imgs/`, so fallback cards show broken images.
+- The backend can't be rebuilt from this repo alone. Schema, RLS policies and the storage bucket live only in Supabase.
+- Payments and confirmations are fully manual, with no receipt upload and no notifications.
+- The interface is Arabic only (Egyptian dialect), with no translation layer.
+- Scripts and styles come from CDNs (jsDelivr, cdnjs), and the Supabase client is loaded as `@supabase/supabase-js@2` with no exact version or integrity hash.
 
 ## License and attribution
 
-No `LICENSE` file is present in the repository. The previous README stated "© 2026 Jadwaly — all rights reserved"; treat the code and assets as proprietary unless the owner states otherwise.
+There's no `LICENSE` file. The earlier README carried "© 2026 Jadwaly — all rights reserved", so assume the code and assets are proprietary unless the owner says otherwise.
 
-Third-party material: Font Awesome Free 6.5.1 (icons under CC BY 4.0, per the comment in `index.html`), Readex Pro (font files in `fonts/`; confirm its license terms before redistribution), and Supabase JS client (loaded from CDN).
+Third-party pieces: Font Awesome Free 6.5.1 (icons under CC BY 4.0; keep the attribution comment in `index.html`), the Readex Pro font files in `fonts/` (check their license before redistributing), and the Supabase JS client, loaded from CDN.
 
-Built by [@mo7amedxv](https://github.com/mo7amedxv).
+Maintained by [@mo7amedxv](https://github.com/mo7amedxv).
 
 <div align="center">
 
