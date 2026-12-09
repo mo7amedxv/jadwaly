@@ -92,7 +92,7 @@ function initSlider(grid) {
     const card = grid.firstElementChild;
     const gap = parseFloat(getComputedStyle(grid).columnGap) || 16;
     const step = (card ? card.getBoundingClientRect().width : grid.clientWidth * 0.8) + gap;
-    grid.scrollBy({ left: +b.dataset.dir * (isRtl() ? -1 : 1) * step, behavior: "smooth" });
+    grid.scrollBy({ left: +b.dataset.dir * (isRtl() ? -1 : 1) * step, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
 
   grid.addEventListener("scroll", update, { passive: true });

@@ -148,7 +148,7 @@
   });
   document.addEventListener("pointerdown", (e) => { if (menu && !menu.hidden && !menu.contains(e.target)) close(true); }, true);
   // close only when the PAGE scrolls (inner auto-scrolling marquees fire scroll every frame)
-  addEventListener("scroll", (e) => { const t = e.target; if (t === document || t === document.documentElement || t === document.scrollingElement) close(true); }, true);
+  addEventListener("scroll", (e) => { const t = e.target; if (t === document || t === document.documentElement || t === document.scrollingElement) close(true); }, { passive: true });
   addEventListener("resize", () => close(true));
   addEventListener("blur", () => close(true));
 })();

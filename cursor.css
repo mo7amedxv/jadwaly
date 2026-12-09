@@ -36,30 +36,6 @@ html.jc-on :disabled { cursor: not-allowed !important; }
 
 @media (prefers-reduced-motion: reduce) { .jc-ring { transition: opacity .25s; } }
 
-/* ===== scrollbars: native ones hidden, replaced by unified custom bars (cursor.js) ===== */
-/* same condition cursor.js checks, so the scrollbar never "disappears" after load */
-@media (hover: hover) and (pointer: fine) and (min-width: 860px) {
-  /* inner scrollers are replaced here; the page scrollbar is hidden below (html.jc-on) and drawn by cursor.js */
-  html body * { scrollbar-width: none !important; }
-  html body *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
-}
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-
-/* old per-slider indicator is replaced by the unified bar */
-html.jc-on .scroll-indicator-wrap { display: none !important; }
-
-/* always visible: faint track + clear thumb */
-.jc-sb { position: fixed; z-index: 99990; display: none; touch-action: none; opacity: 1; pointer-events: auto; }
-.jc-sb::before { content: ""; position: absolute; border-radius: 999px; background: var(--sb-track, rgba(24,24,27,.08)); }
-.jc-sb-y::before { top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; }
-.jc-sb-x::before { left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; }
-.jc-sb i { position: absolute; border-radius: 999px; background: rgba(24,24,27,.55); box-shadow: 0 0 0 1px rgba(255,255,255,.55); will-change: transform;
-  transition: background-color .25s ease, width .25s cubic-bezier(.2,.8,.2,1), height .25s cubic-bezier(.2,.8,.2,1), margin .25s cubic-bezier(.2,.8,.2,1); }
-.jc-sb-y i { top: 0; left: 50%; width: 4px; margin-left: -2px; }
-.jc-sb-x i { inset-inline-start: 0; top: 50%; height: 4px; margin-top: -2px; }
-.jc-sb-y:hover i, .jc-sb-y.is-drag i { width: 6px; margin-left: -3px; background: var(--sb-thumb-hover, #c0185a); }
-.jc-sb-x:hover i, .jc-sb-x.is-drag i { height: 6px; margin-top: -3px; background: var(--sb-thumb-hover, #c0185a); }
-
 /* touch devices: slimmer, smoother product-slider indicator */
 .scroll-track { height: 3px; }
 .scroll-thumb { transition: background-color .2s ease, margin-right .12s ease-out, width .2s ease; }
@@ -70,19 +46,3 @@ html.jc-on .scroll-indicator-wrap { display: none !important; }
 
 /* free scrolling: no card-to-card snapping anywhere */
 * { scroll-snap-type: none !important; }
-
-/* page scrollbar: always on the right, with up / down arrows */
-.jc-sb-page::before { top: 20px; bottom: 20px; }
-.jc-sb-page i { top: 20px; }
-.jc-arr { position: absolute; left: 0; right: 0; height: 20px; display: grid; place-items: center; color: rgba(24,24,27,.65); background: rgba(255,255,255,.85); border-radius: 5px; transition: color .2s ease, opacity .2s ease, background-color .2s ease; }
-.jc-up { top: 0; }
-.jc-dn { bottom: 0; }
-.jc-dn svg { transform: rotate(180deg); }
-.jc-arr:hover { color: var(--sb-thumb-hover, #c0185a); background: #fff; }
-.jc-arr.off { opacity: .3; }
-
-/* page scrollbar: hide the native one (its cursor can't be styled) — the custom .jc-sb-page bar replaces it */
-@media (min-width: 860px) {
-html.jc-on { scrollbar-width: none !important; scrollbar-gutter: auto !important; }
-html.jc-on::-webkit-scrollbar, html.jc-on body::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
-}

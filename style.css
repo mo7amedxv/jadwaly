@@ -948,7 +948,6 @@ button {
 }
 
 html {
-  scroll-behavior: smooth;
   scrollbar-gutter: stable;
 }
 #courses,
@@ -2872,34 +2871,69 @@ header {
   }
 }
 
-/* ================= scrollbars: موحّدة ومينيمال ================= */
+/* ================= scrollbars =================
+   Native scrollbars, restyled (no JS). Slim, inset thumb with a roomy hit area.
+   - Chromium / Safari: ::-webkit-scrollbar (the only way to get hover / active states)
+   - Firefox: scrollbar-width + scrollbar-color (no hover states possible there)
+   Chromium 121+ ignores ::-webkit-scrollbar once scrollbar-color is set, so each
+   engine gets only its own block. */
 :root {
-  --sb-size: 6px;
-  --sb-thumb: rgba(17, 17, 17, 0.28);
+  --sb-size: 12px; /* hit area */
+  --sb-gap: 3px; /* inset around the thumb: visible thumb = size - 2 * gap */
+  --sb-gap-hover: 2px; /* thumb grows slightly on hover */
+  --sb-thumb: rgba(17, 17, 17, 0.45); /* ~3.4:1 on white, passes non-text contrast */
   --sb-thumb-hover: var(--primary-hover);
-  --sb-track: rgba(17, 17, 17, 0.06);
+  --sb-thumb-active: var(--primary);
+  --sb-track: rgba(17, 17, 17, 0.05);
 }
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--sb-thumb) transparent;
+/* hook for a future dark theme: <html data-theme="dark"> */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sb-thumb: rgba(255, 255, 255, 0.45);
+  --sb-thumb-active: #fff;
+  --sb-track: rgba(255, 255, 255, 0.06);
 }
-/* Safari / المتصفحات القديمة */
-::-webkit-scrollbar {
-  width: var(--sb-size);
-  height: var(--sb-size);
+
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: var(--sb-size);
+    height: var(--sb-size);
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--sb-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    min-width: 40px;
+    min-height: 40px;
+    background: var(--sb-thumb);
+    background-clip: padding-box;
+    border: var(--sb-gap) solid transparent;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--sb-thumb-hover);
+    background-clip: padding-box;
+    border-width: var(--sb-gap-hover);
+  }
+  ::-webkit-scrollbar-thumb:active {
+    background: var(--sb-thumb-active);
+    background-clip: padding-box;
+    border-width: var(--sb-gap-hover);
+  }
 }
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--sb-thumb);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--sb-thumb-hover);
-}
-::-webkit-scrollbar-corner {
-  background: transparent;
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-thumb) transparent;
+  }
+  html {
+    scrollbar-color: var(--sb-thumb) var(--sb-track);
+  }
 }
 
 /* ================= CTAs ================= */
