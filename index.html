@@ -35,7 +35,7 @@
       })();
     </script>
     <link rel="stylesheet" href="loader.css?v=4" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=8" />
     <script src="loader.js?v=4" defer></script>
     <link
       rel="shortcut icon"
@@ -1350,38 +1350,17 @@
     <footer class="site-footer">
       <div class="container">
         <div class="sf-top">
+          <div class="sf-main">
           <div class="sf-brand">
             <a href="#" class="sf-logo" aria-label="جدولي، الرئيسية"
               ><svg class="logo-svg" viewBox="0 0 281 165" aria-hidden="true">
                 <use href="#logo-full" /></svg
             ></a>
             <p class="sf-about">
-              منصة متخصصة لمساعدة أصحاب الحضانات والمعلمات على العمل باحترافية
-              وتوفير الوقت والجهد.
+              ملفات ودورات للمعلمات والحضانات، وأكاديمية أونلاين للأطفال.
             </p>
-            <ul class="sf-social">
-              <li>
-                <a
-                  href="https://www.facebook.com/profile.php?id=61579392955780"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="فيسبوك جدولي"
-                  ><svg class="icon icon-facebook-f" aria-hidden="true">
-                    <use href="#i-facebook-f" /></svg
-                ></a>
-              </li>
-              <li>
-                <a
-                  href="https://wa.me/201221339731?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%83%D9%86%D8%AA%20%D8%AD%D8%A7%D8%A8%D8%A9%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%85%D9%84%D9%81%D8%A7%D8%AA%20%D9%88%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%88%D9%84%D9%8A"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="واتساب جدولي"
-                  ><svg class="icon icon-whatsapp" aria-hidden="true">
-                    <use href="#i-whatsapp" /></svg
-                ></a>
-              </li>
-            </ul>
           </div>
+
 
           <nav class="sf-col" aria-labelledby="sf-h-browse">
             <h3 class="sf-title" id="sf-h-browse">تصفحي</h3>
@@ -1396,7 +1375,7 @@
           <nav class="sf-col" aria-labelledby="sf-h-help">
             <h3 class="sf-title" id="sf-h-help">مساعدة</h3>
             <ul>
-              <li><a href="#how">إزاي تشتري</a></li>
+              <li><a href="#how">طريقة الشراء</a></li>
               <li><a href="#services">الخدمات والتقييم</a></li>
               <li><a href="#faq">الأسئلة الشائعة</a></li>
               <li><a href="#articles">المدونة</a></li>
@@ -1404,97 +1383,44 @@
             </ul>
           </nav>
 
-          <div class="sf-col sf-contact">
-            <h3 class="sf-title">تواصل معنا</h3>
-            <p>عندك سؤال عن ملف أو كورس؟ إحنا هنا.</p>
-            <a
-              href="https://wa.me/201221339731?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%83%D9%86%D8%AA%20%D8%AD%D8%A7%D8%A8%D8%A9%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%85%D9%84%D9%81%D8%A7%D8%AA%20%D9%88%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%88%D9%84%D9%8A"
-              class="sf-wa"
-              target="_blank"
-              rel="noopener"
-            >
-              <svg class="icon icon-whatsapp" aria-hidden="true">
-                <use href="#i-whatsapp" />
-              </svg>
-              كلمينا على واتساب
-            </a>
+          <nav class="sf-col sf-contact" aria-labelledby="sf-h-contact">
+            <h3 class="sf-title" id="sf-h-contact">تواصلي معنا</h3>
+            <ul>
+              <li><a href="https://wa.me/201221339731?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%83%D9%86%D8%AA%20%D8%AD%D8%A7%D8%A8%D8%A9%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%85%D9%84%D9%81%D8%A7%D8%AA%20%D9%88%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%88%D9%84%D9%8A" target="_blank" rel="noopener">واتساب</a></li>
+              <li><a href="https://www.facebook.com/profile.php?id=61579392955780" target="_blank" rel="noopener">فيسبوك</a></li>
+            </ul>
+          </nav>
           </div>
+
+          <section class="sf-col sf-dev" aria-labelledby="sf-h-dev">
+              <div class="sf-dev-bubble">
+                <h3 class="sf-dev-hook" id="sf-h-dev">مش عايزك تتوهي وإنتِ بتدوّري.</h3>
+                <p>عشان كده وأنا بصمم جدولي وببرمجه، كنت مركّز إنك توصلي لملف حضانتك أو كورس طفلك بسرعة.</p>
+              </div>
+              <div class="sf-dev-id">
+                <span class="sf-dev-mark"><img src="imgs/mohamed.avif" alt="" width="64" height="64" loading="lazy" /></span>
+                <p><span class="sf-dev-name">محمد حاتم</span><span class="sf-dev-role">مصمم ومطور جدولي</span><span class="sf-dev-social"><a href="https://www.instagram.com/mohamed.webdev/" target="_blank" rel="noopener">إنستجرام</a> <a href="https://www.linkedin.com/in/mohamed-hatem-webdev/" target="_blank" rel="noopener">لينكد إن</a></span></p>
+              </div>
+            <div class="sf-dev-actions">
+              <p class="sf-dev-ask">محتاجة موقع لحضانتك أو لمشروعك؟</p>
+              <a class="sf-dev-cta" href="https://wa.me/201221121083?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20%D8%AC%D8%AF%D9%88%D9%84%D9%8A%20%D9%88%D8%B9%D9%86%D8%AF%D9%8A%20%D9%81%D9%83%D8%B1%D8%A9%20%D9%85%D9%88%D9%82%D8%B9%D8%8C%20%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%AA%D9%83%D9%84%D9%85%20%D9%81%D9%8A%D9%87%D8%A7%D8%9F" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.5 18.8Z"/></svg>
+                ابعتيلي على واتساب
+              </a>
+            </div>
+          </section>
         </div>
 
         <div class="sf-bottom">
-          <p class="sf-copy">
-            © ٢٠٢٦
-            <a
-              class="developer"
-              href="https://github.com/mo7amedxv"
-              target="_blank"
-              rel="noopener"
-              title="Visit Mohamed's GitHub"
-              >Mohamed</a
-            >
-            — جميع الحقوق محفوظة
-          </p>
-          <nav class="sf-credit" aria-label="روابط مصمم الموقع">
-            <span>تصميم وتطوير</span>
-            <ul>
-              <li>
-                <a
-                  class="github"
-                  href="https://github.com/mo7amedxv"
-                  target="_blank"
-                  rel="noopener"
-                  >جيت هاب</a
-                >
-              </li>
-              <li>
-                <a
-                  class="instagram"
-                  href="https://www.instagram.com/mohamed.webdev/"
-                  target="_blank"
-                  rel="noopener"
-                  >إنستجرام</a
-                >
-              </li>
-              <li>
-                <a
-                  class="youtube"
-                  href="https://www.youtube.com/@mohamedxv1"
-                  target="_blank"
-                  rel="noopener"
-                  >يوتيوب</a
-                >
-              </li>
-              <li>
-                <a
-                  class="facebook"
-                  href="https://www.facebook.com/mohamed.hatem.602328"
-                  target="_blank"
-                  rel="noopener"
-                  >فيسبوك</a
-                >
-              </li>
-              <li>
-                <a
-                  class="whatsapp"
-                  href="https://wa.me/201221121083?text=السلام%20عليكم،%20عايز%20موقع%20لشغلي%20ومحتاج%20أعرف%20التفاصيل"
-                  target="_blank"
-                  rel="noopener"
-                  >واتساب</a
-                >
-              </li>
-              <li>
-                <a
-                  class="linkedin"
-                  href="https://www.linkedin.com/in/mohamed-hatem-webdev/"
-                  target="_blank"
-                  rel="noopener"
-                  >لينكد إن</a
-                >
-              </li>
-            </ul>
-          </nav>
+          <p>© <span id="sf-year">٢٠٢٦</span> جدولي. جميع الحقوق محفوظة.</p>
+          <a class="sf-up" href="#top">لأول الصفحة <span aria-hidden="true">↑</span></a>
         </div>
       </div>
+      <script>
+        document.getElementById("sf-year").textContent = new Date()
+          .getFullYear()
+          .toLocaleString("ar-EG", { useGrouping: false });
+      </script>
     </footer>
     <script
       src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
