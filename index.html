@@ -1393,13 +1393,14 @@
           </div>
 
           <section class="sf-col sf-dev" aria-labelledby="sf-h-dev">
+              <div class="sf-dev-id">
+                <span class="sf-dev-mark"><span class="sf-dev-photo"><img src="imgs/mohamed.avif" alt="" width="480" height="600" decoding="async" loading="lazy" /></span></span>
+                <p><span class="sf-dev-name">محمد حاتم</span><span class="sf-dev-role">مصمم ومطور جدولي</span><span class="sf-dev-social"><a href="https://www.instagram.com/mohamed.webdev/" target="_blank" rel="noopener">إنستجرام</a> <a href="https://www.linkedin.com/in/mohamed-hatem-webdev/" target="_blank" rel="noopener">لينكد إن</a></span></p>
+              </div>
+
               <div class="sf-dev-bubble">
                 <h3 class="sf-dev-hook" id="sf-h-dev">مش عايزك تتوهي وإنتِ بتدوّري.</h3>
                 <p>عشان كده وأنا بصمم جدولي وببرمجه، كنت مركّز إنك توصلي لملف حضانتك أو كورس طفلك بسرعة.</p>
-              </div>
-              <div class="sf-dev-id">
-                <span class="sf-dev-mark"><img src="imgs/mohamed.avif" alt="" width="64" height="64" loading="lazy" /></span>
-                <p><span class="sf-dev-name">محمد حاتم</span><span class="sf-dev-role">مصمم ومطور جدولي</span><span class="sf-dev-social"><a href="https://www.instagram.com/mohamed.webdev/" target="_blank" rel="noopener">إنستجرام</a> <a href="https://www.linkedin.com/in/mohamed-hatem-webdev/" target="_blank" rel="noopener">لينكد إن</a></span></p>
               </div>
             <div class="sf-dev-actions">
               <p class="sf-dev-ask">محتاجة موقع لحضانتك أو لمشروعك؟</p>
@@ -1420,6 +1421,48 @@
         document.getElementById("sf-year").textContent = new Date()
           .getFullYear()
           .toLocaleString("ar-EG", { useGrouping: false });
+      </script>
+      <script>
+        /* بورتريه المطوّر: تيلت خفيف مع الماوس، وضغطة ناعمة باللمس */
+        (function () {
+          var mark = document.querySelector(".sf-dev-mark");
+          if (!mark) return;
+          var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+          var MAX = 7, raf = 0, px = 0, py = 0, timer = 0;
+
+          function paint() {
+            raf = 0;
+            mark.style.setProperty("--ry", (px * MAX).toFixed(2) + "deg");
+            mark.style.setProperty("--rx", (-py * MAX).toFixed(2) + "deg");
+          }
+          function reset() {
+            px = py = 0;
+            mark.style.removeProperty("--rx");
+            mark.style.removeProperty("--ry");
+          }
+          mark.addEventListener("pointerenter", function (e) {
+            if (e.pointerType === "touch") return;
+            mark.classList.add("is-active");
+          });
+          mark.addEventListener("pointermove", function (e) {
+            if (e.pointerType === "touch" || still.matches) return;
+            var r = mark.getBoundingClientRect();
+            px = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
+            py = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
+            if (!raf) raf = requestAnimationFrame(paint);
+          });
+          mark.addEventListener("pointerleave", function () {
+            if (raf) { cancelAnimationFrame(raf); raf = 0; }
+            mark.classList.remove("is-active");
+            reset();
+          });
+          mark.addEventListener("pointerdown", function (e) {
+            if (e.pointerType !== "touch") return;
+            mark.classList.add("is-tapped");
+            clearTimeout(timer);
+            timer = setTimeout(function () { mark.classList.remove("is-tapped"); }, 900);
+          });
+        })();
       </script>
     </footer>
     <script
