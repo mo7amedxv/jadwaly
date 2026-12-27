@@ -244,3 +244,6 @@
 @media (max-width: 768px) {
   .pd-page header .logo img { height: 2.6rem; }
 }
+
+#pd-root { min-height: 100vh; } /* الفوتر ما يتحركش لما بيانات المنتج توصل */
+.pd-rcard:hover b { text-decoration: underline; text-underline-offset: 3px; }

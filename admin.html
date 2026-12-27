@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/readex-pro-v27-arabic-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/readex-pro-v27-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="panel.css?v=2"><link rel="stylesheet" href="cursor.css?v=8"><title>لوحة الأدمن — جدولي</title></head><body>
+<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="panel.css?v=3"><link rel="stylesheet" href="cursor.css?v=8"><link rel="stylesheet" href="motion.css?v=3"><title>لوحة الأدمن — جدولي</title></head><body>
 <a class="skip" href="#main">تخطي إلى المحتوى الرئيسي</a>
 <div class="desk" id="app" hidden>
 <header class="mast">
@@ -73,7 +73,7 @@ const J = window.Jadwaly, $ = (id) => document.getElementById(id), esc = J.esc, 
 const label = { pending: "بانتظار", confirmed: "مؤكد", rejected: "مرفوض" };
 const types = { pdf: "ملف", course: "كورس", school: "تقوية", extra: "دورات" };
 let products = [], orders = [], filter = "all", firstLoad = true;
-const busy = new Set();
+const busy = new Map(); // id → { sel, text } للطلبات اللي لسه بتتنفذ
 $("out").onclick = async () => { await J.signOut(); location.href = "index.html"; };
 let tt;
 const toast = (m, err) => { const t = $("toast"); t.textContent = m; t.className = "show" + (err ? " err" : ""); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); };
@@ -118,6 +118,7 @@ function renderOrders() {
   const count = (s) => orders.filter((x) => s === "all" || x.status === s).length;
   const chips = [["all", "الكل"], ["pending", "بانتظار"], ["confirmed", "مؤكد"], ["rejected", "مرفوض"]]
     .map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${filter === k}">${l} (${count(k)})</button>`).join("");
+  const focused = document.activeElement && document.activeElement.closest("#orders .card");
   const shown = orders.filter((x) => filter === "all" || x.status === filter);
   const cards = shown.map((x) => {
     const ph = x.profiles && x.profiles.phone;
@@ -129,6 +130,18 @@ function renderOrders() {
     ${x.status === "rejected" ? `<button type="button" class="btn danger sm" data-del="${x.id}" aria-label="حذف طلب ${who(x)} نهائيًا">حذف نهائي</button>` : ""}</div></article>`;
   }).join("");
   $("orders").innerHTML = `<div class="chips" role="group" aria-label="تصفية الطلبات">${chips}</div><div class="list">${cards || '<div class="empty" style="grid-column:1/-1">مفيش طلبات في القسم ده.</div>'}</div>`;
+  busy.forEach((v, id) => markPending(id));
+  if (focused && busy.has(focused.dataset.o)) { const c = cardOf(focused.dataset.o); if (c) c.focus({ preventScroll: true }); }
+}
+
+const cardOf = (id) => [...$("orders").querySelectorAll(".card[data-o]")].find((c) => c.dataset.o === id);
+function markPending(id) {
+  const card = cardOf(id), { sel, text } = busy.get(id);
+  if (!card) return;
+  card.setAttribute("aria-busy", "true");
+  card.querySelectorAll("button").forEach((x) => (x.disabled = true));
+  const b = card.querySelector(sel);
+  if (b) b.textContent = text;
 }
 
 async function loadAll() {
@@ -137,7 +150,11 @@ async function loadAll() {
     sb.from("products").select("*,product_secrets(delivery_url)").order("sort_order"),
     sb.from("profiles").select("*").order("created_at", { ascending: false }),
   ]);
-  if (o.error || p.error || c.error) toast("حصلت مشكلة في تحميل البيانات. حدّثي الصفحة.", true);
+  if (o.error || p.error || c.error) {
+    toast("حصلت مشكلة في تحميل البيانات. حدّثي الصفحة.", true);
+    if (firstLoad) ["orders", "plist", "customers"].forEach((k) => ($(k).innerHTML = '<div class="empty" role="alert">مقدرناش نحمّل البيانات. حدّثي الصفحة وجرّبي تاني.</div>'));
+    return false; // نسيب آخر بيانات صحيحة ظاهرة
+  }
   orders = o.data || []; products = p.data || []; const cust = c.data || [];
   const conf = orders.filter((x) => x.status === "confirmed");
   const pend = orders.filter((x) => x.status === "pending").length;
@@ -153,6 +170,7 @@ async function loadAll() {
   $("plist").innerHTML = products.map((x) => `<div class="row${x.active ? "" : " off"}" data-edit="${x.id}" role="button" tabindex="0" aria-label="تعديل ${esc(x.name)}${x.active ? "" : " (مخفي عن الموقع)"}">${x.image_url ? `<img src="${esc(x.image_url)}" alt="" loading="lazy">` : ""}<div><b>${esc(x.name)}</b><small>${types[x.type] || x.type} — <span class="nw">${x.price != null ? J.fmt.format(x.price) + " ج.م" : "بدون سعر"}</span>${x.active ? "" : " (مخفي)"}</small></div><span class="btn ghost sm" aria-hidden="true">تعديل</span></div>`).join("") || '<div class="empty" style="grid-column:1/-1">مفيش منتجات لسه. اضغطي «إضافة منتج» للبداية.</div>';
 
   $("customers").innerHTML = `<div class="list">${cust.map((x) => `<article class="card"><header><h3>${esc(x.full_name) || "—"}</h3>${x.is_admin ? '<span class="tag confirmed">أدمن</span>' : ""}</header><div class="meta">${x.phone ? `<a dir="ltr" href="tel:${esc(x.phone)}">${esc(x.phone)}</a>` : ""}<span>سجّلت في ${date(x.created_at)}</span></div></article>`).join("") || '<div class="empty">مفيش عميلات لسه.</div>'}</div>`;
+  return true;
 }
 
 $("orders").onclick = async (e) => {
@@ -164,12 +182,11 @@ $("orders").onclick = async (e) => {
   if (del && !(await ask("حذف الطلب نهائيًا؟", "الطلب هيتمسح ومش هينفع ترجّعيه.", "حذف نهائي"))) return;
   if (s === "rejected" && !(await ask("رفض الطلب؟", "هيظهر للعميلة إن طلبها اترفض. تقدري ترجّعيه للانتظار بعدين.", "رفض الطلب"))) return;
   if (busy.has(id)) return;
-  busy.add(id);
-  const card = b.closest(".card"), index = [...card.parentElement.children].indexOf(card), text = b.textContent;
-  card.setAttribute("aria-busy", "true");
+  const card = b.closest(".card"), index = [...card.parentElement.children].indexOf(card);
+  const sel = del ? "[data-del]" : `[data-s="${s}"]`;
+  busy.set(id, { sel, text: del ? "جاري الحذف..." : s === "confirmed" ? "جاري التأكيد..." : s === "rejected" ? "جاري الرفض..." : "جاري الإرجاع..." });
   card.focus({ preventScroll: true });
-  card.querySelectorAll("button").forEach((x) => (x.disabled = true));
-  b.textContent = del ? "جاري الحذف..." : s === "confirmed" ? "جاري التأكيد..." : s === "rejected" ? "جاري الرفض..." : "جاري الإرجاع...";
+  markPending(id);
   let res;
   try {
     const q = sb.from("orders");
@@ -178,17 +195,20 @@ $("orders").onclick = async (e) => {
   if (res.error || !res.data || !res.data.length) {
     if (res.error) console.error(res.error);
     busy.delete(id);
-    card.removeAttribute("aria-busy");
-    card.querySelectorAll("button").forEach((x) => (x.disabled = false));
-    b.textContent = text;
-    if (card.isConnected) b.focus({ preventScroll: true });
+    renderOrders();
+    const again = cardOf(id), ab = again && again.querySelector(sel);
+    if (ab && !$("orders").hidden) ab.focus({ preventScroll: true });
     return toast(del ? (res.error ? "معرفناش نمسح الطلب. جرّبي تاني." : "مفيش حاجة اتمسحت: الصلاحية (RLS) رفضت الحذف.") : "معرفناش نحدّث الطلب. جرّبي تاني.", true);
   }
-  toast(del ? "تم حذف الطلب" : s === "confirmed" ? "تم تأكيد الطلب" : s === "rejected" ? "تم رفض الطلب" : "رجع الطلب للانتظار");
+  const done = del ? "تم حذف الطلب" : s === "confirmed" ? "تم تأكيد الطلب" : s === "rejected" ? "تم رفض الطلب" : "رجع الطلب للانتظار";
+  toast(done);
   const leaves = del || (filter !== "all" && filter !== s);
-  if (leaves) await flash(card);
-  await loadAll();
+  if (leaves && cardOf(id)) await flash(cardOf(id));
+  // العملية نجحت: نحدّث القايمة محليًا حتى لو إعادة التحميل فشلت
+  if (del) orders = orders.filter((x) => String(x.id) !== id);
+  else orders.forEach((x) => { if (String(x.id) === id) x.status = s; });
   busy.delete(id);
+  if (!(await loadAll())) { renderOrders(); toast(done + "، بس البيانات ما اتحدّثتش. حدّثي الصفحة.", true); }
   // التركيز: نفس الطلب لو لسه ظاهر، وإلا اللي بعده، وإلا عنوان القسم
   const a = document.activeElement;
   if ($("orders").hidden || (a !== document.body && !$("orders").contains(a))) return;
@@ -250,7 +270,12 @@ $("pf").onsubmit = async (e) => {
   const sec = await sb.from("product_secrets").upsert({ product_id: id, delivery_url: url || null });
   $("psave").disabled = false;
   if (sec.error) return (msg.textContent = "المنتج اتحفظ بس رابط التحميل فشل.");
-  fillForm(null); closeEditor(); toast("تم حفظ المنتج"); loadAll();
+  fillForm(null); closeEditor(); toast("تم حفظ المنتج");
+  await loadAll();
+  const a = document.activeElement;
+  if (!$("products").hidden && (a === document.body || a === $("pnew2") || $("plist").contains(a))) {
+    ([...$("plist").querySelectorAll("[data-edit]")].find((r) => r.dataset.edit === String(id)) || $("pnew2")).focus();
+  }
 };
 
 (async () => {

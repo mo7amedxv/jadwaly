@@ -287,3 +287,5 @@ input, textarea, select, [contenteditable] { -webkit-user-select: text; user-sel
 #pf.open{animation:rise-in .28s cubic-bezier(.2,.8,.2,1)}
 @media(min-width:640px){#pf.open{animation:pop-in .18s ease-out}}
 @media(prefers-reduced-motion:reduce){#cd[open],#cd[open]::backdrop,#pf.open,.sk{animation:none!important}}
+#stats:empty{min-height:11.5rem}
+@media(min-width:900px){#stats:empty{min-height:5.5rem}}
