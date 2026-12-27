@@ -10,10 +10,10 @@
   const wa = (msg) => `https://wa.me/${C.WHATSAPP}?text=${encodeURIComponent(msg)}`;
   const errMsg = (e) => {
     const m = (e && e.message) || "";
-    if (/already registered/i.test(m)) return "الرقم ده مسجل قبل كده، جرّبي تسجّلي دخول.";
+    if (/already registered/i.test(m)) return "الرقم ده مسجل قبل كده، يمكن تسجيل الدخول به.";
     if (/invalid login/i.test(m)) return "الرقم أو كلمة السر غلط.";
-    if (/at least 6|weak/i.test(m)) return "كلمة السر لازم تكون ٦ حروف أو أكتر.";
-    return "حصلت مشكلة، جرّبي تاني.";
+    if (/at least 6|weak/i.test(m)) return "كلمة السر لازم تكون ٦ حروف على الأقل.";
+    return "حصلت مشكلة. حاولوا مرة أخرى.";
   };
 
   async function loadProducts() {
@@ -25,7 +25,7 @@
       fromDb: true,
       products: data.map((r) => ({
         id: r.id, type: r.type, name: r.name, desc: r.description, price: r.price != null ? +r.price : null,
-        was: r.was_price ? +r.was_price : 0, badge: r.badge, featured: r.featured, img: r.image_url,
+        was: r.was_price ? +r.was_price : 0, badge: r.badge, featured: r.featured, img: r.image_url || `imgs/cover-${r.type === "pdf" ? "pdf" : "course"}.svg`,
         details: r.details, features: r.features, // اختياريين: لو الأعمدة موجودة بتتعرض في صفحة التفاصيل
       })),
     };

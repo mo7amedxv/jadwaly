@@ -1,0 +1,168 @@
+/* Jadwaly theme: load LAST on every page. Colours, type and shared component shape. */
+@font-face{font-family:"JD Display";font-weight:600;font-display:swap;src:url(fonts/alexandria-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"JD Display";font-weight:600;font-display:swap;src:url(fonts/alexandria-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC}
+@font-face{font-family:"JD Display";font-weight:700;font-display:swap;src:url(fonts/alexandria-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"JD Display";font-weight:700;font-display:swap;src:url(fonts/alexandria-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC}
+@font-face{font-family:"JD Text";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"JD Text";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC}
+@font-face{font-family:"JD Text";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"JD Text";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC}
+@font-face{font-family:"JD Text";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"JD Text";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC}
+
+:root{
+  --font:"JD Text",Tahoma,sans-serif;
+  --font-display:"JD Display","JD Text",Tahoma,sans-serif;
+  --paper:#fbf8f4;
+  --c-section:#f5f0ea; --c-soft:#f8e9ee; --c-line:#e9e1d9; --c-text:#272125; --c-text-2:#554b4f; --c-muted:#6f6468;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:12px;
+  --fs-xs:.75rem; --fs-sm:.84rem; --fs-md:.95rem; --fs-lg:1.05rem;
+}
+html body{background:var(--paper);font-family:var(--font);line-height:1.75}
+body :is(button,input,select,textarea,.faq-section,.pd-page){font-family:var(--font)}
+body :is(h1,h2,h3,.heading,.pd-title,.cta-reg__title){font-family:var(--font-display);line-height:1.5;letter-spacing:0;text-wrap:balance}
+body :focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
+body header{background:var(--paper);border-bottom:1px solid var(--c-line);box-shadow:none}
+body :is(.pcard,.tcard,.article-card,.card,.stat,.oc,.pd-rcard,.pd-media,.pd-bar){background-color:var(--c-surface);border:1px solid var(--c-line);border-radius:16px;box-shadow:none}
+body :is(.pcard,.article-card):hover{box-shadow:none;border-color:var(--c-control)}
+body :is(.btn,.pcard-btn,.svc-btn,.pd-btn,.cta-reg__btn,.header-cta,.hero-btn){border-radius:12px;box-shadow:none;min-height:44px}
+body input:not([type=radio],[type=checkbox]),body select,body textarea{min-height:48px;border:1px solid var(--c-control);border-radius:10px;background-color:var(--c-surface);font-size:1rem}
+body textarea{min-height:110px}
+/* homepage rhythm: paper, then white for the sections that are for shopping */
+body .hero{background:var(--c-section)}
+body :is(.pdf-products,.courses-products,.faq-section,.testimonials,.svc-section,.tips-section,.steps-section,.method-section){background-color:var(--paper)}
+body :is(#pdfs,#courses,.faq-section){background-color:var(--c-white)}
+body .hero-hl{box-shadow:none}
+body .cta-reg__hl{box-shadow:none;background:none;text-decoration:none}
+body .m-band{border-radius:16px}
+@media (min-width:861px){
+  body .hero-content{max-width:1232px;margin-inline:auto;padding:32px 16px;gap:48px;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+  body .hero-text{padding:0}
+  body .hero h1{font-size:clamp(1.75rem,3vw,2.75rem)}
+  body .hero-photo{min-height:520px;border-radius:200px 16px 16px 16px;overflow:hidden}
+}
+@media (max-width:860px){ body .hero h1{font-size:clamp(1.4rem,7.2cqi,2.5rem)} }
+
+/* ===== Compositions ===== */
+/* Home: facts as one quiet line, not four boxes */
+body .stats-section .stats-container{background:none;border:0;border-block-end:1px solid var(--c-line);border-radius:0;box-shadow:none}
+body .stats-section .stat-item{border:0;background:none}
+body .stats-section .stat-icon{display:none}
+/* How to buy: a reading list beside its heading */
+body .steps-grid{display:block;padding:0}
+body .steps-grid .step{display:grid;grid-template-columns:auto 1fr;column-gap:20px;text-align:start;background:none;border:0;border-block-start:1px solid var(--c-line);border-radius:0;box-shadow:none;padding:20px 0;margin:0}
+body .steps-grid .step::before,body .steps-grid .step::after{display:none}
+body .step .step-num{grid-row:1/span 2;position:static;margin:0;background:none;color:var(--c-action);font:700 2rem/1 var(--font-display)}
+body .step :is(h3,p){margin:0}
+/* Method band: light, open */
+body .m-band{background:var(--c-section);color:var(--c-text)}
+body .m-band :is(h3,b,span){color:var(--c-text)}
+body .m-band .m-row,body .m-band h3{border-color:var(--c-line)}
+body .m-col .m-row > span:first-child{color:var(--c-action)}
+/* Testimonials: open quotes */
+body .tcard{background:none;border:0;border-inline-start:2px solid var(--c-line);border-radius:0;padding-block:4px}
+/* Courses: editorial columns */
+body #courses .pcard{background:none;border:0;border-block-start:2px solid var(--c-text);border-radius:0;padding-block-start:16px}
+body .pcard-media:not(:has(img,.pcard-badge)){display:none}
+body .pcard-media img{border-radius:12px}
+@media(min-width:900px){
+  body .steps-section .container{display:grid;grid-template-columns:.8fr 1.2fr;gap:0 64px;align-items:start}
+  body .steps-section .section-title{text-align:start;grid-row:span 2}
+  /* Files: the full bundle leads, the other three read as a price list */
+  body #pdf-grid{display:grid;grid-template-columns:1fr 1.25fr;grid-auto-flow:dense;gap:0 40px;overflow:visible;transform:none}
+  body #pdf-grid .pcard{grid-column:2;width:auto;background:none;border:0;border-block-end:1px solid var(--c-line);border-radius:0;padding:20px 0;text-align:start}
+  body #pdf-grid .pcard--featured{grid-column:1;grid-row:1/span 3;background:var(--c-soft);border:0;border-radius:24px;padding:32px;justify-content:center}
+  body #pdf-grid .pcard--featured .pcard-title{font-size:1.6rem}
+  body #pdfs .slider-ctrl{display:none}
+  /* Product: large media, buying column stays in view */
+  body .pd-main{grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+  body .pd-info{position:sticky;top:96px}
+  body .pd-main:not(:has(.pd-media img)){grid-template-columns:minmax(0,680px);justify-content:center}
+  body .pd-media:not(:has(img)){display:none}
+}
+body .pd-related{display:block}
+body .pd-rcard{display:flex;align-items:center;gap:16px;background:none;border:0;border-block-end:1px solid var(--c-line);border-radius:0;padding:14px 0}
+body .pd-rcard img{width:72px;height:56px;object-fit:cover;border-radius:8px}
+body .pd-rcard:not(:has(img[src*="."])) img{display:none}
+body .pd-trust{background:none;border:0;border-block-start:1px solid var(--c-line);border-radius:0;box-shadow:none;padding-inline:0}
+/* Account: greeting on the side, orders as one ledger */
+body .wrap .hero{background:none;text-align:start;padding:0;min-height:0}
+body #orders.ogrid{display:block;background:var(--c-surface);border:1px solid var(--c-line);border-radius:20px;padding-inline:24px}
+body #orders .oc{border:0;border-block-end:1px solid var(--c-line);border-radius:0;background:none;box-shadow:none;padding:24px 0;margin:0}
+body #orders .oc:last-child{border:0}
+body #orders .pay{background:var(--c-section);border-radius:12px}
+@media(min-width:960px){
+  body #app.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px 48px;align-items:start;max-width:1120px}
+  body #app.wrap .hero{grid-column:1;grid-row:1/span 2;position:sticky;top:32px}
+  body #app.wrap > :is(#buyBox,#orders){grid-column:2}
+}
+/* Admin: side navigation, orders as scannable rows */
+body .desk .stats{gap:0;background:var(--c-surface);border:1px solid var(--c-line);border-radius:14px;overflow:hidden}
+body .desk .stat{border:0;border-radius:0;border-inline-end:1px solid var(--c-line)}
+body .desk .list{display:block;background:var(--c-surface);border:1px solid var(--c-line);border-radius:14px}
+body .desk .list .card{border:0;border-block-end:1px solid var(--c-line);border-radius:0;margin:0}
+body .desk .list .card.pending{background:#fffaf0}
+@media(min-width:960px){
+  body #app.desk{display:grid;grid-template-columns:210px minmax(0,1fr);grid-template-rows:auto 1fr;max-width:none;min-height:100vh;margin:0}
+  body .desk .mast{grid-column:1/-1}
+  body .desk nav.tabs{grid-column:1;grid-row:2;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:24px 12px;border:0;border-inline-end:1px solid var(--c-line);background:var(--c-surface);position:static}
+  body .desk nav.tabs button{justify-content:flex-start;text-align:start;flex:none;border:0;border-radius:10px;padding:10px 14px}
+  body .desk nav.tabs button[aria-current]{background:var(--c-soft);color:var(--c-action)}
+  body .desk nav.tabs button::after{display:none}
+  body .desk .sheet{grid-column:2;grid-row:2;width:100%;max-width:1100px;margin:0;padding:28px 32px}
+}
+/* Login: warm panel in place of the dark one */
+body.login-page .side{background:var(--c-soft);color:var(--c-text)}
+body.login-page .side :is(h1,h2,h3,li,p){color:var(--c-text)}
+/* No image: keep only the label, never an empty frame */
+body .pcard .pcard-media:not(:has(img)){aspect-ratio:auto;height:auto;min-height:0;background:none;position:static}
+body .pcard .pcard-media:not(:has(img)) .pcard-badge{position:static;display:inline-block;margin:8px 16px 0}
+body .pd-media:not(:has(img)){display:none}
+body.login-page .side{background:var(--c-soft) url(imgs/login-image.avif) center bottom/100% auto no-repeat}
+body.login-page .side::before,body.login-page .side::after{display:none}
+
+/* ===== Contact (services), FAQ, journal, footer ===== */
+body .pcard-media img,body .pd-media img{object-fit:cover}
+body .svc-wrap{background:none;border:0;box-shadow:none;padding:0}
+body .svc-side{background:none;color:var(--c-text);padding:0}
+body .svc-side :is(p,span){color:var(--c-text-2)}
+body .svc-tabs{display:grid;gap:0;background:none;border:0;padding:0}
+body .svc-tabs button{text-align:start;background:none;color:var(--c-text);border:0;border-block-end:1px solid var(--c-line);border-radius:0;padding:18px 0;box-shadow:none}
+body .svc-tabs button.on{color:var(--c-action);border-block-end:2px solid var(--c-action)}
+body .svc-form{background:var(--c-surface);border:0;border-radius:24px 24px 24px 120px;box-shadow:none;padding:32px}
+body .faq-list{background:none;border:0}
+body .faq-list details{background:none;border:0;border-block-end:1px solid var(--c-line);border-radius:0;box-shadow:none}
+body .faq-list :is(summary,p){padding-inline:0}
+body .faq-lead a{display:inline-block;padding:2px 4px}
+body .tips-card{background:none;border:0;border-radius:0;box-shadow:none;padding:24px 0;border-block-start:1px solid var(--c-line)}
+body .tips-cat{background:none;padding:0;color:var(--c-action)}
+body .tips-title{font-size:1.15rem}
+body .tips-text{max-width:65ch;line-height:1.95}
+body .sf-dev-role{color:var(--c-on-band-2)}
+body .sf-top{display:block}
+body .sf-main{display:flex;flex-wrap:wrap;gap:32px 64px;align-items:start}
+body .sf-brand{flex:1 1 260px;border:0;padding:0;margin:0}
+body .sf-dev{display:block;margin-block-start:32px;padding-block-start:20px;border:0;border-block-start:1px solid #ffffff1f}
+body .sf-dev-id{display:flex;align-items:center;gap:14px}
+body .sf-dev-mark,body .sf-dev-photo{width:52px;height:52px}
+body .site-footer :is(.sf-col a,.sf-dev-social a,.sf-up){display:inline-block;min-height:32px}
+@media(min-width:900px){
+  body .svc-wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:56px;align-items:start}
+  body .faq-layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:64px;align-items:start}
+  body .faq-intro{position:sticky;top:96px}
+  body .tips-grid{display:grid;grid-template-columns:1.25fr 1fr;grid-auto-flow:dense;gap:0 56px;overflow:visible;transform:none}
+  body .tips-card{grid-column:2;width:auto}
+  body .tips-card:first-child{grid-column:1;grid-row:1/span 8;align-self:start;border-block-start:3px solid var(--c-action)}
+  body .tips-card:first-child .tips-title{font-size:1.75rem}
+  body #articles .slider-ctrl{display:none}
+}
+@media(max-width:899px){ body .svc-form{padding:22px;border-radius:20px} }
+/* Price-list rows use a thumbnail, so covers don't repeat at poster size */
+@media(min-width:900px){
+  body #pdf-grid .pcard:not(.pcard--featured){display:grid;grid-template-columns:128px minmax(0,1fr);gap:20px;align-items:start}
+  body #pdf-grid .pcard:not(.pcard--featured) .pcard-media{aspect-ratio:4/3;width:128px;height:auto;position:relative}
+  body #pdf-grid .pcard:not(.pcard--featured) .pcard-badge{position:static;display:inline-block;margin-block-start:6px}
+  body #pdf-grid .pcard:not(.pcard--featured) .pcard-body{padding:0}
+}
+body.login-page button{min-height:44px;min-width:44px}
+@media(min-width:600px) and (max-width:899px){body .pd-media{max-height:420px;max-width:560px;margin-inline:auto}}

@@ -1,20 +1,21 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
-<link rel="preload" href="fonts/readex-pro-v27-arabic-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/readex-pro-v27-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="tokens.css?v=1" /><link rel="stylesheet" href="panel.css?v=4"><link rel="stylesheet" href="cursor.css?v=9"><link rel="stylesheet" href="motion.css?v=3"><title>حسابي — جدولي</title></head><body>
+<link rel="preload" href="fonts/readex-pro-v27-arabic-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="tokens.css?v=1" /><link rel="stylesheet" href="panel.css?v=4"><link rel="stylesheet" href="cursor.css?v=9"><link rel="stylesheet" href="motion.css?v=3"><title>حسابي — جدولي</title><link rel="stylesheet" href="theme.css?v=8">
+<script src="theme.js"></script>
+</head><body>
 <a class="skip" href="#app">تخطي إلى المحتوى الرئيسي</a>
 <header class="top">
   <a href="index.html" aria-label="جدولي — الصفحة الرئيسية للموقع"><img src="imgs/logo.avif" alt=""></a>
   <nav class="acts" aria-label="التنقل الرئيسي"><a href="index.html#pdfs">المنتجات</a><a id="adminLink" href="admin.html" hidden>لوحة الأدمن</a><button type="button" class="btn ghost sm" id="out">تسجيل الخروج</button></nav>
 </header>
 <main class="wrap" id="app" tabindex="-1">
-  <div class="hero"><h1 id="hello" tabindex="-1">أهلاً بيكي</h1><p>طلباتك وملفاتك وكورساتك كلها هنا.</p></div>
+  <div class="hero"><h1 id="hello" tabindex="-1">أهلاً</h1><p>طلباتك وملفاتك وكورساتك كلها هنا.</p></div>
   <section class="buybox" id="buyBox" aria-label="مراجعة الطلب" hidden></section>
   <div class="ogrid" id="orders" aria-live="polite" aria-busy="true"><p class="sr-only" role="status">جاري تحميل الطلبات...</p><div class="oc" aria-hidden="true"><span class="sk title"></span><span class="sk short"></span><span class="sk bar"></span><span class="sk box"></span></div><div class="oc" aria-hidden="true"><span class="sk title"></span><span class="sk short"></span><span class="sk bar"></span><span class="sk box"></span></div></div>
 </main>
 <div id="toast" class="acct-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js"></script><script src="js/catalog.js"></script><script src="js/common.js"></script>
+<script src="js/config.js"></script><script src="js/catalog.js?v=2"></script><script src="js/common.js"></script>
 <script>
 const J = window.Jadwaly, $ = (id) => document.getElementById(id), esc = J.esc;
 const label = { pending: "بانتظار التحويل", confirmed: "تم التأكيد", rejected: "مرفوض" };
@@ -33,7 +34,7 @@ function steps(status, free) {
 }
 
 async function loadOrders(user) {
-  const { data, error } = await J.sb.from("orders").select("id,status,price,created_at,product_id,products(name)").eq("user_id", user.id).order("created_at", { ascending: false });
+  const { data, error } = await J.sb.from("orders").select("id,status,price,created_at,product_id,products(name,type)").eq("user_id", user.id).order("created_at", { ascending: false });
   const box = $("orders");
   box.removeAttribute("aria-busy");
   if (error) return (box.innerHTML = '<div class="empty" role="alert">مقدرناش نحمّل الطلبات. حدّثي الصفحة وجرّبي تاني.</div>');
@@ -52,7 +53,7 @@ async function loadOrders(user) {
     if (o.status === "pending" && free) extra = `<p class="note">طلبك اتسجّل، وهنأكده قريب.</p>`;
     else if (o.status === "pending") extra = `<div class="pay"><dl><dt>المبلغ</dt><dd>${J.fmt.format(o.price)} ج.م</dd><dt>فودافون كاش</dt><dd class="num"><b dir="ltr" id="pn-${code}">${esc(J.C.PAY_NUMBER)}</b><button type="button" class="btn ghost sm" data-copy="${esc(J.C.PAY_NUMBER)}" aria-label="نسخ رقم فودافون كاش">نسخ الرقم</button></dd></dl><p>بعد التحويل ابعتي صورة التحويل على واتساب واكتبي رقم الطلب <b dir="ltr">${code}</b>.</p><a class="btn wa block" target="_blank" rel="noopener" href="${esc(J.wa("السلام عليكم، حوّلت مبلغ طلب رقم " + code + " (" + name + ")"))}">ابعتي صورة التحويل على واتساب<span class="sr-only"> (يفتح في نافذة جديدة)</span></a></div>`;
     else if (o.status === "rejected") extra = `<p class="note">الطلب ده اترفض. لو شايفة إن ده غلط، كلمينا على <a href="${esc(J.wa("السلام عليكم، بخصوص طلب رقم " + code + " (" + name + ")"))}" target="_blank" rel="noopener">واتساب<span class="sr-only"> (يفتح في نافذة جديدة)</span></a>.</p>`;
-    if (o.status === "confirmed") extra = `<button type="button" class="btn block" data-open="${esc(o.product_id)}" aria-label="فتح أو تحميل ${esc(name)} (يفتح في نافذة جديدة)">فتح / تحميل</button>`;
+    if (o.status === "confirmed") extra = `<button type="button" class="btn block" data-open="${esc(o.product_id)}" aria-label="${o.products?.type === "course" ? "فتح الكورس" : "تحميل الملف"}: ${esc(name)} (يفتح في نافذة جديدة)">${o.products?.type === "course" ? "فتح الكورس" : "تحميل الملف"}</button>`;
     return `<article class="oc" tabindex="-1" data-pid="${esc(o.product_id)}" aria-labelledby="oh-${code}"><div class="oc-head"><h3 id="oh-${code}">${esc(name)}</h3><span class="tag ${o.status}">${label[o.status]}</span><span class="oc-code">طلب رقم <bdi dir="ltr">${code}</bdi></span></div>${steps(o.status, free)}${extra}</article>`;
   }).join("");
   celebrate(data);
@@ -132,9 +133,9 @@ $("orders").onclick = async (e) => {
     url = data && data.delivery_url;
   } catch (x) {}
   restore();
-  if (!isUrl(url)) return toast("المحتوى لسه مش جاهز. كلمينا على واتساب.", true);
+  if (!isUrl(url)) return toast("المحتوى لسه مش جاهز. تواصل على واتساب.", true);
   links.set(pid, url);
-  toast("الملف جاهز، اضغطي «فتح / تحميل» تاني.");
+  toast("الرابط جاهز، اضغط الزر مرة أخرى.");
 };
 
 async function showBuy(id, user, reload) {
@@ -142,7 +143,7 @@ async function showBuy(id, user, reload) {
   const box = $("buyBox");
   if (!p) return;
   box.hidden = false;
-  box.innerHTML = `<h2>راجعي طلبك قبل التأكيد</h2><p>${esc(p.name)}${+p.price ? ` — <b>${J.fmt.format(p.price)} ج.م</b>` : ""}</p><button type="button" class="btn" id="confirmBuy">تأكيد الطلب</button><p class="msg" id="bmsg" role="alert"></p>`;
+  box.innerHTML = `<h2>مراجعة الطلب</h2><p>${esc(p.name)}${+p.price ? ` — <b>${J.fmt.format(p.price)} ج.م</b>` : ""}</p><button type="button" class="btn" id="confirmBuy">تأكيد الطلب</button><p class="msg" id="bmsg" role="alert"></p>`;
   $("confirmBuy").focus();
   $("confirmBuy").onclick = async () => {
     const go = $("confirmBuy");

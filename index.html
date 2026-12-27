@@ -4,27 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link
-      rel="preload"
-      href="fonts/readex-pro-v27-arabic-regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="fonts/readex-pro-v27-arabic-600.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="fonts/readex-pro-v27-arabic-500.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
     <link rel="stylesheet" href="tokens.css?v=1" /><link rel="stylesheet" href="style.css?v=14" />
     <link
       rel="shortcut icon"
@@ -41,7 +20,7 @@
       name="keywords"
       content="حضانات, إدارة حضانات, كورسات حضانات, ملفات حضانات, تنظيم حضانة"
     />
-    <meta property="og:title" content="جدولي — طريقك الذكي لتنظيم حضانتك" />
+    <meta property="og:title" content="جدولي — ملفات للحضانات وكورسات للأطفال والمعلمين" />
     <meta
       property="og:description"
       content="ملفات وكورسات جاهزة لمساعدة أصحاب الحضانات على العمل باحترافية"
@@ -53,11 +32,13 @@
     <meta property="og:url" content="https://mo7amedxv.github.io/jadwaly/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ar_EG" />
-    <title>جدولي — طريقك الذكي لتنظيم حضانتك</title>
+    <title>جدولي — ملفات للحضانات وكورسات للأطفال والمعلمين</title>
     <link rel="stylesheet" href="cursor.css?v=9" />
     <link rel="stylesheet" href="motion.css?v=3" />
     <link rel="stylesheet" href="flat.css?v=2" />
     <link rel="stylesheet" href="variant-b.css?v=2">
+<link rel="stylesheet" href="theme.css?v=8">
+<script src="theme.js"></script>
 </head>
   <body>
     <svg
@@ -179,7 +160,7 @@
             <svg class="icon icon-whatsapp" aria-hidden="true">
               <use href="#i-whatsapp" />
             </svg>
-            كلمينا على واتساب
+            تواصل على واتساب
           </a>
         </nav>
         <a
@@ -203,11 +184,11 @@
           </h1>
           <p class="hero-subtitle">
             <span>أكاديمية أونلاين لطفلك من 4 سنين لحد سادسة ابتدائي، بكل المناهج.</span>
-            <span>ولو إنتِ معلمة أو صاحبة حضانة، عندنا ملفات ودورات جاهزة تشتغلي بيها من أول يوم.</span>
+            <span>وللمعلمين وأصحاب الحضانات: ملفات إدارية وتعليمية، وكورسات للتطبيق مع الأطفال.</span>
           </p>
           <div class="hero-actions">
-            <a href="#pdfs" class="hero-btn hero-btn-primary">شوفي ملفات ودورات الحضانات</a>
-            <a href="https://wa.me/201221339731?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A9%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84" target="_blank" rel="noopener" class="hero-btn hero-btn-outline">اعرفي أنسب كورس لطفلك</a>
+            <a href="#pdfs" class="hero-btn hero-btn-primary">ملفات وكورسات الحضانات</a>
+            <a href="https://wa.me/201221339731?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A9%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84" target="_blank" rel="noopener" class="hero-btn hero-btn-outline">اسألوا عن كورس لطفلكم</a>
           </div>
           <p class="hero-trust">وصلنا لأكتر من ٥٬٠٠٠ معلمة وحضانة.</p>
         </div>
@@ -376,34 +357,33 @@
     <section class="steps-section" id="how">
       <div class="container">
         <div class="section-title">
-          <h2 class="heading">تشتري في ٣ خطوات بس</h2>
+          <h2 class="heading">الطلب في ٣ خطوات</h2>
         </div>
         <ol class="steps-grid">
           <li class="step">
             <span class="step-num" aria-hidden="true">١</span>
-            <h3>ابدئي بحساب جديد</h3>
-            <p>رقم تليفونك وكلمة سر، وصفحتك بتبقى جاهزة في دقيقة.</p>
+            <h3>حساب جديد</h3>
+            <p>التسجيل برقم التليفون وكلمة سر.</p>
           </li>
           <li class="step">
             <span class="step-num" aria-hidden="true">٢</span>
-            <h3>اختاري وحوّلي بفودافون كاش</h3>
-            <p>اختاري الملف أو الكورس اللي محتاجاه من صفحتك، وحوّلي المبلغ.</p>
+            <h3>الاختيار والتحويل بفودافون كاش</h3>
+            <p>بعد طلب الملف أو الكورس من الموقع، حوّلوا المبلغ على الرقم الظاهر في الحساب.</p>
           </li>
           <li class="step">
             <span class="step-num" aria-hidden="true">٣</span>
-            <h3>حمّلي وابدئي</h3>
+            <h3>الاستلام من الحساب</h3>
             <p>
-              أول ما نأكد التحويل، ملفاتك وكورساتك بتظهرلك في صفحتك وتبدئي على
-              طول.
+              بعد تأكيد التحويل، يظهر رابط الملف أو الكورس في صفحة الحساب.
             </p>
           </li>
         </ol>
         <p class="steps-help">
-          واقفة عند خطوة؟
+          محتاجين مساعدة؟
           <a
             href="https://wa.me/201221339731?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%83%D9%86%D8%AA%20%D8%AD%D8%A7%D8%A8%D8%A9%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%85%D9%84%D9%81%D8%A7%D8%AA%20%D9%88%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%88%D9%84%D9%8A"
             target="_blank"
-            >ابعتيلنا على واتساب</a
+            >افتح واتساب</a
           >
           وهنساعدك نكمل معاكي.
         </p>
@@ -412,7 +392,7 @@
     <section id="method" class="method-section">
       <div class="container">
         <div class="section-title">
-          <h2 class="heading">كيف ندرّس؟ نظام الدراسة</h2>
+          <h2 class="heading">نظام الدراسة</h2>
         </div>
         <h3 class="method-h">رحلة طفلك معانا</h3>
         <ol class="m-path">
@@ -493,8 +473,7 @@
         <div class="section-title">
           <h2 class="heading">ملفات جاهزة لحضانتك</h2>
           <p class="section-sub">
-            اختاري الملف اللي ناقصك، أو خدي الباقة الشاملة وخلّصي كل حاجة مرة
-            واحدة.
+            ملفات منفردة وباقات للإدارة والتعليم. تفاصيل كل باقة في صفحتها.
           </p>
         </div>
         <div class="product-grid" id="pdf-grid"></div>
@@ -503,7 +482,7 @@
     <section id="courses" class="courses-products">
       <div class="container">
         <div class="section-title">
-          <h2 class="heading">كورسات تتعلّمي منها وتطبّقي</h2>
+          <h2 class="heading">كورسات للمعلمين وإدارة الحضانات</h2>
           <p class="section-sub">
             من أساسيات القراءة والكتابة للأطفال لحد إدارة الحضانة كلها.
           </p>
@@ -525,9 +504,9 @@
     <section id="extra" class="courses-products">
       <div class="container">
         <div class="section-title">
-          <h2 class="heading">برامج احترافية لتأهيل المعلمات</h2>
+          <h2 class="heading">تدريب المعلمين</h2>
           <p class="section-sub">
-            نور البيان وجولي فونكس وإدارة الحضانات، مع خبراء في الطفولة المبكرة.
+            نور البيان وجولي فونكس وإدارة الحضانات.
           </p>
         </div>
         <div class="product-grid" id="extra-grid"></div>
@@ -537,7 +516,7 @@
     <section class="testimonials">
       <div class="container">
         <div class="section-title">
-          <h2 class="heading">ماذا قالوا عنّا</h2>
+          <h2 class="heading">آراء وصلتنا</h2>
         </div>
         <div class="testimonials-grid">
           <figure class="tcard">
@@ -628,8 +607,8 @@
                   ><svg class="icon icon-briefcase" aria-hidden="true">
                     <use href="#i-briefcase" /></svg
                 ></span>
-                <b>باحثة عن عمل؟</b>
-                <span class="svc-d">سجّلي بياناتك وسنرشحك لأفضل الحضانات.</span>
+                <b>طلب وظيفة</b>
+                <span class="svc-d">سجّلوا البيانات للترشيح لحضانات مناسبة.</span>
               </button>
               <button
                 type="button"
@@ -646,7 +625,7 @@
                 ></span>
                 <b>قيّم حضانتك مع جدولي</b>
                 <span class="svc-d"
-                  >احصل على تقرير تقييم احترافي وخطة تطوير.</span
+                  >تقرير تقييم وخطة تطوير.</span
                 >
               </button>
             </div>
@@ -655,7 +634,7 @@
                 <use href="#i-whatsapp" />
               </svg>
               <span
-                >رسالتك بتتفتح على واتساب جاهزة، وانتِ بتضغطي إرسال بس.</span
+                >الزر يفتح رسالة جاهزة على واتساب، ولا تصلنا إلا بعد الضغط على إرسال.</span
               >
             </p>
           </div>
@@ -670,8 +649,8 @@
               novalidate
             >
               <div class="svc-head">
-                <h3 class="svc-title">باحثة عن عمل؟</h3>
-                <p class="svc-sub">اكتبي بياناتك وهنرشحك للحضانات المناسبة.</p>
+                <h3 class="svc-title">طلب وظيفة</h3>
+                <p class="svc-sub">اكتبوا البيانات، ثم أرسلوا الرسالة من واتساب.</p>
               </div>
               <div class="svc-fields">
                 <div class="f">
@@ -749,7 +728,7 @@
               <button class="svc-btn" type="submit">
                 <svg class="icon icon-whatsapp" aria-hidden="true">
                   <use href="#i-whatsapp" /></svg
-                >أرسلي الطلب عبر واتساب
+                >افتح الطلب في واتساب
               </button>
             </form>
 
@@ -765,7 +744,7 @@
               <div class="svc-head">
                 <h3 class="svc-title">قيّم حضانتك مع جدولي</h3>
                 <p class="svc-sub">
-                  عرّفينا بالحضانة وهنجهّز تقرير تقييم وخطة تطوير.
+                  اكتبوا بيانات الحضانة لطلب تقرير تقييم وخطة تطوير.
                 </p>
               </div>
               <div class="svc-fields">
@@ -840,7 +819,7 @@
               <button class="svc-btn" type="submit">
                 <svg class="icon icon-whatsapp" aria-hidden="true">
                   <use href="#i-whatsapp" /></svg
-                >أرسلي الطلب عبر واتساب
+                >افتح الطلب في واتساب
               </button>
             </form>
           </div>
@@ -964,7 +943,7 @@
         <div class="faq-intro">
           <h2 class="heading">الأسئلة الشائعة</h2>
           <p class="faq-lead">
-            جمعنا لك أكتر الأسئلة اللي بتوصلنا. لو سؤالك مش هنا، <a href="https://wa.me/201221339731" target="_blank" rel="noopener">كلمينا</a> وهنرد
+            أسئلة عن الكورسات والمواد والمواعيد. لو سؤالك مش هنا، <a href="https://wa.me/201221339731" target="_blank" rel="noopener">تواصل معنا</a> وهنرد
             عليكي.
           </p>
         </div>
@@ -1208,8 +1187,8 @@
       defer
     ></script>
     <script src="js/config.js" defer></script>
-    <script src="js/catalog.js" defer></script>
-    <script src="js/common.js" defer></script>
+    <script src="js/catalog.js?v=2" defer></script>
+    <script src="js/common.js?v=2" defer></script>
     <script src="app.js?v=3" defer></script>
     <script src="js/nav.js" defer></script>
   <script src="counters.js" defer></script>

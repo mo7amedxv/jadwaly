@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
-<link rel="preload" href="fonts/readex-pro-v27-arabic-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/readex-pro-v27-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="tokens.css?v=1" /><link rel="stylesheet" href="panel.css?v=4"><link rel="stylesheet" href="cursor.css?v=9"><link rel="stylesheet" href="motion.css?v=3"><title>لوحة الأدمن — جدولي</title></head><body>
+<link rel="preload" href="fonts/readex-pro-v27-arabic-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="tokens.css?v=1" /><link rel="stylesheet" href="panel.css?v=4"><link rel="stylesheet" href="cursor.css?v=9"><link rel="stylesheet" href="motion.css?v=3"><title>لوحة الأدمن — جدولي</title><link rel="stylesheet" href="theme.css?v=8">
+<script src="theme.js"></script>
+</head><body>
 <a class="skip" href="#main">تخطي إلى المحتوى الرئيسي</a>
 <div class="desk" id="app" hidden>
 <header class="mast">
@@ -67,7 +68,7 @@
   <div class="cd-btns"><button type="button" class="btn ghost" id="cd-no">رجوع</button><button type="button" class="btn bad" id="cd-yes"></button></div></div></dialog>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js"></script><script src="js/catalog.js"></script><script src="js/common.js"></script>
+<script src="js/config.js"></script><script src="js/catalog.js?v=2"></script><script src="js/common.js"></script>
 <script>
 const J = window.Jadwaly, $ = (id) => document.getElementById(id), esc = J.esc, sb = J.sb;
 const label = { pending: "بانتظار", confirmed: "مؤكد", rejected: "مرفوض" };
@@ -265,11 +266,13 @@ $("pf").onsubmit = async (e) => {
     sort_order: parseInt($("p-sort").value) || 0, image_url: img || null };
   let id = $("p-id").value;
   const res = id ? await sb.from("products").update(row).eq("id", id).select("id").single() : await sb.from("products").insert(row).select("id").single();
-  if (res.error) { $("psave").disabled = false; return (msg.textContent = "الحفظ فشل: " + (res.error.message || res.error.code)); }
+  if (res.error) { $("psave").disabled = false; console.error(res.error); return (msg.textContent = "تعذر حفظ المنتج. راجع البيانات وحاول مرة أخرى."); }
   id = res.data.id;
+  // keep the new id and uploaded image so a retry updates this product instead of inserting a copy
+  $("p-id").value = id; $("p-img").value = img; $("p-file").value = "";
   const sec = await sb.from("product_secrets").upsert({ product_id: id, delivery_url: url || null });
   $("psave").disabled = false;
-  if (sec.error) return (msg.textContent = "المنتج اتحفظ بس رابط التحميل فشل.");
+  if (sec.error) { console.error(sec.error); await loadAll(); return (msg.textContent = "المنتج محفوظ، لكن الرابط لم يُحفظ. اضغط حفظ مرة أخرى."); }
   fillForm(null); closeEditor(); toast("تم حفظ المنتج");
   await loadAll();
   const a = document.activeElement;
