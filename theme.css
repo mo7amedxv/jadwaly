@@ -24,7 +24,7 @@ body :is(h1,h2,h3,.heading,.pd-title,.cta-reg__title){font-family:var(--font-dis
 body :focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
 body header{background:var(--paper);border-bottom:1px solid var(--c-line);box-shadow:none}
 body :is(.pcard,.tcard,.article-card,.card,.stat,.oc,.pd-rcard,.pd-media,.pd-bar){background-color:var(--c-surface);border:1px solid var(--c-line);border-radius:16px;box-shadow:none}
-body :is(.pcard,.article-card):hover{box-shadow:none;border-color:var(--c-control)}
+
 body :is(.btn,.pcard-btn,.svc-btn,.pd-btn,.cta-reg__btn,.header-cta,.hero-btn){border-radius:12px;box-shadow:none;min-height:44px}
 body input:not([type=radio],[type=checkbox]),body select,body textarea{min-height:48px;border:1px solid var(--c-control);border-radius:10px;background-color:var(--c-surface);font-size:1rem}
 body textarea{min-height:110px}
@@ -265,14 +265,12 @@ body>header .site-nav a::after,body .site-footer .sf-up span{display:none!import
 /* card depth from layered edges, no shadow */
 body :is(.pcard,.tcard,.article-card,.oc,.pd-rcard),body #courses .pcard,body #pdf-grid .pcard{box-shadow:none!important;background:#fff!important;border:1px solid #e7ded7!important;border-bottom:5px solid #e2d5cc!important;border-radius:18px!important;padding:20px!important;transition:transform .15s,border-color .15s}
 body #pdf-grid .pcard--featured{background:#f8e8ee!important;border-color:#eccbd8!important;border-bottom-color:#e3b4c6!important}
-@media (hover:hover){body :is(.pcard,.tcard,.article-card):hover{transform:translateY(-3px);border-bottom-color:#c0185a!important}}
 
 /* cards: a slightly deeper fill than the section, small scale on hover */
 body :is(.pcard,.tcard,.article-card,.oc,.pd-rcard),body #courses .pcard,body #pdf-grid .pcard{background:#f5f0ec!important;border:0!important;box-shadow:none!important;border-radius:18px!important;padding:20px!important;transition:transform .2s ease}
 body #pdf-grid .pcard--featured{background:#f8e8ee!important}
 body .pcard::after,body .pcard::before{display:none!important}
 body .pcard .pcard-media{background:none!important}
-@media (hover:hover){body :is(.pcard,.tcard,.article-card):hover,body #courses .pcard:hover,body #pdf-grid .pcard:hover{transform:scale(1.025)!important}}
 body #pdf-grid{row-gap:16px!important}
 body #pdf-grid .pcard--featured .pcard-badge{position:static;align-self:flex-start;margin-bottom:8px}
 
@@ -287,9 +285,7 @@ body #pdf-grid .pcard--featured .pcard-badge{position:static;align-self:flex-sta
 body :is(.pcard,.tcard,.article-card),body #courses .pcard,body #pdf-grid .pcard{background:#fff!important;transition:none}
 body :is(#pdfs,#courses) .pcard,body #pdfs #pdf-grid .pcard:not(.pcard--featured){background:#fbf9f7!important}
 body #pdf-grid .pcard--featured{background:#fbf0f4!important}
-@media (hover:hover){body :is(.pcard,.tcard,.article-card):hover,body #courses .pcard:hover,body #pdf-grid .pcard:hover{transform:none!important}}
-body .pcard-media img{transition:transform .9s ease,clip-path .9s ease;clip-path:inset(0 round 12px)}
-@media (hover:hover){body .pcard:hover .pcard-media img{transform:scale(1.06);clip-path:inset(2.83% round 12px)}}
+body .pcard-media img{clip-path:inset(0 round 12px)}
 
 /* articles: heading on top, equal cards */
 body .tips-section .container{display:block!important}
@@ -298,10 +294,6 @@ body .tips-section .tips-grid{display:grid!important;grid-template-columns:repea
 body .tips-section .tips-card{grid-area:auto!important;border:0!important;background:#fff;border-radius:18px;padding:24px!important;margin:0}
 body .tips-section .tips-title{font-size:1.15rem!important}
 
-/* cards: slow lift and a very faint shadow, no image zoom */
-body .pcard:hover .pcard-media img{transform:none!important;clip-path:inset(0 round 12px)!important}
-body :is(.pcard,.tcard,.tips-card),body #courses .pcard,body #pdf-grid .pcard{box-shadow:0 2px 12px rgba(39,33,37,.05)!important;transition:transform .6s ease!important}
-@media (hover:hover){body :is(.pcard,.tcard,.tips-card):hover,body #courses .pcard:hover,body #pdf-grid .pcard:hover{transform:translateY(-5px)!important}}
 
 /* footer: about the developer, and the back-to-top arrow */
 body .site-footer .sf-dev-id{justify-content:flex-start}
@@ -316,3 +308,41 @@ body .site-footer .sf-dev-name,body .site-footer .sf-dev-role{grid-column:1}
 body .site-footer .sf-dev-social{grid-column:2;grid-row:1/span 2}
 @media (max-width:600px){body .site-footer .sf-dev-social{grid-column:1;grid-row:auto;margin-top:8px}}
 body .site-footer a.sf-up{display:inline-flex!important;white-space:nowrap}
+
+/* cards are not clickable, so no hover; hairline instead of shadow */
+body :is(.pcard,.tcard,.tips-card),body #courses .pcard,body #pdf-grid .pcard{box-shadow:none!important}
+body :is(.tcard,.tips-card),body #school .pcard,body #extra .pcard{border:1px solid var(--c-line)!important}
+
+/* desktop: slider arrows share the heading row */
+@media (min-width:860px){
+  body .section-title.has-slider{display:flex;align-items:center;justify-content:flex-start;gap:24px;max-width:none}
+  body .section-title .slider-ctrl{margin:0;margin-inline-start:auto;flex:none;height:auto;gap:8px}
+  body .section-title .slider-track{display:none}
+}
+
+/* header: account sits beside the main button, quieter than it */
+@media (min-width:900px){
+  body>header .site-nav,body>header .site-nav ul{flex:1;display:flex;align-items:center}
+  body>header .site-nav li:has([data-account-link]){margin-inline-start:auto}
+  body>header .site-nav ul a[data-account-link]{display:inline-flex;align-items:center;min-height:44px;padding-inline:14px;border:1px solid var(--c-line);border-radius:12px}
+  body>header .site-nav ul a[data-account-link]:not(.nav-cta)::before{display:inline-block!important}
+}
+
+/* payment chip: softer, one gentle entrance */
+body .cta-reg__chip{box-shadow:0 2px 10px rgba(39,33,37,.06);border:1px solid var(--c-line);font-weight:600}
+body .cta-reg__check{background:var(--c-ok-bg);color:var(--c-ok)}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    body .cta-reg__chip{animation:chip-in linear both;animation-timeline:view();animation-range:entry 20% entry 90%}
+    @keyframes chip-in{from{opacity:0;translate:0 8px}}
+  }
+}
+
+/* closing note from the developer */
+body .site-footer .sf-dev{padding:24px!important;color:var(--c-text)}
+.sf-pitch{margin-block-end:20px}
+body .site-footer .sf-pitch h3{margin:0 0 6px;font-size:1.25rem;color:var(--c-text)}
+body .site-footer .sf-pitch p{margin:0 0 14px;max-width:58ch;line-height:1.9;color:var(--c-text-2)}
+body .site-footer a.sf-contact-btn{display:inline-flex;align-items:center;min-height:44px;padding-inline:20px;border-radius:12px;border:1px solid var(--c-action)!important;color:var(--c-action)!important;font-weight:600;text-decoration:none}
+body .site-footer a.sf-contact-btn:hover{background:var(--c-soft)}
+body .site-footer a.sf-contact-btn:focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}

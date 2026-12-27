@@ -66,6 +66,19 @@ function initSlider(grid) {
     '<button type="button" class="slider-btn" data-dir="1" aria-label="التالي">' + SLIDER_ARROW("m15 6-6 6 6 6") + "</button>";
   grid.after(ctrl);
 
+  // wide screens: move the arrows onto the section's heading row
+  const title = grid.closest("section")?.querySelector(".section-title");
+  if (title) {
+    const wide = matchMedia("(min-width: 860px)");
+    const place = () => {
+      title.classList.toggle("has-slider", wide.matches);
+      wide.matches ? title.append(ctrl) : grid.after(ctrl);
+      update();
+    };
+    wide.addEventListener("change", place);
+    queueMicrotask(place);
+  }
+
   const [prev, next] = ctrl.querySelectorAll(".slider-btn");
   const track = ctrl.querySelector(".slider-track");
   const thumb = ctrl.querySelector(".slider-thumb");
