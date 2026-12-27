@@ -88,6 +88,13 @@
     ${related.length ? `<section class="pd-section"><h2>ممكن يعجبك كمان</h2><div class="pd-related">${related.map((r) => `
       <a class="pd-rcard" href="${esc(detailsHref(r))}">${r.img ? `<img loading="lazy" src="${esc(r.img)}" alt="${esc(r.name)}" />` : ""}
       <div><b>${esc(r.name)}</b>${r.price ? `<span>${J.fmt.format(r.price)} ج.م</span>` : ""}</div></a>`).join("")}</div></section>` : ""}
-    <div class="pd-bar">${hasPrice ? `<b>${J.fmt.format(p.price)} ج.م</b>` : `<span></span>`}<a class="pd-btn pd-btn-primary" href="${esc(buyHref)}">${label}</a></div>
+    <div class="pd-bar">${hasPrice ? `<div class="pd-bar-info"><span>${esc(p.name)}</span><b>${J.fmt.format(p.price)} ج.م</b></div>` : `<span></span>`}<a class="pd-btn pd-btn-primary" href="${esc(buyHref)}">${label}</a></div>
   `;
+
+  // show the mobile buy bar only after the main actions scroll out of view
+  const bar = root.querySelector(".pd-bar"), actions = root.querySelector(".pd-actions");
+  if (bar && actions) {
+    if (!("IntersectionObserver" in window)) bar.classList.add("is-on");
+    else new IntersectionObserver(([e]) => bar.classList.toggle("is-on", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(actions);
+  }
 })();
