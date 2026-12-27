@@ -290,3 +290,29 @@ body #pdf-grid .pcard--featured{background:#fbf0f4!important}
 @media (hover:hover){body :is(.pcard,.tcard,.article-card):hover,body #courses .pcard:hover,body #pdf-grid .pcard:hover{transform:none!important}}
 body .pcard-media img{transition:transform .9s ease,clip-path .9s ease;clip-path:inset(0 round 12px)}
 @media (hover:hover){body .pcard:hover .pcard-media img{transform:scale(1.06);clip-path:inset(2.83% round 12px)}}
+
+/* articles: heading on top, equal cards */
+body .tips-section .container{display:block!important}
+body .tips-section .section-title{max-width:none;text-align:start;margin-bottom:28px;position:static}
+body .tips-section .tips-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))!important;grid-template-rows:none!important;gap:20px}
+body .tips-section .tips-card{grid-area:auto!important;border:0!important;background:#fff;border-radius:18px;padding:24px!important;margin:0}
+body .tips-section .tips-title{font-size:1.15rem!important}
+
+/* cards: slow lift and a very faint shadow, no image zoom */
+body .pcard:hover .pcard-media img{transform:none!important;clip-path:inset(0 round 12px)!important}
+body :is(.pcard,.tcard,.tips-card),body #courses .pcard,body #pdf-grid .pcard{box-shadow:0 2px 12px rgba(39,33,37,.05)!important;transition:transform .6s ease!important}
+@media (hover:hover){body :is(.pcard,.tcard,.tips-card):hover,body #courses .pcard:hover,body #pdf-grid .pcard:hover{transform:translateY(-5px)!important}}
+
+/* footer: about the developer, and the back-to-top arrow */
+body .site-footer .sf-dev-id{justify-content:flex-start}
+body .site-footer .sf-dev-social{display:flex;gap:8px}
+body .site-footer .sf-dev-social a{padding:6px 16px;border-radius:10px;background:#f5f1ec;text-decoration:none!important}
+body .site-footer .sf-dev-social a::after{display:none}
+body .site-footer .sf-up{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:10px;background:#fff;text-decoration:none}
+body .site-footer .sf-up svg{display:block}
+body .site-footer .sf-bottom{margin-top:8px}
+body .site-footer .sf-dev-id p{flex:1;display:grid!important;grid-template-columns:1fr auto;align-items:center;column-gap:16px;margin:0}
+body .site-footer .sf-dev-name,body .site-footer .sf-dev-role{grid-column:1}
+body .site-footer .sf-dev-social{grid-column:2;grid-row:1/span 2}
+@media (max-width:600px){body .site-footer .sf-dev-social{grid-column:1;grid-row:auto;margin-top:8px}}
+body .site-footer a.sf-up{display:inline-flex!important;white-space:nowrap}
