@@ -3,8 +3,8 @@
 .scroll-thumb { transition: background-color .2s ease, margin-right .12s ease-out, width .2s ease; }
 
 /* text selection — soft accent tint, text keeps its own color */
-::selection { background: rgba(192, 24, 90, .2); text-shadow: none; }
-::-moz-selection { background: rgba(192, 24, 90, .2); text-shadow: none; }
+::selection { background: color-mix(in srgb, var(--c-action) 20%, transparent); text-shadow: none; }
+::-moz-selection { background: color-mix(in srgb, var(--c-action) 20%, transparent); text-shadow: none; }
 
 /* free scrolling: no card-to-card snapping anywhere */
 * { scroll-snap-type: none !important; }

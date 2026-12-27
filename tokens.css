@@ -1,0 +1,33 @@
+/* Jadwaly color system. Edit colors here only. The logo keeps its own values. */
+:root {
+  --c-white: #ffffff;
+  --c-surface: #ffffff;
+  --c-section: #fbf6f8;
+  --c-soft: #fbe9f0;
+  --c-text: #272125;
+  --c-text-2: #51474d;
+  --c-muted: #6f646b;
+  --c-line: #ece4e8;
+  --c-control: #8e8289;
+  --c-action: #c0185a;
+  --c-action-hover: #a3144c;
+  --c-action-press: #7c0831;
+  --c-on-action: #ffffff;
+  --c-accent-on-dark: #ff8db8;
+  --c-info: #2641b7;
+  --c-info-bg: #edf0fb;
+  --c-focus: #2641b7;
+  --c-band: #272125;
+  --c-on-band: #ffffff;
+  --c-on-band-2: #e0d9dd;
+  --c-ok: #0f6b37;
+  --c-ok-bg: #e4f5ea;
+  --c-warn: #7a4e00;
+  --c-warn-bg: #fff2cf;
+  --c-err: #a8221b;
+  --c-err-bg: #fdeae8;
+  --c-attention: #9a6a00;
+  --c-wa: #0f7a40;
+  --c-wa-hover: #0b5c30;
+  --c-wa-icon: #25d366;
+}
