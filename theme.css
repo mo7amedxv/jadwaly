@@ -249,3 +249,29 @@ body>header .site-nav a:not(.nav-cta)[href$="login.html"]::before,body>header .s
 /* hero runs behind the floating header, so there is no separate strip on top */
 body>header+* .hero:first-child,body>header~.hero,body>header~main>.hero:first-child{margin-top:-112px!important;padding-top:152px!important}
 @media (max-width:899px){body>header .container{padding:12px 18px!important}body>header~.hero,body>header~main>.hero:first-child{margin-top:-96px!important;padding-top:112px!important}}
+
+/* remove header icons */
+body>header .site-nav a:not(.nav-cta)::before{display:none!important}
+/* no stray arrows */
+body>header .site-nav a::after,body .site-footer .sf-up span{display:none!important}
+/* curricula: one badge style instead of mixed flags and icons */
+.curricula-marquee span>svg{display:none!important}
+.curricula-marquee span:has(>svg)::before{content:"INT";display:inline-grid;place-items:center;width:34px;height:34px;margin-inline-end:10px;border-radius:50%;background:#f8e8ee;color:#a3144c;font-size:11px;font-weight:700;vertical-align:middle}
+.curricula-marquee span:has(use[href="#fl-egypt"])::before{content:"EG"}
+.curricula-marquee span:has(use[href="#ic-gulf"])::before{content:"ع"}
+.curricula-marquee span:has(use[href="#fl-uk"])::before{content:"UK"}
+.curricula-marquee span:has(use[href="#fl-us"])::before{content:"US"}
+
+/* card depth from layered edges, no shadow */
+body :is(.pcard,.tcard,.article-card,.oc,.pd-rcard),body #courses .pcard,body #pdf-grid .pcard{box-shadow:none!important;background:#fff!important;border:1px solid #e7ded7!important;border-bottom:5px solid #e2d5cc!important;border-radius:18px!important;padding:20px!important;transition:transform .15s,border-color .15s}
+body #pdf-grid .pcard--featured{background:#f8e8ee!important;border-color:#eccbd8!important;border-bottom-color:#e3b4c6!important}
+@media (hover:hover){body :is(.pcard,.tcard,.article-card):hover{transform:translateY(-3px);border-bottom-color:#c0185a!important}}
+
+/* cards: a slightly deeper fill than the section, small scale on hover */
+body :is(.pcard,.tcard,.article-card,.oc,.pd-rcard),body #courses .pcard,body #pdf-grid .pcard{background:#f5f0ec!important;border:0!important;box-shadow:none!important;border-radius:18px!important;padding:20px!important;transition:transform .2s ease}
+body #pdf-grid .pcard--featured{background:#f8e8ee!important}
+body .pcard::after,body .pcard::before{display:none!important}
+body .pcard .pcard-media{background:none!important}
+@media (hover:hover){body :is(.pcard,.tcard,.article-card):hover,body #courses .pcard:hover,body #pdf-grid .pcard:hover{transform:scale(1.025)!important}}
+body #pdf-grid{row-gap:16px!important}
+body #pdf-grid .pcard--featured .pcard-badge{position:static;align-self:flex-start;margin-bottom:8px}
