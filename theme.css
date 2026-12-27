@@ -166,3 +166,9 @@ body .site-footer :is(.sf-col a,.sf-dev-social a,.sf-up){display:inline-block;mi
 }
 body.login-page button{min-height:44px;min-width:44px}
 @media(min-width:600px) and (max-width:899px){body .pd-media{max-height:420px;max-width:560px;margin-inline:auto}}
+
+/* one type system on every page */
+:root,body{--font:"JD Text",Tahoma,sans-serif!important}
+body,body *:not(h1,h2,h1 *,h2 *,svg,svg *){font-family:"JD Text",Tahoma,sans-serif!important}
+h1,h2,h1 *,h2 *{font-family:"JD Display","JD Text",Tahoma,sans-serif!important;line-height:1.4}
+.grid-empty a{display:inline-block;margin-inline-start:8px;color:#c0185a;font-weight:600;text-decoration:underline}

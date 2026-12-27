@@ -29,7 +29,7 @@ async function renderProducts() {
       grid.classList.toggle("is-single", list.length === 1);
       grid.innerHTML = list.length
         ? list.map(J.cardHTML).join("")
-        : '<p class="grid-empty">المنتجات هتتضاف هنا قريب.</p>';
+        : `<p class="grid-empty">مفيش كورسات معروضة هنا حاليًا.<a href="https://wa.me/${(window.JADWALY_CONFIG || {}).WHATSAPP}" target="_blank" rel="noopener">اسألوا على واتساب</a></p>`;
     };
     fill(pdfGrid, "pdf");
     fill(courseGrid, "course");
