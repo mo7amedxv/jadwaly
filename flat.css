@@ -27,13 +27,8 @@ button:disabled,[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 .svc-form input:not([type="radio"]),.svc-form textarea,.login-page input{border-radius:var(--f-r-field)}
 
 /* 5. Hero */
-.hero-chip{box-shadow:none;border:var(--f-line)}
 .login-mlogo{display:none}
 @media(max-width:768px){
- .hero-content{display:flex;flex-direction:column}
- .hero-text{order:-1;padding-top:0}
- .hero-photo{aspect-ratio:4/3;border-radius:var(--f-r-card)}
- .hero-chip-quote{display:none}
  .stats-container{grid-template-columns:1fr 1fr}
  .stats-container .stat-item{border:0;padding-block:.75rem}
  .stat-icon{display:none}
@@ -56,7 +51,6 @@ button:disabled,[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 /* 7. Sections are separated by tint alone: no wave masks */
 :is( .steps-section, .method-section, #pdfs, #courses, #school, #extra, .testimonials, .svc-section, .faq-section, .tips-section, .cta-reg )::before{display:none}
 :is(.steps-section,#pdfs,#courses,#school,#extra,.testimonials){padding-top:var(--space-lg)}
-@media(max-width:768px){.hero-chip-top{position:static;margin-top:.5rem;justify-content:center;width:100%;animation:none;transform:none}}
 
 /* 8. Smooth in-page navigation; header never covers the target */
 html{scroll-padding-top:5rem}
