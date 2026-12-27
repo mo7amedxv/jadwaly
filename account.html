@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/readex-pro-v27-arabic-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/readex-pro-v27-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="cursor.css?v=8"><title>حسابي — جدولي</title></head><body>
+<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="panel.css?v=2"><link rel="stylesheet" href="cursor.css?v=8"><title>حسابي — جدولي</title></head><body>
 <a class="skip" href="#app">تخطي إلى المحتوى الرئيسي</a>
 <header class="top">
   <a href="index.html" aria-label="جدولي — الصفحة الرئيسية للموقع"><img src="imgs/logo.avif" alt=""></a>
@@ -10,7 +10,7 @@
 <main class="wrap" id="app" tabindex="-1">
   <div class="hero"><h1 id="hello" tabindex="-1">أهلاً بيكي</h1><p>طلباتك وملفاتك وكورساتك كلها هنا.</p></div>
   <section class="buybox" id="buyBox" aria-label="مراجعة الطلب" hidden></section>
-  <div class="ogrid" id="orders" aria-live="polite"><div class="empty" role="status">جاري تحميل الطلبات...</div></div>
+  <div class="ogrid" id="orders" aria-live="polite" aria-busy="true"><p class="sr-only" role="status">جاري تحميل الطلبات...</p><div class="oc" aria-hidden="true"><span class="sk title"></span><span class="sk short"></span><span class="sk bar"></span><span class="sk box"></span></div><div class="oc" aria-hidden="true"><span class="sk title"></span><span class="sk short"></span><span class="sk bar"></span><span class="sk box"></span></div></div>
 </main>
 <div id="toast" class="acct-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -22,6 +22,9 @@ let tt;
 const toast = (m, err) => { const t = $("toast"); t.textContent = m; t.className = "acct-toast show" + (err ? " err" : ""); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); };
 $("out").onclick = async () => { await J.signOut(); location.href = "index.html"; };
 
+const links = new Map(), isUrl = (u) => !!u && /^https?:\/\//i.test(u);
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
 function steps(status, free) {
   const s2 = status === "rejected" ? "bad" : status === "confirmed" ? "done" : "now";
   const s3 = status === "confirmed" ? "done" : "";
@@ -32,8 +35,15 @@ function steps(status, free) {
 async function loadOrders(user) {
   const { data, error } = await J.sb.from("orders").select("id,status,price,created_at,product_id,products(name)").eq("user_id", user.id).order("created_at", { ascending: false });
   const box = $("orders");
+  box.removeAttribute("aria-busy");
   if (error) return (box.innerHTML = '<div class="empty" role="alert">مقدرناش نحمّل الطلبات. حدّثي الصفحة وجرّبي تاني.</div>');
   if (!data.length) return (box.innerHTML = '<div class="empty">لسه مفيش طلبات.<br><a class="btn" style="margin-top:.75rem" href="index.html#pdfs">شوفي الملفات والكورسات</a></div>');
+  // روابط التحميل بتتجاب مقدمًا عشان الفتح يحصل مع الضغطة نفسها (آيفون بيمنع النوافذ بعد الانتظار)
+  const ids = data.filter((o) => o.status === "confirmed").map((o) => o.product_id);
+  if (ids.length) {
+    const { data: secrets } = await J.sb.from("product_secrets").select("product_id,delivery_url").in("product_id", ids);
+    (secrets || []).forEach((s) => { if (isUrl(s.delivery_url)) links.set(String(s.product_id), s.delivery_url); });
+  }
   box.innerHTML = data.map((o) => {
     const name = o.products ? o.products.name : "";
     const code = o.id.slice(0, 8);
@@ -43,20 +53,22 @@ async function loadOrders(user) {
     else if (o.status === "pending") extra = `<div class="pay"><dl><dt>المبلغ</dt><dd>${J.fmt.format(o.price)} ج.م</dd><dt>فودافون كاش</dt><dd class="num"><b dir="ltr" id="pn-${code}">${esc(J.C.PAY_NUMBER)}</b><button type="button" class="btn ghost sm" data-copy="${esc(J.C.PAY_NUMBER)}" aria-label="نسخ رقم فودافون كاش">نسخ الرقم</button></dd></dl><p>بعد التحويل ابعتي صورة التحويل على واتساب واكتبي رقم الطلب <b dir="ltr">${code}</b>.</p><a class="btn wa block" target="_blank" rel="noopener" href="${esc(J.wa("السلام عليكم، حوّلت مبلغ طلب رقم " + code + " (" + name + ")"))}">ابعتي صورة التحويل على واتساب<span class="sr-only"> (يفتح في نافذة جديدة)</span></a></div>`;
     else if (o.status === "rejected") extra = `<p class="note">الطلب ده اترفض. لو شايفة إن ده غلط، كلمينا على <a href="${esc(J.wa("السلام عليكم، بخصوص طلب رقم " + code + " (" + name + ")"))}" target="_blank" rel="noopener">واتساب<span class="sr-only"> (يفتح في نافذة جديدة)</span></a>.</p>`;
     if (o.status === "confirmed") extra = `<button type="button" class="btn block" data-open="${esc(o.product_id)}" aria-label="فتح أو تحميل ${esc(name)} (يفتح في نافذة جديدة)">فتح / تحميل</button>`;
-    return `<article class="oc" aria-labelledby="oh-${code}"><div class="oc-head"><h3 id="oh-${code}">${esc(name)}</h3><span class="tag ${o.status}">${label[o.status]}</span><span class="oc-code">طلب رقم <bdi dir="ltr">${code}</bdi></span></div>${steps(o.status, free)}${extra}</article>`;
+    return `<article class="oc" tabindex="-1" data-pid="${esc(o.product_id)}" aria-labelledby="oh-${code}"><div class="oc-head"><h3 id="oh-${code}">${esc(name)}</h3><span class="tag ${o.status}">${label[o.status]}</span><span class="oc-code">طلب رقم <bdi dir="ltr">${code}</bdi></span></div>${steps(o.status, free)}${extra}</article>`;
   }).join("");
   celebrate(data);
 }
 
 /* كونفيتي خفيف مرة واحدة لكل طلب اتأكد */
+const celebrated = new Set();
 function celebrate(list) {
   try {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const key = "jd_celebrated";
     let seen = [];
     try { seen = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
-    const fresh = list.filter((o) => o.status === "confirmed" && !seen.includes(o.id));
+    const fresh = list.filter((o) => o.status === "confirmed" && !seen.includes(o.id) && !celebrated.has(o.id));
     if (!fresh.length) return;
+    fresh.forEach((o) => celebrated.add(o.id));
     try { localStorage.setItem(key, JSON.stringify(seen.concat(fresh.map((o) => o.id)).slice(-100))); } catch (e) {}
     burst();
   } catch (e) {}
@@ -78,26 +90,51 @@ function burst() {
       { transform: `translate(0,${h * 0.3}px) rotate(0deg)`, opacity: 1 },
       { transform: `translate(${dx * 0.6}px,${h * 0.3 - up}px) rotate(${rot / 2}deg)`, opacity: 1, offset: 0.35 },
       { transform: `translate(${dx}px,${h * 0.3 + fall}px) rotate(${rot}deg)`, opacity: 0 },
-    ], { duration: 1600 + Math.random() * 900, easing: "cubic-bezier(.2,.7,.3,1)", delay: Math.random() * 150, fill: "forwards" })
+    ], { duration: 1000 + Math.random() * 100, easing: "cubic-bezier(.2,.7,.3,1)", delay: Math.random() * 100, fill: "forwards" })
       .onfinish = () => { if (++done === N) layer.remove(); };
   }
 }
+function openLink(url) {
+  const a = document.createElement("a");
+  a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  a.click();
+}
 $("orders").onclick = async (e) => {
   const btn = e.target.closest("button");
-  if (!btn) return;
+  if (!btn || btn.getAttribute("aria-disabled") === "true") return;
   if (btn.dataset.copy) {
-    try { await navigator.clipboard.writeText(btn.dataset.copy); toast("تم نسخ الرقم"); }
-    catch (x) { toast("مقدرناش ننسخ الرقم، انسخيه يدوي.", true); }
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      toast("تم نسخ الرقم");
+      btn.style.minWidth = btn.offsetWidth + "px";
+      btn.textContent = "اتنسخ";
+      btn.setAttribute("aria-label", "اتنسخ");
+      clearTimeout(btn.timer);
+      btn.timer = setTimeout(() => { btn.textContent = "نسخ الرقم"; btn.setAttribute("aria-label", "نسخ رقم فودافون كاش"); }, 2000);
+    } catch (x) { toast("مقدرناش ننسخ الرقم، انسخيه يدوي.", true); }
     return;
   }
   const pid = btn.dataset.open;
   if (!pid) return;
-  btn.disabled = true;
-  const { data } = await J.sb.from("product_secrets").select("delivery_url").eq("product_id", pid).maybeSingle();
-  btn.disabled = false;
-  const url = data && data.delivery_url;
-  if (url && /^https?:\/\//i.test(url)) window.open(url, "_blank", "noopener");
-  else toast("المحتوى لسه مش جاهز. كلمينا على واتساب.", true);
+  const text = btn.textContent, name = btn.getAttribute("aria-label");
+  const pending = (t) => { btn.setAttribute("aria-disabled", "true"); btn.removeAttribute("aria-label"); btn.textContent = t; };
+  const restore = () => { btn.removeAttribute("aria-disabled"); btn.setAttribute("aria-label", name); btn.textContent = text; };
+  if (links.has(pid)) {
+    openLink(links.get(pid)); // متزامن مع الضغطة
+    pending("بيتفتح...");
+    setTimeout(restore, 1500);
+    return;
+  }
+  pending("جاري التجهيز...");
+  let url;
+  try {
+    const { data } = await J.sb.from("product_secrets").select("delivery_url").eq("product_id", pid).maybeSingle();
+    url = data && data.delivery_url;
+  } catch (x) {}
+  restore();
+  if (!isUrl(url)) return toast("المحتوى لسه مش جاهز. كلمينا على واتساب.", true);
+  links.set(pid, url);
+  toast("الملف جاهز، اضغطي «فتح / تحميل» تاني.");
 };
 
 async function showBuy(id, user, reload) {
@@ -108,11 +145,22 @@ async function showBuy(id, user, reload) {
   box.innerHTML = `<h2>راجعي طلبك قبل التأكيد</h2><p>${esc(p.name)}${+p.price ? ` — <b>${J.fmt.format(p.price)} ج.م</b>` : ""}</p><button type="button" class="btn" id="confirmBuy">تأكيد الطلب</button><p class="msg" id="bmsg" role="alert"></p>`;
   $("confirmBuy").focus();
   $("confirmBuy").onclick = async () => {
-    $("confirmBuy").disabled = true;
-    const { error } = await J.sb.from("orders").insert({ user_id: user.id, product_id: p.id });
-    if (error && error.code !== "23505") { $("bmsg").className = "msg err"; $("bmsg").textContent = "معرفناش نسجّل الطلب. جرّبي تاني."; $("confirmBuy").disabled = false; $("confirmBuy").focus(); return; }
+    const go = $("confirmBuy");
+    go.disabled = true; go.textContent = "جاري تسجيل الطلب...";
+    $("bmsg").textContent = "";
+    let error;
+    try { ({ error } = await J.sb.from("orders").insert({ user_id: user.id, product_id: p.id })); }
+    catch (x) { error = x; }
+    if (error && error.code !== "23505") { $("bmsg").className = "msg err"; $("bmsg").textContent = "معرفناش نسجّل الطلب. جرّبي تاني."; go.disabled = false; go.textContent = "تأكيد الطلب"; go.focus(); return; }
     history.replaceState(null, "", "account.html");
-    box.hidden = true; reload(); $("hello").focus();
+    await reload();
+    box.hidden = true;
+    const card = [...$("orders").querySelectorAll(".oc[data-pid]")].find((c) => c.dataset.pid === String(p.id));
+    if (!card) { $("hello").focus(); return toast(error ? "الطلب ده متسجّل قبل كده." : "طلبك اتسجّل. حدّثي الصفحة عشان يظهر."); }
+    toast(error ? "الطلب ده متسجّل قبل كده." : "طلبك اتسجّل بنجاح");
+    card.focus({ preventScroll: true });
+    card.scrollIntoView({ block: "nearest", behavior: calm.matches ? "auto" : "smooth" });
+    if (!error && !calm.matches) card.animate([{ boxShadow: "0 0 0 3px #be185d", backgroundColor: "#fff0f6" }, { boxShadow: "0 0 0 3px #be185d", backgroundColor: "#fff0f6", offset: 0.6 }, { boxShadow: "0 0 0 3px transparent", backgroundColor: "#fff" }], { duration: 1200 });
   };
 }
 

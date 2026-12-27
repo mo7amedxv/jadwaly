@@ -271,3 +271,19 @@ input, textarea, select, [contenteditable] { -webkit-user-select: text; user-sel
 @media (prefers-reduced-motion: no-preference) {
   .row[role="button"]:active:not(:disabled) { transform: scale(0.985); }
 }
+
+/* ===== state feedback ===== */
+.sk{display:block;height:1rem;border-radius:6px;background:var(--line);animation:sk 1.2s ease-in-out infinite alternate}
+.sk.title{width:55%;height:1.5rem}.sk.short{width:35%}.sk.bar{height:6px}.sk.box{height:48px;border-radius:999px}
+@keyframes sk{to{opacity:.5}}
+[aria-disabled="true"]{opacity:.55;cursor:progress}
+.oc[tabindex]:focus-visible,.card[tabindex]:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+.oc,.card{scroll-margin-block:5rem}
+@keyframes fade-in{from{opacity:0}}
+@keyframes pop-in{from{opacity:0;scale:.96}}
+@keyframes rise-in{from{opacity:0;translate:0 24px}}
+#cd[open],#cd[open]::backdrop{animation:fade-in .15s ease-out}
+#cd[open]{animation-name:pop-in}
+#pf.open{animation:rise-in .28s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:640px){#pf.open{animation:pop-in .18s ease-out}}
+@media(prefers-reduced-motion:reduce){#cd[open],#cd[open]::backdrop,#pf.open,.sk{animation:none!important}}

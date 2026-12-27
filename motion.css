@@ -1,4 +1,4 @@
-/* Jadwaly motion — kept intentionally light (page transitions and hero entrance; cheap properties only). */
+/* Jadwaly motion — kept intentionally light (page transitions only; cheap properties only). */
 :root { --mo-ease: cubic-bezier(.2, .8, .2, 1); }
 
 /* page transitions: native cross-document View Transitions (no JS, no cost on old browsers) */
@@ -9,15 +9,4 @@
 @keyframes mo-vt-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-}
-
-@keyframes mo-up { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
-
-@media (prefers-reduced-motion: no-preference) {
-  /* hero: one short staggered fade-up, plays once */
-  .hero-badge, .hero-subtitle, .hero-actions, .hero-photo { animation: mo-up .6s var(--mo-ease) both; }
-  .hero h1 { animation: mo-up .6s var(--mo-ease) .08s both; }
-  .hero-subtitle { animation-delay: .18s; }
-  .hero-actions { animation-delay: .26s; }
-  .hero-photo { animation-delay: .12s; }
 }

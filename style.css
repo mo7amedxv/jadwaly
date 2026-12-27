@@ -209,9 +209,6 @@ header ul {
   transition: var(--transition);
 }
 
-.hero-btn:hover {
-  transform: translateY(-3px);
-}
 
 .hero-btn-primary {
   background-color: var(--hero-accent);
@@ -398,15 +395,8 @@ header ul {
     box-shadow var(--transition);
 }
 
-.pcard:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.1),
-    0 0 0 1px rgba(0, 0, 0, 0.04);
-}
 
-.pcard--featured,
-.pcard--featured:hover {
+.pcard--featured {
   box-shadow:
     0 0 0 2px var(--primary-hover),
     0 10px 28px rgba(192, 24, 90, 0.16);
@@ -571,9 +561,6 @@ header ul {
   box-shadow: none;
 }
 
-.pcard.is-skeleton:hover {
-  transform: none;
-}
 
 @keyframes pcard-shimmer {
   to {
@@ -975,10 +962,6 @@ html {
     box-shadow 0.25s ease;
 }
 
-.article-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
-}
 
 .article-img {
   width: 100%;
@@ -1045,42 +1028,11 @@ html {
   padding-block: var(--space-4, 0.9rem);
 }
 
-.curricula-marquee .viewport {
-  direction: ltr;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-  cursor: grab;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-x pan-y;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-}
-
-.curricula-marquee .viewport::-webkit-scrollbar {
-  display: none;
-}
-
-.curricula-marquee .viewport.is-dragging {
-  cursor: grabbing;
-}
-
 .curricula-marquee .track {
   display: flex;
-  width: max-content;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.5rem;
 }
 
 .curricula-marquee .track span {
@@ -1097,7 +1049,7 @@ html {
   position: relative;
 }
 
-.curricula-marquee .track span::after {
+.curricula-marquee .track span:not(:last-child)::after {
   content: "";
   position: absolute;
   inset-inline-end: 0;
@@ -1267,9 +1219,6 @@ header {
   }
 
   .pcard:hover,
-  .hero-btn:hover {
-    transform: none;
-  }
 }
 /* ===== الأسئلة الشائعة ===== */
 .faq-section {
@@ -1455,10 +1404,6 @@ header {
 }
 .tips-card:nth-child(even)::before {
   background: linear-gradient(270deg, #fcd34d, #f59e0b);
-}
-.tips-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
 }
 .tips-cat {
   margin-bottom: 8px;
@@ -2035,12 +1980,7 @@ header {
   box-shadow: none;
   border: 1px solid #e5e7eb;
 }
-.pcard:hover {
-  transform: none;
-  box-shadow: 0 12px 28px rgba(17, 17, 17, 0.08);
-}
-.pcard--featured,
-.pcard--featured:hover {
+.pcard--featured {
   border-color: var(--primary-hover);
   box-shadow:
     0 0 0 1px var(--primary-hover),
@@ -2095,6 +2035,12 @@ header {
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--space-md);
   padding: 0.75rem 0.25rem 1.5rem;
+}
+.tips-grid {
+  scrollbar-width: none; /* أزرار التنقل تحت الكروت بتغني عن الشريط */
+}
+.tips-grid::-webkit-scrollbar {
+  display: none;
 }
 .tips-grid:focus-visible {
   outline: 3px solid var(--primary-hover);
@@ -2215,7 +2161,6 @@ header {
     background-color: var(--primary-hover);
   }
 
-  .menu-btn:hover span:nth-child(2),
   .menu-btn:active span:nth-child(2) {
     width: 22px;
   }
@@ -2378,7 +2323,6 @@ header {
   .site-nav li a:hover,
   .site-nav li a:focus-visible {
     color: var(--primary-hover);
-    padding-inline-start: 0.6rem;
   }
 
   .site-nav li a:hover::after {
@@ -3076,13 +3020,7 @@ header {
   transition: transform 200ms ease;
 }
 .cta-reg__btn:hover {
-  transform: translateY(-3px);
   background-color: color-mix(in srgb, var(--cta-accent) 86%, #000);
-  box-shadow: 0 14px 28px -10px
-    color-mix(in srgb, var(--cta-accent) 80%, transparent);
-}
-.cta-reg__btn:hover .icon {
-  transform: translateX(-4px);
 }
 .cta-reg__btn:focus-visible,
 .cta-reg__note a:focus-visible {
@@ -3263,9 +3201,6 @@ header {
     transition: none;
   }
   .cta-reg__btn:hover,
-  .cta-reg__btn:hover .icon {
-    transform: none;
-  }
 }
 
 /* ================= الفوتر ================= */
@@ -3399,35 +3334,6 @@ header {
   transition: border-color .5s ease;
 }
 
-/* ===== تفاعل البورتريه: ماوس = تيلت خفيف + رفع، لمس = ضغطة ناعمة =====
-   المتغيرات --rx / --ry بيحدّثها سكريبت صغير آخر الصفحة */
-.sf-dev-mark.is-active::before,
-.sf-dev-mark.is-tapped::before { opacity: 1; transform: scale(1.08); }
-.sf-dev-mark.is-active::after,
-.sf-dev-mark.is-tapped::after { border-color: rgba(255, 92, 154, .95); }
-.sf-dev-mark.is-active .sf-dev-photo,
-.sf-dev-mark.is-tapped .sf-dev-photo {
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, .35),
-    0 12px 22px -6px rgba(0, 0, 0, .6),
-    0 22px 42px -12px rgba(255, 92, 154, .65);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sf-dev-mark.is-active { animation-play-state: paused; }
-  .sf-dev-mark.is-active .sf-dev-photo {
-    transform: translate3d(0, -.25rem, 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform .25s ease-out, box-shadow .5s ease;
-    will-change: transform;
-  }
-  .sf-dev-mark.is-tapped .sf-dev-photo {
-    transform: translate3d(0, -.25rem, 0) scale(1.04);
-    transition: transform .35s cubic-bezier(.22, .8, .3, 1), box-shadow .5s ease;
-  }
-}
-@keyframes sf-dev-float { from { transform: translateY(0); } to { transform: translateY(-.3rem); } }
-@media (prefers-reduced-motion: no-preference) {
-  .sf-dev-mark { animation: sf-dev-float 8s ease-in-out infinite alternate; }
-}
 
 /* الرسالة: ديل الفقاعة فوق ناحية البداية، باتجاه الصورة */
 .sf-dev-bubble { grid-area: bubble; padding: 1rem 1.25rem 1.1rem; border-radius: 22px; border-start-start-radius: 6px; background: var(--bg-tag); color: #2b1a22; font-size: 1rem; line-height: 1.75; }
@@ -3635,9 +3541,6 @@ header .site-nav a:focus-visible {
     font-size: 1.15rem;
     color: var(--whatsapp);
   }
-  header a.header-cta:hover {
-    transform: translateY(-1px);
-  }
 }
 @media (min-width: 769px) and (max-width: 940px) {
   header .container {
@@ -3693,9 +3596,6 @@ header a.logo {
 header .logo-svg {
   height: 3.1rem;
 }
-header a.logo:hover .logo-svg {
-  transform: scale(1.04);
-}
 .sf-logo {
   display: inline-block;
   --logo-word: #fff;
@@ -3712,9 +3612,6 @@ header a.logo:hover .logo-svg {
 @media (prefers-reduced-motion: reduce) {
   .logo-svg {
     transition: none;
-  }
-  header a.logo:hover .logo-svg {
-    transform: none;
   }
 }
 
@@ -3784,7 +3681,6 @@ header a.logo:hover .logo-svg {
 .cta-inline-link:hover {
   background: var(--primary-hover);
   color: var(--primary-light);
-  transform: translateY(-2px);
 }
 
 /* 2) غامقة */
@@ -3915,57 +3811,12 @@ header a.logo:hover .logo-svg {
 }
 
 /* ---------- 4) تفاعلات صغيرة ---------- */
-/* ميلة الكروت مع الماوس (JS بيحط --rx/--ry) */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .pcard.is-tilting {
-    transform: perspective(900px) rotateX(var(--rx, 0deg))
-      rotateY(var(--ry, 0deg)) translateY(-4px);
-    transition:
-      transform 90ms linear,
-      box-shadow var(--transition);
-    will-change: transform;
-  }
-}
-/* نبضة واتساب خفيفة كل كام ثانية */
 .header-cta {
   position: relative;
-}
-.header-cta::after,
-.wa-float::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: 2px solid var(--whatsapp);
-  opacity: 0;
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .header-cta::after,
-  .wa-float::after {
-    animation: wa-ring 6s ease-out 2s infinite;
-  }
-}
-@keyframes wa-ring {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  14% {
-    transform: scale(1.28, 1.5);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.28, 1.5);
-    opacity: 0;
-  }
 }
 /* السهم يتحرك عند الوقوف */
 .cta-inline-link .icon {
   transition: transform 200ms ease;
-}
-.cta-inline-link:hover .icon {
-  transform: translateX(-4px);
 }
 /* الأسئلة الشائعة تفتح بحركة ناعمة (المتصفحات اللي بتدعم ::details-content) */
 @media (prefers-reduced-motion: no-preference) {
@@ -3983,73 +3834,6 @@ header a.logo:hover .logo-svg {
     .faq-list details[open]::details-content {
       block-size: auto;
     }
-  }
-}
-
-/* ---------- 5) الخطوات: خط بيتملي مع السكرول ---------- */
-.steps-grid.steps-js .step-num {
-  background-color: #e6e9f2;
-  color: var(--text-muted);
-  transition:
-    background-color 0.4s ease,
-    color 0.4s ease,
-    transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4);
-}
-.steps-grid.steps-js .step.is-on .step-num {
-  background-color: var(--primary-hover);
-  color: #fff;
-  transform: scale(1.12);
-}
-@media (min-width: 761px) {
-  .steps-grid.steps-js {
-    position: relative;
-    padding-top: 2.75rem;
-    margin-top: var(--space-lg);
-  }
-  .steps-grid.steps-js::before,
-  .steps-grid.steps-js::after {
-    content: "";
-    position: absolute;
-    top: calc(1rem - 2px);
-    height: 4px;
-    border-radius: 999px;
-    inset-inline-start: calc((100% - 2 * var(--space-lg)) / 6);
-    width: calc((200% + 2 * var(--space-lg)) / 3);
-  }
-  .steps-grid.steps-js::before {
-    background: rgba(0, 0, 0, 0.08);
-  }
-  .steps-grid.steps-js::after {
-    background: var(--primary-hover);
-    transform: scaleX(var(--sp, 0));
-    transform-origin: right;
-    will-change: transform;
-  }
-  .steps-grid.steps-js .step {
-    position: relative;
-  }
-  .steps-grid.steps-js .step::before {
-    content: "";
-    position: absolute;
-    top: -2.3rem;
-    inset-inline-start: 50%;
-    margin-inline-start: -0.55rem;
-    width: 1.1rem;
-    height: 1.1rem;
-    box-sizing: border-box;
-    border-radius: 50%;
-    background: #fff;
-    border: 3px solid #d3d8e6;
-    z-index: 1;
-    transition:
-      background-color 0.35s ease,
-      border-color 0.35s ease,
-      transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
-  }
-  .steps-grid.steps-js .step.is-on::before {
-    background: var(--primary-hover);
-    border-color: var(--primary-hover);
-    transform: scale(1.2);
   }
 }
 
@@ -4244,5 +4028,11 @@ input, textarea, select, [contenteditable] { -webkit-user-select: text; user-sel
     flex: 0 0 var(--tw);
     scroll-snap-align: center;
     scroll-snap-stop: always;
+  }
+}
+
+@media (max-width: 640px) {
+  .curricula-marquee .track span::after {
+    display: none; /* النقطة الفاصلة ملهاش لازمة لما السطور بتلف */
   }
 }

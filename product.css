@@ -106,7 +106,6 @@
   text-decoration: none;
   transition: background-color var(--transition), color var(--transition), transform var(--transition);
 }
-.pd-btn:hover { transform: translateY(-2px); }
 .pd-btn-primary { background: var(--primary); color: #fff; flex: 1 1 200px; }
 .pd-btn-primary:hover { background: var(--primary-hover); }
 .pd-btn-ghost { background: #fff; color: var(--primary); border: 1.5px solid #dcdce4; }
@@ -162,7 +161,6 @@
   text-decoration: none;
   transition: transform var(--transition), box-shadow var(--transition);
 }
-.pd-rcard:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1); }
 .pd-rcard img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--bg-tag); }
 .pd-rcard div { padding: var(--space-md); }
 .pd-rcard b { display: block; font-size: var(--fs-lg); line-height: var(--lh-tight); }
@@ -204,9 +202,7 @@
 .pd-footer a:hover { color: var(--primary-hover); }
 
 /* entrance */
-.pd-main > *, .pd-section { animation: pd-up 0.5s ease both; }
 .pd-main > :nth-child(2) { animation-delay: 0.08s; }
-@keyframes pd-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 820px) {
   .pd-main, .pd-skel { grid-template-columns: 1fr; }
