@@ -771,7 +771,7 @@ header ul {
 }
 
 .header-cta:hover .fab {
-  color: var(--c-white);
+  color: inherit;
 }
 
 .header-cta:hover {
@@ -3396,7 +3396,7 @@ header .site-nav a:focus-visible {
   header .header-cta .icon {
     margin: 0;
     font-size: 1.15rem;
-    color: var(--c-wa);
+    color: inherit;
   }
 }
 @media (min-width: 769px) and (max-width: 940px) {
@@ -3909,7 +3909,7 @@ header .site-nav a:active, header a[aria-current] { color: var(--c-action); }
 .header-cta, header a.header-cta { background-color: var(--c-action); color: var(--c-on-action); }
 .header-cta:hover, header a.header-cta:hover { background-color: var(--c-action-hover); color: var(--c-on-action); }
 header a.header-cta:active { background-color: var(--c-action-press); }
-header .header-cta svg, header .header-cta .icon, .svc-btn svg { color: var(--c-on-action); }
+.svc-btn svg { color: var(--c-on-action); }
 .m-band svg { color: var(--c-accent-on-dark); }
 .tips-card:nth-child(even)::before { background: var(--c-action); }
 .login-page input:focus-visible, .svc-form input:not([type="radio"]):focus-visible, .svc-form textarea:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 1px; }

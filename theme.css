@@ -186,7 +186,7 @@ h3,h3 *,button,.btn,.hero-btn{font-weight:600!important}
 body,body *:not(svg,svg *){font-family:"Cairo",Tahoma,sans-serif!important}
 
 /* footer: light, no rules, original logo */
-body .site-footer{background:#f5f1ec!important;color:#272125!important;padding-block:48px 24px}
+body .site-footer{background:linear-gradient(180deg,#fcf0f4 0,#f5f1ec 88px)!important;color:#272125!important;padding-block:48px 24px}
 body .site-footer *{border-color:transparent!important;color:#272125!important}
 body .site-footer hr{display:none}
 body .site-footer .sf-logo img{width:120px;height:auto;filter:none}
@@ -390,19 +390,22 @@ body .cta-reg__actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20
 body .cta-reg__alt{display:inline-flex;align-items:center;min-height:44px;color:var(--c-text);text-decoration:underline;text-underline-offset:4px}
 
 /* two shallow curves: into the shop, and into the footer */
-body :is(.pdf-products,.site-footer){position:relative}
-body :is(.pdf-products,.site-footer)::before{content:"";display:block;position:absolute;inset:auto 0 calc(100% - 1px);height:32px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40C420 0 1020 0 1440 40Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40C420 0 1020 0 1440 40Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+body .pdf-products{position:relative}
+body .pdf-products::before{content:"";display:block;position:absolute;inset:auto 0 calc(100% - 1px);height:32px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40C420 0 1020 0 1440 40Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40C420 0 1020 0 1440 40Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
 body .pdf-products::before{background:#fff}
-body .site-footer::before{background:#f5f1ec}
-@media(max-width:700px){body :is(.pdf-products,.site-footer)::before{height:18px}}
+@media(max-width:700px){body .pdf-products::before{height:18px}}
 @media(max-width:700px){.has-more:not(:focus-within){-webkit-mask-image:linear-gradient(to right,transparent,#000 20px);mask-image:linear-gradient(to right,transparent,#000 20px)}}
 
-/* header: hover changes color only; the current section gets an underline */
-body>header .site-nav a:not(.nav-cta){transition:color .2s ease}
-body>header .site-nav ul a:hover{background:transparent!important;color:var(--c-action)!important}
-body>header .site-nav ul a[aria-current]{color:var(--c-action);text-decoration:underline 2px!important;text-underline-offset:8px!important}
-body>header .site-nav ul a[aria-current]:hover{text-decoration-line:underline}
-body>header .header-cta{transition:background-color .2s ease}
-body>header .header-cta:hover{background:var(--c-soft)!important}
-body>header :is(a,button):focus-visible{outline:2px solid var(--c-focus);outline-offset:2px}
-body>header .header-cta .fab,body>header .header-cta:hover .fab{color:currentColor!important;fill:currentColor}
+/* header nav links: subtle color-only hover (account and contact buttons untouched) */
+body>header .site-nav a:not(.nav-cta,[data-account-link]){transition:color .2s ease}
+body>header .site-nav ul a:not([data-account-link]):hover{background:transparent!important;color:var(--c-action)!important}
+
+/* buy buttons: solid and a step bolder, so the action reads first */
+body .pcard .pcard-btn.pcard-btn--buy{background:var(--c-action);color:#fff;font-weight:700;font-size:1rem;padding-inline:22px}
+body .pcard .pcard-btn.pcard-btn--buy:hover{background:var(--c-action-hover);color:#fff}
+
+/* closing section: its own soft tint, entered through one arch that echoes the illustration */
+body .cta-reg{position:relative;overflow:visible;overflow-x:clip;margin-block-start:56px;--cta-bg:#fcf0f4;background:var(--cta-bg)}
+body .cta-reg::before{content:"";display:block!important;position:absolute;inset:auto 0 calc(100% - 1px)!important;height:56px!important;background:var(--cta-bg)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M0 64C240 64 420 0 720 0S1200 64 1440 64Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M0 64C240 64 420 0 720 0S1200 64 1440 64Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+body .cta-reg__arch{background:#fff}
+@media(max-width:700px){body .cta-reg{margin-block-start:28px}body .cta-reg::before{height:28px!important}}

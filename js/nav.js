@@ -84,28 +84,3 @@
     btn.setAttribute("aria-expanded", "false");
   });
 })();
-
-/* marks the nav link of the section being read */
-(function () {
-  "use strict";
-  var links = [].slice.call(document.querySelectorAll('#site-nav ul a[href^="#"]'));
-  if (!links.length) return;
-  function update() {
-    var line = window.innerHeight * 0.35;
-    var current = window.scrollY < line ? links[0] : null;
-    links.forEach(function (a) {
-      var el = a.hash && document.querySelector(a.hash);
-      if (!el) return;
-      var r = el.getBoundingClientRect();
-      if (r.top <= line && r.bottom > line) current = a;
-    });
-    links.forEach(function (a) {
-      if (a === current) a.setAttribute("aria-current", "location");
-      else a.removeAttribute("aria-current");
-    });
-  }
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update, { passive: true });
-  window.addEventListener("load", update);
-  update();
-})();

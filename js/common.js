@@ -52,7 +52,7 @@
               <span class="currency">ج.م</span>` : ""}
               ${p.price && p.was ? `<s class="pcard-was">${fmt.format(p.was)}</s>` : ""}
             </p>
-            <a href="${esc(href)}" class="pcard-btn">${label}</a>
+            <a href="${esc(href)}" class="pcard-btn${label === "اشتري الآن" ? " pcard-btn--buy" : ""}">${label}</a>
           </div>
         </div>
       </article>`;
