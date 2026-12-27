@@ -1792,7 +1792,7 @@ header {
   position: absolute;
   inset-inline-end: 0.4rem;
   top: 50%;
-  transform: translateY(-50%);
+  translate: 0 -50%;
   border: 0;
   background: none;
   padding: 0.5rem 0.7rem;
@@ -3227,36 +3227,6 @@ header {
   font-size: 0.7rem;
 }
 
-/* حركة الدخول (بتتفعّل من app.js، ومش بتشتغل مع تقليل الحركة) */
-.cta-reg.is-armed [data-rise],
-.cta-reg.is-armed .cta-reg__visual {
-  opacity: 0;
-  transform: translateY(16px);
-}
-.cta-reg.is-armed .cta-reg__chip {
-  opacity: 0;
-  transform: translateY(8px) scale(0.92);
-}
-.cta-reg [data-rise],
-.cta-reg .cta-reg__visual {
-  transition:
-    opacity 600ms ease,
-    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(var(--i, 2) * 90ms);
-}
-.cta-reg .cta-reg__chip {
-  transition:
-    opacity 500ms ease,
-    transform 600ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
-  transition-delay: 450ms;
-}
-.cta-reg.is-in [data-rise],
-.cta-reg.is-in .cta-reg__visual,
-.cta-reg.is-in .cta-reg__chip {
-  opacity: 1;
-  transform: none;
-}
-
 @media (min-width: 861px) {
   .cta-reg__grid {
     grid-template-columns: 1.15fr 0.85fr;
@@ -3288,9 +3258,6 @@ header {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cta-reg [data-rise],
-  .cta-reg .cta-reg__visual,
-  .cta-reg .cta-reg__chip,
   .cta-reg__btn,
   .cta-reg__btn .icon {
     transition: none;

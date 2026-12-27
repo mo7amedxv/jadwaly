@@ -25,18 +25,7 @@
       type="font/woff2"
       crossorigin
     />
-    <script>
-      // شاشة الدخول: مرة واحدة في الجلسة
-      (function () {
-        try { if (sessionStorage.getItem("jadwaly-intro")) return; } catch (e) {}
-        var d = document.documentElement;
-        d.classList.add("has-loader");
-        setTimeout(function () { d.classList.remove("has-loader"); }, 9000);
-      })();
-    </script>
-    <link rel="stylesheet" href="loader.css?v=4" />
-    <link rel="stylesheet" href="style.css?v=8" />
-    <script src="loader.js?v=4" defer></script>
+    <link rel="stylesheet" href="style.css?v=9" />
     <link
       rel="shortcut icon"
       href="imgs/fav.avif"
@@ -66,8 +55,7 @@
     <meta property="og:locale" content="ar_EG" />
     <title>جدولي — طريقك الذكي لتنظيم حضانتك</title>
     <link rel="stylesheet" href="cursor.css?v=8" />
-    <link rel="stylesheet" href="motion.css?v=1" />
-    <script src="motion.js?v=1" defer></script>
+    <link rel="stylesheet" href="motion.css?v=2" />
   </head>
   <body>
     <svg
@@ -138,17 +126,6 @@
         />
       </symbol>
     </svg>
-    <div id="loader" class="ld" role="status" aria-live="polite" aria-busy="true" aria-label="جاري تحميل الصفحة">
-      <div class="ld-stage">
-        <div class="ld-core">
-          <svg class="ld-logo" viewBox="0 0 281 165" aria-hidden="true"><use href="#logo-full" /></svg>
-          <div class="ld-grid" aria-hidden="true"></div>
-          <div class="ld-count" aria-hidden="true"><span class="ld-pct">٠</span><small>٪</small></div>
-          <div class="ld-bar" aria-hidden="true"><i></i></div>
-          <p class="ld-msg">بنجهّز جدولك…</p>
-        </div>
-      </div>
-    </div>
     <header>
       <div class="container">
         <div class="logo-wrapper">
@@ -1271,23 +1248,21 @@
     <section class="cta-reg" aria-labelledby="cta-reg-title">
       <div class="container cta-reg__grid">
         <div class="cta-reg__body">
-          <span class="cta-reg__tag" data-rise style="--i: 0"
+          <span class="cta-reg__tag"
             >ابدئي من هنا</span
           >
           <h2
             class="cta-reg__title"
             id="cta-reg-title"
-            data-rise
-            style="--i: 1"
           >
             جاهزة تبدأي <span class="cta-reg__hl">رحلة تعليم ممتعة</span> مع
             طفلك؟
           </h2>
-          <p class="cta-reg__desc" data-rise style="--i: 2">
+          <p class="cta-reg__desc">
             اعملي حسابك، واختاري الكورس المناسب لطفلك، وابدئي رحلة منظمة وممتعة.
             وبعد تأكيد الدفع هتلاقي الكورس وكل ملفاته جاهزين في صفحتك.
           </p>
-          <div class="cta-reg__actions" data-rise style="--i: 3">
+          <div class="cta-reg__actions">
             <a href="login.html" class="cta-reg__btn">
               ابدئي الآن، اعملي حسابك
               <svg class="icon icon-arrow-left" aria-hidden="true">
@@ -1295,7 +1270,7 @@
               </svg>
             </a>
           </div>
-          <p class="cta-reg__note" data-rise style="--i: 4">
+          <p class="cta-reg__note">
             الدفع بفودافون كاش. محتاجة مساعدة قبل ما تبدأي؟
             <a
               href="https://wa.me/201221339731?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%83%D9%86%D8%AA%20%D8%AD%D8%A7%D8%A8%D8%A9%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%85%D9%84%D9%81%D8%A7%D8%AA%20%D9%88%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%88%D9%84%D9%8A"

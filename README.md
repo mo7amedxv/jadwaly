@@ -43,7 +43,7 @@ If you're picking this project up to maintain it, the sections you most need are
 
 **Admin.** `admin.html` has three tabs. Orders can be filtered, confirmed, rejected, sent back to pending, or deleted once rejected, and the page keeps a running count of pending orders and confirmed revenue. Products can be created and edited in a slide-over form, including image upload to the `product-images` bucket and the private delivery URL. Customers is a read-only list.
 
-**Presentation.** There's a fair amount of front-end polish layered on top: a one-time-per-session intro animation, a custom cursor and scrollbars on desktop with a fine pointer, a custom right-click menu, scroll-reveal for cards, and a floating WhatsApp button on small screens. All of it checks `prefers-reduced-motion`, and the cursor and context menu step aside on touch devices and in form fields. Accessibility work is visible in the markup (skip links, ARIA labels and live regions, focus trapping in the mobile menu and admin drawer), but no audit has been done, so don't read it as a compliance claim.
+**Presentation.** There's a fair amount of front-end polish layered on top: a custom cursor and scrollbars on desktop with a fine pointer, a custom right-click menu, and a floating WhatsApp button on small screens. All of it checks `prefers-reduced-motion`, and the cursor and context menu step aside on touch devices and in form fields. Accessibility work is visible in the markup (skip links, ARIA labels and live regions, focus trapping in the mobile menu and admin drawer), but no audit has been done, so don't read it as a compliance claim.
 
 ## Tech stack
 
@@ -68,8 +68,6 @@ If you're picking this project up to maintain it, the sections you most need are
 │
 ├── app.js              Landing page: catalog rendering, sliders, marquee, counters, WhatsApp button
 ├── product.js          Builds the product detail page
-├── loader.js           Intro animation
-├── motion.js           Scroll-reveal for cards
 ├── cursor.js           Custom cursor and scrollbars (fine pointers only)
 ├── ctxmenu.js          Custom right-click menu
 │
@@ -82,8 +80,7 @@ If you're picking this project up to maintain it, the sections you most need are
 ├── style.css           Landing, login and product-page styles
 ├── panel.css           Shared styles for account.html and admin.html
 ├── product.css         product.html styles
-├── loader.css          Intro animation
-├── motion.css          Scroll-reveal and page transitions
+├── motion.css          Hero entrance and page transitions
 ├── cursor.css          Cursor and scrollbar styles
 │
 ├── fonts/              Readex Pro WOFF2 files
@@ -189,7 +186,7 @@ The live site is at `https://mo7amedxv.github.io/jadwaly/` (the same URL appears
 
 - **Products:** manage the live catalog from `admin.html`. Only touch `js/catalog.js` for the offline fallback.
 - **New product type:** add it to the `<select>` in `admin.html`, add a section and a `fill(...)` call in `index.html` and `app.js`, and extend the `typeLabel` and `typeAnchor` maps in `product.js`.
-- **Cache busting:** a few assets are versioned by hand with query strings — `cursor.js` and `cursor.css` (`?v=7`), `loader.js` and `loader.css` (`?v=4`), `motion.js` and `motion.css` (`?v=1`). If you change one, bump the number in every HTML file that references it.
+- **Cache busting:** a few assets are versioned by hand with query strings — `cursor.js` and `cursor.css` (`?v=7`), `motion.css` (`?v=2`), `style.css` (`?v=9`). If you change one, bump the number in every HTML file that references it.
 - **Changing the WhatsApp number:** `js/config.js` is the intended source, but the number is also hard-coded on 10 lines of `index.html`, 2 lines of `product.html`, in an unused constant at the top of `app.js`, and as a fallback in `ctxmenu.js`. Search for it and update all of them.
 - **Rendering data:** anything that comes from the database goes through `Jadwaly.esc()` before it's interpolated into a template string. Keep it that way.
 - **Testing:** there are no automated tests and no CI. Click through `index.html`, `product.html`, `login.html`, `account.html` and `admin.html`, with and without Supabase configured, on a phone-sized viewport and a desktop one.

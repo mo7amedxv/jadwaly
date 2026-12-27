@@ -1,4 +1,4 @@
-/* Jadwaly motion — kept intentionally light (cheap properties only: opacity/translate, run once). */
+/* Jadwaly motion — kept intentionally light (page transitions and hero entrance; cheap properties only). */
 :root { --mo-ease: cubic-bezier(.2, .8, .2, 1); }
 
 /* page transitions: native cross-document View Transitions (no JS, no cost on old browsers) */
@@ -20,8 +20,4 @@
   .hero-subtitle { animation-delay: .18s; }
   .hero-actions { animation-delay: .26s; }
   .hero-photo { animation-delay: .12s; }
-
-  /* scroll reveal: only a few element types, one-shot */
-  .mo-on [data-mo]:not(.mo-in) { opacity: 0; }
-  .mo-on [data-mo].mo-in { animation: mo-up .5s var(--mo-ease) both; animation-delay: var(--mo-d, 0ms); }
 }

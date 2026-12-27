@@ -47,7 +47,7 @@ async function renderProducts() {
   }
 }
 
-const productsReady = renderProducts();
+renderProducts();
 
 const SLIDER_ARROW = (d) =>
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
@@ -320,26 +320,6 @@ document.querySelectorAll(".product-grid, .tips-grid, .testimonials-grid").forEa
   );
 
   data.forEach((d) => observer.observe(d.el));
-})();
-
-(function () {
-  const el = document.querySelector(".cta-reg");
-  if (!el) return;
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  if (reduceMotion || !("IntersectionObserver" in window)) return;
-
-  el.classList.add("is-armed");
-  const io = new IntersectionObserver(
-    (entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      el.classList.add("is-in");
-      io.disconnect();
-    },
-    { threshold: 0.2 },
-  );
-  io.observe(el);
 })();
 
 (function () {
