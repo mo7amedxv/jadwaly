@@ -1,42 +1,4 @@
-/* Jadwaly cursor — dot + lagging ring (Awwwards-style). Enabled by cursor.js */
-html.jc-on, html.jc-on * { cursor: none !important; }
-html.jc-on input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]),
-html.jc-on textarea { cursor: text !important; }
-html.jc-on :disabled { cursor: not-allowed !important; }
-
-.jc-dot, .jc-ring {
-  position: fixed; left: 0; top: 0; z-index: 99999;
-  pointer-events: none; border-radius: 50%;
-  opacity: 0; transition: opacity .25s;
-  will-change: transform;
-}
-.jc-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #be185d; box-shadow: 0 0 0 1.5px #fff; }
-.jc-ring {
-  width: 38px; height: 38px; margin: -19px 0 0 -19px;
-  border: 1.5px solid #be185d; box-shadow: 0 0 0 1px rgba(255,255,255,.7);
-  display: grid; place-items: center;
-  transition: opacity .25s, width .3s cubic-bezier(.2,.8,.2,1), height .3s cubic-bezier(.2,.8,.2,1),
-              margin .3s cubic-bezier(.2,.8,.2,1), background-color .25s, border-color .25s;
-}
-.jc-ring span { font: 600 .8rem "Readex Pro Arabic", sans-serif; color: #fff; opacity: 0; transition: opacity .2s; white-space: nowrap; }
-.jc-show .jc-dot, .jc-show .jc-ring { opacity: 1; }
-
-/* hovering links / buttons */
-.jc-link .jc-ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(190,24,93,.12); }
-.jc-link .jc-dot { transform-origin: center; opacity: 0; }
-/* hovering cards: big filled label */
-.jc-label .jc-ring { width: 88px; height: 88px; margin: -44px 0 0 -44px; background: #be185d; border-color: #be185d; }
-.jc-label .jc-ring span { opacity: 1; }
-.jc-label .jc-dot { opacity: 0; }
-/* over text fields: hide custom, native I-beam shows */
-.jc-text .jc-dot, .jc-text .jc-ring { opacity: 0; }
-/* press */
-.jc-down .jc-ring { width: 28px; height: 28px; margin: -14px 0 0 -14px; background: rgba(190,24,93,.25); }
-.jc-down.jc-link .jc-ring, .jc-down.jc-label .jc-ring { width: 54px; height: 54px; margin: -27px 0 0 -27px; }
-
-@media (prefers-reduced-motion: reduce) { .jc-ring { transition: opacity .25s; } }
-
-/* touch devices: slimmer, smoother product-slider indicator */
+/* Shared interaction tweaks */
 .scroll-track { height: 3px; }
 .scroll-thumb { transition: background-color .2s ease, margin-right .12s ease-out, width .2s ease; }
 

@@ -1,6 +1,6 @@
 /* Jadwaly custom right-click menu: opens anywhere, adds link / image / selection actions.
    Kept native: form fields (paste, spellcheck), video/audio/iframes, Shift/Ctrl+right-click,
-   touch long-press and the keyboard Menu key. Sits BELOW the custom cursor (z-index 99999). */
+   touch long-press and the keyboard Menu key. */
 (function () {
   if (window.__jdCtx) return;
   window.__jdCtx = true;
