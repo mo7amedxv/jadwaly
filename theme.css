@@ -19,6 +19,13 @@
   --fs-xs:.75rem; --fs-sm:.84rem; --fs-md:.95rem; --fs-lg:1.05rem;
 }
 html body{background:var(--paper);font-family:var(--font);line-height:1.75}
+html body.pd-page{background:var(--paper)}
+body.pd-page header{background:var(--c-white)}
+body.pd-page .site-footer{background:var(--c-white)!important}
+body.pd-page main{position:relative;isolation:isolate;background:transparent}
+body.pd-page main::before{content:"";position:absolute;z-index:-1;inset-block:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--paper);pointer-events:none}
+body.pd-page .pd-wrap:has(.pd-related){padding-bottom:0}
+body.pd-page .pd-footer{max-width:none;margin-inline:calc(50% - 50vw);padding-inline:max(16px,calc((100vw - 1120px)/2));background:var(--c-white)}
 body :is(button,input,select,textarea,.faq-section,.pd-page){font-family:var(--font)}
 body :is(h1,h2,h3,.heading,.pd-title,.cta-reg__title){font-family:var(--font-display);line-height:1.5;letter-spacing:0;text-wrap:balance}
 body :focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
@@ -80,11 +87,20 @@ body .pcard-media img{border-radius:12px}
   body .pd-main:not(:has(.pd-media img)){grid-template-columns:minmax(0,680px);justify-content:center}
   body .pd-media:not(:has(img)){display:none}
 }
-body .pd-related{display:block}
-body .pd-rcard{display:flex;align-items:center;gap:16px;background:none;border:0;border-block-end:1px solid var(--c-line);border-radius:0;padding:14px 0}
-body .pd-rcard img{width:72px;height:56px;object-fit:cover;border-radius:8px}
+body .pd-related{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+body .pd-rcard{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--c-section);border:1px solid #e7ded7;border-radius:18px;padding:16px;box-shadow:0 4px 14px rgba(39,33,37,.06);text-decoration:none}
+body .pd-rcard img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+body .pd-rcard div{display:flex;flex:1;flex-direction:column;align-items:center;min-width:0;gap:4px;padding:12px 0 0;text-align:center}
 body .pd-rcard:not(:has(img[src*="."])) img{display:none}
+body .pd-rcard:hover{border-color:#e2d5cc;box-shadow:0 7px 18px rgba(39,33,37,.09);transform:translateY(-2px)}
 body .pd-trust{background:none;border:0;border-block-start:1px solid var(--c-line);border-radius:0;box-shadow:none;padding-inline:0}
+body .pd-section:has(.pd-related){width:100vw;margin:32px calc(50% - 50vw) 0;padding:48px max(16px,calc((100vw - 1120px)/2));border:0;border-block-start:1px solid var(--c-line);border-radius:0;background:var(--c-white)}
+@media(max-width:700px){
+  body .pd-section:has(.pd-related){margin-block-start:24px;padding-block:32px}
+  body .pd-related{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;padding-block-end:8px;scrollbar-width:none}
+  body .pd-related::-webkit-scrollbar{display:none}
+  body .pd-rcard{flex:0 0 min(70vw,320px);scroll-snap-align:start}
+}
 /* Account: greeting on the side, orders as one ledger */
 body .wrap .hero{background:none;text-align:start;padding:0;min-height:0}
 body #orders.ogrid{display:block;background:var(--c-surface);border:1px solid var(--c-line);border-radius:20px;padding-inline:24px}
@@ -244,7 +260,11 @@ body>header .site-nav a:not(.nav-cta)[href$="login.html"]::before,body>header .s
 
 /* hero runs behind the floating header, so there is no separate strip on top */
 body>header+* .hero:first-child,body>header~.hero,body>header~main>.hero:first-child{margin-top:-112px!important;padding-top:152px!important}
-@media (max-width:899px){body>header .container{padding:12px 18px!important}body>header~.hero,body>header~main>.hero:first-child{margin-top:-96px!important;padding-top:112px!important}}
+@media (max-width:899px){body>header .container{padding:12px 18px!important}}
+@media (max-width:860px){
+body>header{position:sticky!important;top:0!important;z-index:1000;width:100%;margin:0!important;border:0!important;border-bottom:1px solid #eae3de!important;border-radius:0;box-shadow:none}
+body>header~.hero,body>header~main>.hero:first-child{margin-top:0!important;padding-top:0!important}
+}
 
 /* remove header icons */
 body>header .site-nav a:not(.nav-cta)::before{display:none!important}
@@ -259,11 +279,11 @@ body>header .site-nav a::after,body .site-footer .sf-up span{display:none!import
 .curricula-marquee span:has(use[href="#fl-us"])::before{content:"US"}
 
 /* card depth from layered edges, no shadow */
-body :is(.pcard,.tcard,.article-card,.oc,.pd-rcard),body #courses .pcard,body #pdf-grid .pcard{box-shadow:none!important;background:#fff!important;border:1px solid #e7ded7!important;border-bottom:5px solid #e2d5cc!important;border-radius:18px!important;padding:20px!important;transition:transform .15s,border-color .15s}
+body :is(.pcard,.tcard,.article-card,.oc),body #courses .pcard,body #pdf-grid .pcard{box-shadow:none!important;background:#fff!important;border:1px solid #e7ded7!important;border-bottom:5px solid #e2d5cc!important;border-radius:18px!important;padding:20px!important;transition:transform .15s,border-color .15s}
 body #pdf-grid .pcard--featured{background:#f8e8ee!important;border-color:#eccbd8!important;border-bottom-color:#e3b4c6!important}
 
 /* cards: a slightly deeper fill than the section, small scale on hover */
-body :is(.pcard,.tcard,.article-card,.oc,.pd-rcard),body #courses .pcard,body #pdf-grid .pcard{background:#f5f0ec!important;border:0!important;box-shadow:none!important;border-radius:18px!important;padding:20px!important;transition:transform .2s ease}
+body :is(.pcard,.tcard,.article-card,.oc),body #courses .pcard,body #pdf-grid .pcard{background:#f5f0ec!important;border:0!important;box-shadow:none!important;border-radius:18px!important;padding:20px!important;transition:transform .2s ease}
 body #pdf-grid .pcard--featured{background:#f8e8ee!important}
 body .pcard::after,body .pcard::before{display:none!important}
 body .pcard .pcard-media{background:none!important}
@@ -276,6 +296,15 @@ body #pdf-grid .pcard--featured .pcard-badge{position:static;align-self:flex-sta
 .curricula-marquee span:has(use[href="#fl-uk"])::before{content:""!important;width:30px;height:20px;border-radius:4px;border:1px solid #e2dbd5;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%23012169%22%20d%3D%22M0%200h30v20H0z%22/%3E%3Cpath%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20d%3D%22M0%200l30%2020M30%200L0%2020%22/%3E%3Cpath%20stroke%3D%22%23c8102e%22%20stroke-width%3D%221.6%22%20d%3D%22M0%200l30%2020M30%200L0%2020%22/%3E%3Cpath%20stroke%3D%22%23fff%22%20stroke-width%3D%226.6%22%20d%3D%22M15%200v20M0%2010h30%22/%3E%3Cpath%20stroke%3D%22%23c8102e%22%20stroke-width%3D%224%22%20d%3D%22M15%200v20M0%2010h30%22/%3E%3C/svg%3E") center/cover no-repeat!important}
 .curricula-marquee span:has(use[href="#fl-us"])::before{content:""!important;width:30px;height:20px;border-radius:4px;border:1px solid #e2dbd5;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h30v20H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%200.00h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%203.08h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%206.15h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%209.23h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%2012.31h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%2015.38h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%2018.46h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%233c3b6e%22%20d%3D%22M0%200h13v11H0z%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E") center/cover no-repeat!important}
 .curricula-marquee span:has(use[href="#ic-globe"])::before{content:""!important;width:30px;height:20px;border-radius:4px;border:1px solid #e2dbd5;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%232641b7%22%20d%3D%22M0%200h30v20H0z%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.2%22%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2210%22%20r%3D%227%22/%3E%3Cellipse%20cx%3D%2215%22%20cy%3D%2210%22%20rx%3D%223.2%22%20ry%3D%227%22/%3E%3Cpath%20d%3D%22M8%2010h14%22/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat!important}
+
+@media (max-width:640px){
+  .curricula-marquee{padding:12px}
+  .curricula-marquee .track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .curricula-marquee .track span{min-width:0;justify-content:center;white-space:normal;padding:8px 6px;gap:8px;border:1px solid #eae3de;border-radius:10px;background:#fff;font-size:.82rem;line-height:1.45;text-align:center}
+  .curricula-marquee .track span::before{flex:0 0 30px;margin:0}
+  .curricula-marquee .track span:last-child{grid-column:1/-1;justify-self:center;width:min(100%,280px)}
+  .curricula-marquee .track span::after{display:none}
+}
 
 /* slow zoom on the image only; card fill follows its section */
 body :is(.pcard,.tcard,.article-card),body #courses .pcard,body #pdf-grid .pcard{background:#fff!important;transition:none}

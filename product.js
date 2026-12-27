@@ -41,10 +41,16 @@
   const longText = p.details ? paragraphs(p.details) : "";
   const lead = p.desc || "";
 
+  const icons = {
+    wallet: `<svg class="pd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 9h18M16 14h2"/><path d="M6 6V4h12"/></svg>`,
+    checkCircle: `<svg class="pd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>`,
+    check: `<svg class="pd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>`,
+    whatsapp: `<svg class="pd-icon pd-icon-whatsapp" viewBox="0 0 448 512" aria-hidden="true"><use href="#i-whatsapp"/></svg>`,
+  };
   const trust = [
-    hasPrice ? ["fa-solid fa-wallet", "الدفع بفودافون كاش"] : null,
-    ["fa-solid fa-circle-check", hasPrice ? (isCourse ? "الدخول من صفحتك بعد تأكيد الدفع" : "التحميل من صفحتك بعد تأكيد الدفع") : "طلبك بيتأكد وبيظهر في صفحتك"],
-    ["fa-brands fa-whatsapp", "دعم مباشر على واتساب"],
+    hasPrice ? [icons.wallet, "الدفع بفودافون كاش"] : null,
+    [icons.checkCircle, hasPrice ? (isCourse ? "الدخول من صفحتك بعد تأكيد الدفع" : "التحميل من صفحتك بعد تأكيد الدفع") : "طلبك بيتأكد وبيظهر في صفحتك"],
+    [icons.whatsapp, "دعم مباشر على واتساب"],
   ].filter(Boolean);
 
   const others = all.filter((x) => x !== p && x.name !== p.name);
@@ -78,13 +84,13 @@
         ${priceHTML}
         <div class="pd-actions">
           <a class="pd-btn pd-btn-primary" href="${esc(buyHref)}">${label}</a>
-          <a class="pd-btn pd-btn-ghost" href="${esc(askHref)}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> اسألي قبل ما تطلبي</a>
+          <a class="pd-btn pd-btn-ghost" href="${esc(askHref)}" target="_blank" rel="noopener">${icons.whatsapp} اسألي قبل ما تطلبي</a>
         </div>
-        <ul class="pd-trust">${trust.map(([ic, t]) => `<li><i class="${ic}"></i>${esc(t)}</li>`).join("")}</ul>
+        <ul class="pd-trust">${trust.map(([icon, text]) => `<li>${icon}${esc(text)}</li>`).join("")}</ul>
       </div>
     </div>
     ${longText ? `<section class="pd-section pd-text"><h2>عن المنتج</h2>${longText}</section>` : ""}
-    ${features.length ? `<section class="pd-section"><h2>هتاخدي إيه؟</h2><ul class="pd-features">${features.map((f) => `<li><i class="fa-solid fa-check"></i><span>${esc(f)}</span></li>`).join("")}</ul></section>` : ""}
+    ${features.length ? `<section class="pd-section"><h2>هتاخدي إيه؟</h2><ul class="pd-features">${features.map((f) => `<li>${icons.check}<span>${esc(f)}</span></li>`).join("")}</ul></section>` : ""}
     ${related.length ? `<section class="pd-section"><h2>ممكن يعجبك كمان</h2><div class="pd-related">${related.map((r) => `
       <a class="pd-rcard" href="${esc(detailsHref(r))}">${r.img ? `<img loading="lazy" src="${esc(r.img)}" alt="${esc(r.name)}" />` : ""}
       <div><b>${esc(r.name)}</b>${r.price ? `<span>${J.fmt.format(r.price)} ج.م</span>` : ""}</div></a>`).join("")}</div></section>` : ""}

@@ -123,7 +123,11 @@
   border: 1px solid var(--c-line);
 }
 .pd-trust li { display: flex; gap: var(--space-sm); align-items: center; font-size: var(--fs-md); }
-.pd-trust i { color: var(--c-wa-hover); width: 1.2rem; text-align: center; }
+.pd-icon { display: block; width: 1.2rem; height: 1.2rem; flex: none; }
+.pd-icon-whatsapp { fill: currentColor; }
+.pd-btn .pd-icon { width: 1.1rem; height: 1.1rem; }
+.pd-btn-ghost .pd-icon-whatsapp { color: var(--c-wa-hover); }
+.pd-trust .pd-icon { color: var(--c-wa-hover); }
 
 /* content sections */
 .pd-section {
@@ -147,7 +151,7 @@
 .pd-text p + p { margin-top: var(--space-md); }
 .pd-features { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-sm) var(--space-lg); }
 .pd-features li { display: flex; gap: var(--space-sm); font-size: var(--fs-lg); line-height: var(--lh-body); }
-.pd-features i { color: var(--c-wa-hover); margin-top: 0.35rem; }
+.pd-features .pd-icon { color: var(--c-wa-hover); margin-top: 0.35rem; }
 
 /* related */
 .pd-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-md); }
@@ -232,7 +236,7 @@
 /* ===== layout-shift fixes ===== */
 .pd-wrap { min-height: 70vh; }
 .pd-skel { min-height: 420px; }
-.pd-features i, .pd-trust i { flex: none; width: 1.2rem; text-align: center; }
+.pd-features .pd-icon, .pd-trust .pd-icon { flex: none; width: 1.2rem; }
 
 /* ===== header: same logo size as the rest of the site ===== */
 .pd-page header .logo img {
