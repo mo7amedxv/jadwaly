@@ -88,6 +88,7 @@ function initSlider(grid) {
     const max = grid.scrollWidth - grid.clientWidth;
     const off = max <= 1 || grid.classList.contains("is-single");
     ctrl.toggleAttribute("data-off", off);
+    grid.classList.toggle("has-more", !off && Math.abs(grid.scrollLeft) < max - 1);
     if (off) return;
     const pos = Math.abs(grid.scrollLeft);
     const pct = Math.min(1, Math.max(0, pos / max));

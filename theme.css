@@ -355,3 +355,54 @@ body .slider-btn:disabled{opacity:.3}
 
 /* account button keeps its neutral hairline on hover */
 body>header .site-nav ul a[data-account-link]:hover{border-color:var(--c-line)!important}
+
+/* one vertical rhythm; neighbours on the same colour share a single gap */
+body :is(.steps-section,.method-section,.pdf-products,.courses-products,.testimonials,.svc-section,.faq-section,.tips-section,.cta-reg){padding-block:56px!important}
+body :is(#courses,#school,#extra,.svc-section){padding-block-start:0!important}
+body :is(#school,#extra){background:#fff!important}
+body .section-title{margin-block-end:24px!important}
+body .section-title :is(h2,p){margin-block:0}
+body .section-title p{margin-block-start:4px}
+@media(max-width:700px){
+  body :is(.steps-section,.method-section,.pdf-products,.courses-products,.testimonials,.svc-section,.faq-section,.tips-section,.cta-reg){padding-block:40px!important}
+  body :is(#courses,#school,#extra,.svc-section){padding-block-start:0!important}
+  body .section-title{margin-block-end:20px!important}
+}
+/* heading and subtitle stay stacked; arrows sit at the far end */
+@media(min-width:860px){
+  body .section-title.has-slider{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 24px;text-align:start}
+  body .section-title.has-slider>*{grid-column:1;justify-self:start}
+  body .section-title.has-slider>.slider-ctrl{grid-column:2;grid-row:1/span 2}
+}
+/* slider: arrows readable at rest, and a soft edge where more cards wait */
+body .slider-btn{background:var(--c-soft);color:var(--c-action)}
+body .slider-btn:hover:not(:disabled){background:#f4d5e1}
+body .slider-btn:disabled{background:transparent;color:var(--c-text-2)}
+.has-more:not(:focus-within){-webkit-mask-image:linear-gradient(to right,transparent,#000 56px);mask-image:linear-gradient(to right,transparent,#000 56px)}
+
+/* one filled action per view: header and regular cards step back */
+body>header .header-cta{background:transparent!important;color:var(--c-action)!important;border:1px solid var(--c-action)!important}
+body .pcard:not(.pcard--featured) .pcard-btn{background:var(--c-soft);color:var(--c-action)}
+body .pcard:not(.pcard--featured) .pcard-btn:hover{background:#f4d5e1}
+body .cta-reg__text{margin:0 0 20px;max-width:46ch;line-height:1.9;color:var(--c-text-2)}
+body .cta-reg__title{margin-block-end:8px}
+body .cta-reg__actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+body .cta-reg__alt{display:inline-flex;align-items:center;min-height:44px;color:var(--c-text);text-decoration:underline;text-underline-offset:4px}
+
+/* two shallow curves: into the shop, and into the footer */
+body :is(.pdf-products,.site-footer){position:relative}
+body :is(.pdf-products,.site-footer)::before{content:"";display:block;position:absolute;inset:auto 0 calc(100% - 1px);height:32px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40C420 0 1020 0 1440 40Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40C420 0 1020 0 1440 40Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+body .pdf-products::before{background:#fff}
+body .site-footer::before{background:#f5f1ec}
+@media(max-width:700px){body :is(.pdf-products,.site-footer)::before{height:18px}}
+@media(max-width:700px){.has-more:not(:focus-within){-webkit-mask-image:linear-gradient(to right,transparent,#000 20px);mask-image:linear-gradient(to right,transparent,#000 20px)}}
+
+/* header: hover changes color only; the current section gets an underline */
+body>header .site-nav a:not(.nav-cta){transition:color .2s ease}
+body>header .site-nav ul a:hover{background:transparent!important;color:var(--c-action)!important}
+body>header .site-nav ul a[aria-current]{color:var(--c-action);text-decoration:underline 2px!important;text-underline-offset:8px!important}
+body>header .site-nav ul a[aria-current]:hover{text-decoration-line:underline}
+body>header .header-cta{transition:background-color .2s ease}
+body>header .header-cta:hover{background:var(--c-soft)!important}
+body>header :is(a,button):focus-visible{outline:2px solid var(--c-focus);outline-offset:2px}
+body>header .header-cta .fab,body>header .header-cta:hover .fab{color:currentColor!important;fill:currentColor}
