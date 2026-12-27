@@ -184,3 +184,27 @@ h3,h3 *,button,.btn,.hero-btn{font-weight:600!important}
 #how .container>*,#faq .faq-layout>*{max-width:none;width:100%;position:static}
 #how h2,#faq h2{margin-bottom:12px}
 #faq .faq-layout{max-width:880px;margin-inline:auto}
+
+@font-face{font-family:"Cairo";font-weight:200 1000;font-display:swap;src:url(fonts/cairo-arabic-wght-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Cairo";font-weight:200 1000;font-display:swap;src:url(fonts/cairo-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC}
+body,body *:not(svg,svg *){font-family:"Cairo",Tahoma,sans-serif!important}
+
+/* footer: light, no rules, original logo */
+body .site-footer{background:#f5f1ec!important;color:#272125!important;padding-block:48px 24px}
+body .site-footer *{border-color:transparent!important;color:#272125!important}
+body .site-footer hr{display:none}
+body .site-footer .sf-logo img{width:120px;height:auto;filter:none}
+body .site-footer .sf-title{font-weight:800!important}
+body .site-footer a:hover{color:#c0185a!important}
+
+/* no dark rules on cards and FAQ */
+body #courses .pcard{border:0!important}
+body .faq-section :is(.faq-list,.faq-item,details):first-of-type{border-top:0!important}
+body .faq-section .faq-list{border:0!important}
+
+/* files list fills the section when there is no featured bundle */
+@media (min-width:900px){
+body #pdf-grid:not(:has(.pcard--featured)){grid-template-columns:1fr 1fr!important;gap:24px}
+body #pdf-grid:not(:has(.pcard--featured)) .pcard{grid-column:auto!important;border:1px solid var(--c-line)!important;border-radius:16px;padding:20px}
+}
+body #pdf-grid .pcard-badge{position:static;display:inline-block;margin-top:8px}
