@@ -112,14 +112,10 @@ body .desk .list .card.pending{background:#fffaf0}
   body .desk .sheet{grid-column:2;grid-row:2;width:100%;max-width:1100px;margin:0;padding:28px 32px}
 }
 /* Login: warm panel in place of the dark one */
-body.login-page .side{background:var(--c-soft);color:var(--c-text)}
-body.login-page .side :is(h1,h2,h3,li,p){color:var(--c-text)}
 /* No image: keep only the label, never an empty frame */
 body .pcard .pcard-media:not(:has(img)){aspect-ratio:auto;height:auto;min-height:0;background:none;position:static}
 body .pcard .pcard-media:not(:has(img)) .pcard-badge{position:static;display:inline-block;margin:8px 16px 0}
 body .pd-media:not(:has(img)){display:none}
-body.login-page .side{background:var(--c-soft) url(imgs/login-image.avif) center bottom/100% auto no-repeat}
-body.login-page .side::before,body.login-page .side::after{display:none}
 
 /* ===== Contact (services), FAQ, journal, footer ===== */
 body .pcard-media img,body .pd-media img{object-fit:cover}
@@ -346,3 +342,16 @@ body .site-footer .sf-pitch p{margin:0 0 14px;max-width:58ch;line-height:1.9;col
 body .site-footer a.sf-contact-btn{display:inline-flex;align-items:center;min-height:44px;padding-inline:20px;border-radius:12px;border:1px solid var(--c-action)!important;color:var(--c-action)!important;font-weight:600;text-decoration:none}
 body .site-footer a.sf-contact-btn:hover{background:var(--c-soft)}
 body .site-footer a.sf-contact-btn:focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
+
+/* login: the artwork's own navy fills the panel, so the whole image sits in it with no seam */
+body.login-page .side{background:#0a1b4f;color:#fff}
+body.login-page .side :is(h1,h2,h3,li,p){color:#fff}
+body.login-page .side::before{display:block;inset:auto 0 0;height:auto;aspect-ratio:1672/941;background:url(imgs/login-image.avif) center/contain no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 24%);mask-image:linear-gradient(to bottom,transparent,#000 24%)}
+
+/* quiet slider arrows: icon only, soft fill on hover */
+body .slider-btn{border:0;background:transparent;color:var(--c-text-2)}
+body .slider-btn:hover:not(:disabled){background:var(--c-soft);color:var(--c-action)}
+body .slider-btn:disabled{opacity:.3}
+
+/* account button keeps its neutral hairline on hover */
+body>header .site-nav ul a[data-account-link]:hover{border-color:var(--c-line)!important}

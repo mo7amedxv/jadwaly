@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
-<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="tokens.css?v=1" /><link rel="stylesheet" href="panel.css?v=4"><link rel="stylesheet" href="cursor.css?v=9"><link rel="stylesheet" href="motion.css?v=3"><title>لوحة الأدمن — جدولي</title><link rel="stylesheet" href="theme.css?v=20">
+<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="tokens.css?v=1" /><link rel="stylesheet" href="panel.css?v=4"><link rel="stylesheet" href="cursor.css?v=10"><link rel="stylesheet" href="motion.css?v=3"><title>لوحة الأدمن — جدولي</title><link rel="stylesheet" href="theme.css?v=21">
 <script src="theme.js"></script>
 </head><body>
 <a class="skip" href="#main">تخطي إلى المحتوى الرئيسي</a>
@@ -20,9 +20,9 @@
   <section id="orders" aria-label="الطلبات"><div class="empty" role="status">جاري التحميل...</div></section>
   <section id="products" aria-label="المنتجات" hidden>
     <div class="ptool"><span>اضغطي على المنتج لتعديله.</span><button type="button" class="btn" id="pnew2"><span aria-hidden="true">+ </span>إضافة منتج</button></div>
-    <div id="plist"></div>
+    <div id="plist"><div class="empty" role="status">جاري التحميل...</div></div>
   </section>
-  <section id="customers" aria-label="العميلات" hidden></section>
+  <section id="customers" aria-label="العميلات" hidden><div class="empty" role="status">جاري التحميل...</div></section>
 </main>
 <div id="scrim" hidden></div>
 <form id="pf" novalidate role="dialog" aria-modal="true" aria-labelledby="pt">
@@ -77,7 +77,7 @@ let products = [], orders = [], filter = "all", firstLoad = true;
 const busy = new Map(); // id → { sel, text } للطلبات اللي لسه بتتنفذ
 $("out").onclick = async () => { await J.signOut(); location.href = "index.html"; };
 let tt;
-const toast = (m, err) => { const t = $("toast"); t.textContent = m; t.className = "show" + (err ? " err" : ""); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); };
+const toast = (m, err) => { const t = $("toast"); t.textContent = m; t.className = "show" + (err ? " err" : ""); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), err ? 6000 : 2600); };
 
 /* in-page confirm (replaces the browser's confirm()) */
 const ask = (title, text, yes) => new Promise((res) => {
@@ -89,13 +89,21 @@ const ask = (title, text, yes) => new Promise((res) => {
 });
 
 /* editor dialog */
-let lastFocus = null;
+let lastFocus = null, snapshot = "", saving = false;
+const formState = () => JSON.stringify([...$("pf").querySelectorAll("input,select,textarea")].map((el) => el.type === "checkbox" ? el.checked : el.value));
 const focusables = () => [...$("pf").querySelectorAll("button,input:not([type=hidden]),select,textarea")].filter((el) => !el.disabled && el.offsetParent !== null);
-const openEditor = (p) => { lastFocus = document.activeElement; fillForm(p); $("pf").classList.add("open"); $("scrim").hidden = false; document.body.classList.add("lock"); $("p-name").focus(); };
+const openEditor = (p) => { lastFocus = document.activeElement; fillForm(p); snapshot = formState(); $("pf").classList.add("open"); $("scrim").hidden = false; document.body.classList.add("lock"); $("p-name").focus(); };
 const closeEditor = () => { $("pf").classList.remove("open"); $("scrim").hidden = true; document.body.classList.remove("lock"); (document.contains(lastFocus) ? lastFocus : $("pnew2")).focus(); };
-$("scrim").onclick = closeEditor;
-$("pf").addEventListener("keydown", (e) => {
-  if (e.key === "Escape") return closeEditor();
+// closing by hand: never while saving, and ask before dropping edits
+const requestClose = async () => {
+  if (saving || $("cd").open) return;
+  if (formState() !== snapshot && !(await ask("تجاهل التعديلات؟", "التغييرات اللي عملتيها لسه ما اتحفظتش.", "تجاهل"))) return;
+  closeEditor();
+};
+$("scrim").onclick = requestClose;
+document.addEventListener("keydown", (e) => {
+  if (!$("pf").classList.contains("open") || $("cd").open) return;
+  if (e.key === "Escape") { e.preventDefault(); return requestClose(); }
   if (e.key !== "Tab") return;
   const f = focusables(), first = f[0], last = f[f.length - 1];
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -153,7 +161,7 @@ async function loadAll() {
   ]);
   if (o.error || p.error || c.error) {
     toast("حصلت مشكلة في تحميل البيانات. حدّثي الصفحة.", true);
-    if (firstLoad) ["orders", "plist", "customers"].forEach((k) => ($(k).innerHTML = '<div class="empty" role="alert">مقدرناش نحمّل البيانات. حدّثي الصفحة وجرّبي تاني.</div>'));
+    if (firstLoad) ["orders", "plist", "customers"].forEach((k) => ($(k).innerHTML = '<div class="empty" role="alert">مقدرناش نحمّل البيانات. <button type="button" class="btn ghost sm" onclick="location.reload()">إعادة المحاولة</button></div>'));
     return false; // نسيب آخر بيانات صحيحة ظاهرة
   }
   orders = o.data || []; products = p.data || []; const cust = c.data || [];
@@ -234,14 +242,14 @@ function fillForm(p) {
   $("pf").querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
 }
 $("p-file").onchange = () => { const f = $("p-file").files[0]; $("p-fname").textContent = f ? f.name : "لسه ما اخترتيش صورة"; };
-$("pnew").onclick = () => { fillForm(null); closeEditor(); };
-$("pclose").onclick = closeEditor;
+$("pnew").onclick = requestClose;
+$("pclose").onclick = requestClose;
 $("pnew2").onclick = () => openEditor(null);
 $("plist").onkeydown = (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-edit]")) { e.preventDefault(); e.target.click(); } };
-$("plist").onclick = (e) => { const r = e.target.closest("[data-edit]"); if (r) openEditor(products.find((x) => x.id === r.dataset.edit)); };
+$("plist").onclick = (e) => { const r = e.target.closest("[data-edit]"); if (r) openEditor(products.find((x) => String(x.id) === r.dataset.edit)); };
 
-$("pf").onsubmit = async (e) => {
-  e.preventDefault();
+const setSaving = (on) => { saving = on; $("psave").disabled = on; $("psave").textContent = on ? "جاري الحفظ..." : "حفظ المنتج"; };
+const save = async () => {
   const msg = $("pmsg"); msg.className = "msg err";
   $("pf").querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
   const fail = (el, t) => { msg.textContent = t; el.setAttribute("aria-invalid", "true"); el.focus(); };
@@ -253,12 +261,12 @@ $("pf").onsubmit = async (e) => {
   if (!$("p-img").value.trim() && !$("p-file").files[0]) return fail($("p-img"), "الصورة مطلوبة: حطي رابط أو ارفعي صورة.");
   const url = $("p-url").value.trim();
   if (url && !/^https?:\/\//i.test(url)) return fail($("p-url"), "رابط التحميل لازم يبدأ بـ https://");
-  $("psave").disabled = true;
+  setSaving(true);
   let img = $("p-img").value.trim(); const f = $("p-file").files[0];
   if (f) {
     const path = Date.now() + "-" + f.name.replace(/[^\w.-]/g, "_");
     const up = await sb.storage.from("product-images").upload(path, f);
-    if (up.error) { $("psave").disabled = false; return (msg.textContent = "رفع الصورة فشل."); }
+    if (up.error) { setSaving(false); return (msg.textContent = "رفع الصورة فشل."); }
     img = sb.storage.from("product-images").getPublicUrl(path).data.publicUrl;
   }
   const row = { type: $("p-type").value, name, description: desc, price, was_price: parseFloat($("p-was").value) || null,
@@ -266,12 +274,12 @@ $("pf").onsubmit = async (e) => {
     sort_order: parseInt($("p-sort").value) || 0, image_url: img || null };
   let id = $("p-id").value;
   const res = id ? await sb.from("products").update(row).eq("id", id).select("id").single() : await sb.from("products").insert(row).select("id").single();
-  if (res.error) { $("psave").disabled = false; console.error(res.error); return (msg.textContent = "تعذر حفظ المنتج. راجع البيانات وحاول مرة أخرى."); }
+  if (res.error) { setSaving(false); console.error(res.error); return (msg.textContent = "تعذر حفظ المنتج. راجع البيانات وحاول مرة أخرى."); }
   id = res.data.id;
   // keep the new id and uploaded image so a retry updates this product instead of inserting a copy
   $("p-id").value = id; $("p-img").value = img; $("p-file").value = "";
   const sec = await sb.from("product_secrets").upsert({ product_id: id, delivery_url: url || null });
-  $("psave").disabled = false;
+  setSaving(false);
   if (sec.error) { console.error(sec.error); await loadAll(); return (msg.textContent = "المنتج محفوظ، لكن الرابط لم يُحفظ. اضغط حفظ مرة أخرى."); }
   fillForm(null); closeEditor(); toast("تم حفظ المنتج");
   await loadAll();
@@ -279,6 +287,14 @@ $("pf").onsubmit = async (e) => {
   if (!$("products").hidden && (a === document.body || a === $("pnew2") || $("plist").contains(a))) {
     ([...$("plist").querySelectorAll("[data-edit]")].find((r) => r.dataset.edit === String(id)) || $("pnew2")).focus();
   }
+};
+
+$("pf").onsubmit = async (e) => {
+  e.preventDefault();
+  if (saving) return;
+  try { await save(); }
+  catch (error) { console.error(error); $("pmsg").textContent = "تعذر حفظ المنتج. تأكدي من الإنترنت وجرّبي تاني."; }
+  finally { setSaving(false); }
 };
 
 (async () => {

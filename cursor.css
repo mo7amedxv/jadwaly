@@ -2,13 +2,5 @@
 .scroll-track { height: 3px; }
 .scroll-thumb { transition: background-color .2s ease, margin-right .12s ease-out, width .2s ease; }
 
-/* text selection — soft accent tint, text keeps its own color */
-::selection { background: var(--c-action); color: var(--c-on-action); text-shadow: none; }
-/* on crimson surfaces the pair is inverted so the selection stays visible */
-:is(.pcard-btn, .hero-btn-primary, .header-cta, .svc-btn, .cta-reg__btn, .pd-btn-primary, .btn, [aria-selected="true"], [aria-pressed="true"])::selection,
-:is(.pcard-btn, .hero-btn-primary, .header-cta, .svc-btn, .cta-reg__btn, .pd-btn-primary, .btn) ::selection { background: var(--c-on-action); color: var(--c-action); }
-input::selection, textarea::selection { background: Highlight; color: HighlightText; }
-
-
 /* free scrolling: no card-to-card snapping anywhere */
 * { scroll-snap-type: none !important; }
