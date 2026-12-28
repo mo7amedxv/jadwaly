@@ -3,15 +3,13 @@
 :root{--c-section:#f8f7f7;--c-line:#e8e5e7}
 .cta-reg{background-color:var(--c-white)}
 .pcard-media,.pd-media,.tcard-avatar,.pcard.is-skeleton{background-color:var(--c-section)}
-.cta-inline-row{background:var(--c-section)}
 
-.section-title .tag,.faq-intro .tag,.tag,.article-tag,.tips-cat,.sf-dev-role,.cta-reg__tag,.m-k{color:var(--c-text-2)}
-.tag,.article-tag,.pd-tag,.pd-badge{background:var(--c-section);color:var(--c-text-2)}
-.section-title .tag::before,.faq-intro .tag::before,.cta-reg__tag::before,.heading::before,.pd-section h2::after,.login-page h1::after,.tips-card::before,.tips-card:nth-child(even)::before{display:none}
+.section-title .tag,.faq-intro .tag,.tag,.tips-cat,.m-k{color:var(--c-text-2)}
+.tag,.pd-tag,.pd-badge{background:var(--c-section);color:var(--c-text-2)}
+.section-title .tag::before,.faq-intro .tag::before,.heading::before,.pd-section h2::after,.login-page h1::after,.tips-card::before,.tips-card:nth-child(even)::before{display:none}
 .stat-icon,.svc-ico,.step-num{background:var(--c-section);color:var(--c-text)}
 .stat-icon .icon,.m-row svg,.m-band svg,.steps-help a{color:var(--c-text-2)}
 .curricula-marquee .ic,.chips .ic{stroke:var(--c-muted)}
 .curricula-marquee .track span:not(:last-child)::after,.m-path li::before,.login-page .side li::before{background:var(--c-control)}
 .pd-rcard span{color:var(--c-text-2)}
-.cta-reg__arch,.sf-dev-bubble{background:var(--c-section)}
 .faq-section .faq-list summary::after{color:var(--c-text-2)}

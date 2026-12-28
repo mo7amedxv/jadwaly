@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
-<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="tokens.css?v=1" /><link rel="stylesheet" href="panel.css?v=4"><link rel="stylesheet" href="cursor.css?v=11"><link rel="stylesheet" href="motion.css?v=3"><title>لوحة الأدمن — جدولي</title><link rel="stylesheet" href="theme.css?v=28">
-<script src="theme.js"></script>
+<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="tokens.css?v=50" /><link rel="stylesheet" href="panel.css?v=50"><link rel="stylesheet" href="cursor.css?v=50"><link rel="stylesheet" href="motion.css?v=50"><title>لوحة الأدمن — جدولي</title><link rel="stylesheet" href="theme.css?v=50">
+<script src="theme.js?v=50"></script>
 </head><body>
 <a class="skip" href="#main">تخطي إلى المحتوى الرئيسي</a>
 <div class="desk" id="app" hidden>
@@ -68,7 +68,7 @@
   <div class="cd-btns"><button type="button" class="btn ghost" id="cd-no">رجوع</button><button type="button" class="btn bad" id="cd-yes"></button></div></div></dialog>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js"></script><script src="js/catalog.js?v=2"></script><script src="js/common.js"></script>
+<script src="js/config.js?v=50"></script><script src="js/catalog.js?v=50"></script><script src="js/common.js?v=50"></script>
 <script>
 const J = window.Jadwaly, $ = (id) => document.getElementById(id), esc = J.esc, sb = J.sb;
 const label = { pending: "بانتظار", confirmed: "مؤكد", rejected: "مرفوض" };
@@ -176,7 +176,7 @@ async function loadAll() {
   if (firstLoad) { firstLoad = false; if (pend) filter = "pending"; }
   renderOrders();
 
-  $("plist").innerHTML = products.map((x) => `<div class="row${x.active ? "" : " off"}" data-edit="${x.id}" role="button" tabindex="0" aria-label="تعديل ${esc(x.name)}${x.active ? "" : " (مخفي عن الموقع)"}">${x.image_url ? `<img src="${esc(x.image_url)}" alt="" loading="lazy">` : ""}<div><b>${esc(x.name)}</b><small>${types[x.type] || x.type} — <span class="nw">${x.price != null ? J.fmt.format(x.price) + " ج.م" : "بدون سعر"}</span>${x.active ? "" : " (مخفي)"}</small></div><span class="btn ghost sm" aria-hidden="true">تعديل</span></div>`).join("") || '<div class="empty" style="grid-column:1/-1">مفيش منتجات لسه. اضغطي «إضافة منتج» للبداية.</div>';
+  $("plist").innerHTML = products.map((x) => `<div class="row${x.active ? "" : " off"}" data-edit="${x.id}" role="button" tabindex="0" aria-label="تعديل ${esc(x.name)}${x.active ? "" : " (مخفي عن الموقع)"}">${x.image_url ? `<img src="${esc(x.image_url)}" alt="" loading="lazy">` : ""}<div><b>${esc(x.name)}</b><small>${types[x.type] || esc(x.type)} — <span class="nw">${x.price != null ? J.fmt.format(x.price) + " ج.م" : "بدون سعر"}</span>${x.active ? "" : " (مخفي)"}</small></div><span class="btn ghost sm" aria-hidden="true">تعديل</span></div>`).join("") || '<div class="empty" style="grid-column:1/-1">مفيش منتجات لسه. اضغطي «إضافة منتج» للبداية.</div>';
 
   $("customers").innerHTML = `<div class="list">${cust.map((x) => `<article class="card"><header><h3>${esc(x.full_name) || "—"}</h3>${x.is_admin ? '<span class="tag confirmed">أدمن</span>' : ""}</header><div class="meta">${x.phone ? `<a dir="ltr" href="tel:${esc(x.phone)}">${esc(x.phone)}</a>` : ""}<span>سجّلت في ${date(x.created_at)}</span></div></article>`).join("") || '<div class="empty">مفيش عميلات لسه.</div>'}</div>`;
   return true;
@@ -260,7 +260,7 @@ const save = async () => {
   if (price !== null && (isNaN(price) || price < 0)) return fail($("p-price"), "السعر لازم يكون رقم صحيح.");
   if (!$("p-img").value.trim() && !$("p-file").files[0]) return fail($("p-img"), "الصورة مطلوبة: حطي رابط أو ارفعي صورة.");
   const url = $("p-url").value.trim();
-  if (url && !/^https?:\/\
+  if (url && !/^https?:\/\//i.test(url)) return fail($("p-url"), "رابط التحميل لازم يبدأ بـ https://");
   setSaving(true);
   let img = $("p-img").value.trim(); const f = $("p-file").files[0];
   if (f) {

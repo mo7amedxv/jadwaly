@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
-<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="tokens.css?v=1" /><link rel="stylesheet" href="panel.css?v=4"><link rel="stylesheet" href="cursor.css?v=11"><link rel="stylesheet" href="motion.css?v=3"><title>حسابي — جدولي</title><link rel="stylesheet" href="theme.css?v=26">
-<script src="theme.js"></script>
+<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="tokens.css?v=50" /><link rel="stylesheet" href="panel.css?v=50"><link rel="stylesheet" href="cursor.css?v=50"><link rel="stylesheet" href="motion.css?v=50"><title>حسابي — جدولي</title><link rel="stylesheet" href="theme.css?v=50">
+<script src="theme.js?v=50"></script>
 </head><body>
 <a class="skip" href="#app">تخطي إلى المحتوى الرئيسي</a>
 <header class="top">
@@ -15,7 +15,7 @@
 </main>
 <div id="toast" class="acct-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js"></script><script src="js/catalog.js?v=2"></script><script src="js/common.js"></script>
+<script src="js/config.js?v=50"></script><script src="js/catalog.js?v=50"></script><script src="js/common.js?v=50"></script>
 <script>
 const J = window.Jadwaly, $ = (id) => document.getElementById(id), esc = J.esc;
 const label = { pending: "بانتظار التحويل", confirmed: "تم التأكيد", rejected: "مرفوض" };
@@ -23,7 +23,7 @@ let tt;
 const toast = (m, err) => { const t = $("toast"); t.textContent = m; t.className = "acct-toast show" + (err ? " err" : ""); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); };
 $("out").onclick = async () => { await J.signOut(); location.href = "index.html"; };
 
-const links = new Map(), isUrl = (u) => !!u && /^https?:\/\
+const links = new Map(), isUrl = (u) => !!u && /^https?:\/\//i.test(u);
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 function steps(status, free) {

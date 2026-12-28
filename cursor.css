@@ -1,8 +1,4 @@
 
-.scroll-track { height: 3px; }
-.scroll-thumb { transition: background-color .2s ease, margin-right .12s ease-out, width .2s ease; }
-
-
 * { scroll-snap-type: none !important; }
 
 

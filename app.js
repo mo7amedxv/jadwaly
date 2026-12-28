@@ -1,4 +1,3 @@
-const whatsappNumber = "201221339731"; 
 
 
 

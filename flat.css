@@ -7,7 +7,7 @@
 .section-title .heading::after,.faq-intro .heading::after{display:none}
 
 
-.step,.tcard,.tips-card,.faq-list,.cta-inline-row,.article-card,.stats-container{box-shadow:none;border:var(--f-line);border-radius:var(--f-r-card)}
+.step,.tcard,.tips-card,.faq-list,.stats-container{box-shadow:none;border:var(--f-line);border-radius:var(--f-r-card)}
 .tcard::before{display:none}
 
 

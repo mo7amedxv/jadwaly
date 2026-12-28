@@ -217,11 +217,6 @@ body :is(#pdfs, #courses, .faq-section) {
 body .hero-hl {
   box-shadow: none;
 }
-body .cta-reg__hl {
-  box-shadow: none;
-  background: none;
-  text-decoration: none;
-}
 body .m-band {
   border-radius: 16px;
 }
@@ -712,9 +707,6 @@ body .tips-text {
   max-width: 65ch;
   line-height: 1.95;
 }
-body .sf-dev-role {
-  color: var(--c-on-band-2);
-}
 body .sf-top {
   display: block;
 }
@@ -729,23 +721,6 @@ body .sf-brand {
   border: 0;
   padding: 0;
   margin: 0;
-}
-body .sf-dev {
-  display: block;
-  margin-block-start: 32px;
-  padding-block-start: 20px;
-  border: 0;
-  border-block-start: 1px solid #ffffff1f;
-}
-body .sf-dev-id {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-body .sf-dev-mark,
-body .sf-dev-photo {
-  width: 52px;
-  height: 52px;
 }
 body .site-footer :is(.sf-col a, .sf-dev-social a, .sf-up) {
   display: inline-block;
@@ -1044,20 +1019,6 @@ body .site-footer .sf-main > * {
 }
 body .site-footer .sf-about {
   max-width: 32ch;
-}
-body .site-footer .sf-dev {
-  display: block;
-  width: 100%;
-  background: #fff;
-  border-radius: 16px;
-  padding: 14px 20px !important;
-  margin: 0;
-}
-body .site-footer .sf-dev-id {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
 }
 body .site-footer .sf-bottom {
   display: flex;
@@ -1432,24 +1393,6 @@ body .tips-section .tips-card {
 body .tips-section .tips-title {
   font-size: 1.15rem !important;
 }
-
-
-body .site-footer .sf-dev-id {
-  justify-content: flex-start;
-}
-body .site-footer .sf-dev-social {
-  display: flex;
-  gap: 8px;
-}
-body .site-footer .sf-dev-social a {
-  padding: 6px 16px;
-  border-radius: 10px;
-  background: #f5f1ec;
-  text-decoration: none !important;
-}
-body .site-footer .sf-dev-social a::after {
-  display: none;
-}
 body .site-footer .sf-up {
   display: inline-flex;
   align-items: center;
@@ -1464,29 +1407,6 @@ body .site-footer .sf-up svg {
 }
 body .site-footer .sf-bottom {
   margin-top: 8px;
-}
-body .site-footer .sf-dev-id p {
-  flex: 1;
-  display: grid !important;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  column-gap: 16px;
-  margin: 0;
-}
-body .site-footer .sf-dev-name,
-body .site-footer .sf-dev-role {
-  grid-column: 1;
-}
-body .site-footer .sf-dev-social {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-}
-@media (max-width: 600px) {
-  body .site-footer .sf-dev-social {
-    grid-column: 1;
-    grid-row: auto;
-    margin-top: 8px;
-  }
 }
 body .site-footer a.sf-up {
   display: inline-flex !important;
@@ -1566,69 +1486,7 @@ body #articles .tips-card {
     display: inline-block !important;
   }
 }
-
-
-body .cta-reg__chip {
-  box-shadow: 0 2px 10px rgba(39, 33, 37, 0.06);
-  border: 1px solid var(--c-line);
-  font-weight: 600;
-}
-body .cta-reg__check {
-  background: var(--c-ok-bg);
-  color: var(--c-ok);
-}
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    body .cta-reg__chip {
-      animation: chip-in linear both;
-      animation-timeline: view();
-      animation-range: entry 20% entry 90%;
-    }
-    @keyframes chip-in {
-      from {
-        opacity: 0;
-        translate: 0 8px;
-      }
-    }
-  }
-}
-
-
-body .site-footer .sf-dev {
-  padding: 24px !important;
-  color: var(--c-text);
-}
-.sf-pitch {
-  margin-block-end: 20px;
-}
-body .site-footer .sf-pitch h3 {
-  margin: 0 0 6px;
-  font-size: 1.25rem;
-  color: var(--c-text);
-}
-body .site-footer .sf-pitch p {
-  margin: 0 0 14px;
-  max-width: 58ch;
-  line-height: 1.9;
-  color: var(--c-text-2);
-}
-body .site-footer a.sf-contact-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding-inline: 20px;
-  border-radius: 12px;
-  border: 1px solid var(--c-action) !important;
-  color: var(--c-action) !important;
-  font-weight: 600;
-  text-decoration: none;
-}
-body .site-footer a.sf-contact-btn:hover {
-  background: var(--c-soft);
-}
-body .site-footer a.sf-contact-btn:focus-visible {
-  outline: 3px solid var(--c-focus);
-  outline-offset: 2px;
 }
 
 
@@ -1866,9 +1724,6 @@ body .cta-reg::before {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M0 64C240 64 420 0 720 0S1200 64 1440 64Z'/%3E%3C/svg%3E")
     center/100% 100% no-repeat;
   pointer-events: none;
-}
-body .cta-reg__arch {
-  background: #fff;
 }
 @media (max-width: 700px) {
   body .cta-reg {
