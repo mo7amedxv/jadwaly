@@ -1,4 +1,3 @@
-
 window.JADWALY_CONFIG = {
   SUPABASE_URL: "https://dzgercpjtvxnshcxplnp.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_I9C5azpqZaxvH76eXPvjpw_GFjoTch_",
