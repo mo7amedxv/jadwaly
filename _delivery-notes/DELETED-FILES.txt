@@ -1,3 +1,0 @@
-Delete this file from D:\jadwaly (extracting a ZIP cannot delete it):
-
-counters.js      (its code is now at the end of app.js)
