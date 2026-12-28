@@ -4,6 +4,8 @@ Audit date: 2026-12-28
 
 Status update: this report was produced before the CSS consolidation pass. `cursor.css`, `motion.css`, and `variant-b.css` were subsequently merged into `theme.css` and removed from the repository. The original audit conclusions remain part of the historical evidence, but the consolidation status should be read from the current CSS loading and file structure.
 
+Status update 2026-12-28: `flat.css` was subsequently merged into the end of `style.css`, so the CSS layer is now shared by the storefront, login, and product pages while account and admin remain isolated from those rules. `flat.css` was removed and no account/admin stylesheet loading changed.
+
 ## Scope and method
 
 This is a read-only investigation of the local repository at `d:\jadwaly`. No file was deleted, renamed, moved, or rewritten. Git operations were read-only: repository status, branch, remotes, and tracked files were inspected. No commit, push, pull, merge, or remote modification was performed.
@@ -45,10 +47,6 @@ CSS layers are loaded in order:
 - `tokens.css`
 - `style.css`
 - `panel.css` or `product.css` where applicable
-- `cursor.css`
-- `motion.css`
-- `flat.css`
-- `variant-b.css`
 - `theme.css`
 
 Assets are stored in:
@@ -108,10 +106,6 @@ This file is not safe to delete from the static repository without a real browse
 - `tokens.css` - Shared color and design tokens loaded on all pages.
 - `panel.css` - Required styling for account and admin pages.
 - `product.css` - Required styling for `product.html`.
-- `cursor.css` - Loaded on all pages.
-- `motion.css` - Loaded on all pages.
-- `flat.css` - Loaded on all pages.
-- `variant-b.css` - Loaded on all pages.
 - `theme.css` - The final theme layer loaded on every page; also defines the active Cairo/Poppins/JD font families.
 
 ### Images

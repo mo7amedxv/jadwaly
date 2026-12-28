@@ -78,7 +78,6 @@ If you're picking this project up to maintain it, the sections you most need are
 ├── style.css           Landing, login and product-page styles
 ├── panel.css           Shared styles for account.html and admin.html
 ├── product.css         product.html styles
-├── flat.css            Flat visual refinements
 ├── theme.css           Final theme, interaction, motion and shared refinements
 │
 ├── fonts/              Readex Pro WOFF2 files
