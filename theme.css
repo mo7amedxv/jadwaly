@@ -1922,3 +1922,16 @@ body .site-footer .maker a:focus-visible { outline: 3px solid var(--c-focus); ou
 body .maker__links a { gap: 6px; }
 body .maker__links .icon { width: 18px; height: 18px; fill: currentColor; flex: none; }
 body .site-footer a.sf-up { background: transparent !important; }
+
+/* Curricula: titled row of flat chips */
+body .curricula-marquee { border: 0; padding: 40px 16px 0; }
+body .curricula-title { margin: 0 0 16px; text-align: center; font-weight: 700; font-size: 1.125rem; color: var(--c-text); }
+body .curricula-marquee .track { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+body .curricula-marquee .track span { gap: 10px; min-height: 48px; padding: 8px 18px; background: #fff; border: 1px solid var(--c-line); border-radius: 12px; }
+body .curricula-marquee .track span::after { display: none; }
+body .curricula-marquee .track span::before { margin: 0; flex: none; }
+@media (max-width: 640px) {
+  body .curricula-marquee { padding: 28px 12px 0; }
+  body .curricula-marquee .track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  body .curricula-marquee .track span { padding: 8px 6px; }
+}

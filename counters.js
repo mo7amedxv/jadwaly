@@ -17,7 +17,7 @@
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
-    }), { threshold: 0.6 });
+    }), { rootMargin: "0px 0px -10% 0px" });
 
     document.querySelectorAll(".stat-number").forEach((el) => {
       const text = el.textContent.trim(), end = toNumber(text);
