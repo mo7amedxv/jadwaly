@@ -2,6 +2,8 @@
 
 Audit date: 2026-12-28
 
+Status update: this report was produced before the CSS consolidation pass. `cursor.css`, `motion.css`, and `variant-b.css` were subsequently merged into `theme.css` and removed from the repository. The original audit conclusions remain part of the historical evidence, but the consolidation status should be read from the current CSS loading and file structure.
+
 ## Scope and method
 
 This is a read-only investigation of the local repository at `d:\jadwaly`. No file was deleted, renamed, moved, or rewritten. Git operations were read-only: repository status, branch, remotes, and tracked files were inspected. No commit, push, pull, merge, or remote modification was performed.

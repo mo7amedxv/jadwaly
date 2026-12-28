@@ -68,8 +68,6 @@ If you're picking this project up to maintain it, the sections you most need are
 │
 ├── app.js              Landing page: catalog rendering, sliders, marquee, counters, WhatsApp button
 ├── product.js          Builds the product detail page
-├── cursor.js           Custom cursor and scrollbars (fine pointers only)
-├── ctxmenu.js          Custom right-click menu
 │
 ├── js/
 │   ├── config.js       window.JADWALY_CONFIG: Supabase keys, phone numbers
@@ -80,8 +78,8 @@ If you're picking this project up to maintain it, the sections you most need are
 ├── style.css           Landing, login and product-page styles
 ├── panel.css           Shared styles for account.html and admin.html
 ├── product.css         product.html styles
-├── motion.css          Hero entrance and page transitions
-├── cursor.css          Cursor and scrollbar styles
+├── flat.css            Flat visual refinements
+├── theme.css           Final theme, interaction, motion and shared refinements
 │
 ├── fonts/              Readex Pro WOFF2 files
 └── imgs/               Logo, favicon, hero and login images, og-image.png
@@ -186,7 +184,7 @@ The live site is at `https://mo7amedxv.github.io/jadwaly/` (the same URL appears
 
 - **Products:** manage the live catalog from `admin.html`. Only touch `js/catalog.js` for the offline fallback.
 - **New product type:** add it to the `<select>` in `admin.html`, add a section and a `fill(...)` call in `index.html` and `app.js`, and extend the `typeLabel` and `typeAnchor` maps in `product.js`.
-- **Cache busting:** a few assets are versioned by hand with query strings — `cursor.js` and `cursor.css` (`?v=7`), `motion.css` (`?v=2`), `style.css` (`?v=9`). If you change one, bump the number in every HTML file that references it.
+- **Cache busting:** a few assets are versioned by hand with query strings — `style.css` and `theme.css`. If you change one, bump the number in every HTML file that references it.
 - **Changing the WhatsApp number:** `js/config.js` is the intended source, but the number is also hard-coded on 10 lines of `index.html`, 2 lines of `product.html`, in an unused constant at the top of `app.js`, and as a fallback in `ctxmenu.js`. Search for it and update all of them.
 - **Rendering data:** anything that comes from the database goes through `Jadwaly.esc()` before it's interpolated into a template string. Keep it that way.
 - **Testing:** there are no automated tests and no CI. Click through `index.html`, `product.html`, `login.html`, `account.html` and `admin.html`, with and without Supabase configured, on a phone-sized viewport and a desktop one.

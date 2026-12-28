@@ -1,8 +1,0 @@
-
-* { scroll-snap-type: none !important; }
-
-
-::selection { background: rgba(192, 24, 90, .16); }
-
-.login-page .side ::selection,
-:is(.cta-reg__btn, .hero-btn-primary, .svc-btn, .pcard--featured .pcard-btn)::selection { background: rgba(255, 255, 255, .24); }

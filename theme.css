@@ -1,3 +1,33 @@
+* { scroll-snap-type: none !important; }
+
+::selection { background: rgba(192, 24, 90, .16); }
+
+.login-page .side ::selection,
+:is(.cta-reg__btn, .hero-btn-primary, .svc-btn, .pcard--featured .pcard-btn)::selection { background: rgba(255, 255, 255, .24); }
+
+:root { --mo-ease: cubic-bezier(.2, .8, .2, 1); }
+
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: mo-vt-out .2s ease both; }
+::view-transition-new(root) { animation: mo-vt-in .35s var(--mo-ease) both; }
+@keyframes mo-vt-out { to { opacity: 0; } }
+@keyframes mo-vt-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+.cta-reg{background-color:var(--c-white)}
+.pcard-media,.pd-media,.tcard-avatar,.pcard.is-skeleton{background-color:var(--c-section)}
+
+.section-title .tag,.faq-intro .tag,.tag,.tips-cat,.m-k{color:var(--c-text-2)}
+.tag,.pd-tag,.pd-badge{background:var(--c-section);color:var(--c-text-2)}
+.section-title .tag::before,.faq-intro .tag::before,.heading::before,.pd-section h2::after,.login-page h1::after,.tips-card::before,.tips-card:nth-child(even)::before{display:none}
+.stat-icon,.svc-ico,.step-num{background:var(--c-section);color:var(--c-text)}
+.stat-icon .icon,.m-row svg,.m-band svg,.steps-help a{color:var(--c-text-2)}
+.curricula-marquee .ic,.chips .ic{stroke:var(--c-muted)}
+.curricula-marquee .track span:not(:last-child)::after,.m-path li::before,.login-page .side li::before{background:var(--c-control)}
+.pd-rcard span{color:var(--c-text-2)}
+.faq-section .faq-list summary::after{color:var(--c-text-2)}
 
 @font-face {
   font-family: "JD Display";
