@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
-<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="tokens.css?v=1" /><link rel="stylesheet" href="panel.css?v=4"><link rel="stylesheet" href="cursor.css?v=11"><link rel="stylesheet" href="motion.css?v=3"><title>لوحة الأدمن — جدولي</title><link rel="stylesheet" href="theme.css?v=26">
+<link rel="shortcut icon" href="imgs/fav.avif"><link rel="stylesheet" href="tokens.css?v=1" /><link rel="stylesheet" href="panel.css?v=4"><link rel="stylesheet" href="cursor.css?v=11"><link rel="stylesheet" href="motion.css?v=3"><title>لوحة الأدمن — جدولي</title><link rel="stylesheet" href="theme.css?v=28">
 <script src="theme.js"></script>
 </head><body>
 <a class="skip" href="#main">تخطي إلى المحتوى الرئيسي</a>
@@ -74,12 +74,12 @@ const J = window.Jadwaly, $ = (id) => document.getElementById(id), esc = J.esc, 
 const label = { pending: "بانتظار", confirmed: "مؤكد", rejected: "مرفوض" };
 const types = { pdf: "ملف", course: "كورس", school: "تقوية", extra: "دورات" };
 let products = [], orders = [], filter = "all", firstLoad = true;
-const busy = new Map(); // id → { sel, text } للطلبات اللي لسه بتتنفذ
+const busy = new Map(); 
 $("out").onclick = async () => { await J.signOut(); location.href = "index.html"; };
 let tt;
 const toast = (m, err) => { const t = $("toast"); t.textContent = m; t.className = "show" + (err ? " err" : ""); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), err ? 6000 : 2600); };
 
-/* in-page confirm (replaces the browser's confirm()) */
+
 const ask = (title, text, yes) => new Promise((res) => {
   const d = $("cd"); $("cd-t").textContent = title; $("cd-d").textContent = text; $("cd-yes").textContent = yes;
   const done = (v) => { d.close(); d.onclose = null; res(v); };
@@ -88,13 +88,13 @@ const ask = (title, text, yes) => new Promise((res) => {
   d.showModal(); $("cd-no").focus();
 });
 
-/* editor dialog */
+
 let lastFocus = null, snapshot = "", saving = false;
 const formState = () => JSON.stringify([...$("pf").querySelectorAll("input,select,textarea")].map((el) => el.type === "checkbox" ? el.checked : el.value));
 const focusables = () => [...$("pf").querySelectorAll("button,input:not([type=hidden]),select,textarea")].filter((el) => !el.disabled && el.offsetParent !== null);
 const openEditor = (p) => { lastFocus = document.activeElement; fillForm(p); snapshot = formState(); $("pf").classList.add("open"); $("scrim").hidden = false; document.body.classList.add("lock"); $("p-name").focus(); };
 const closeEditor = () => { $("pf").classList.remove("open"); $("scrim").hidden = true; document.body.classList.remove("lock"); (document.contains(lastFocus) ? lastFocus : $("pnew2")).focus(); };
-// closing by hand: never while saving, and ask before dropping edits
+
 const requestClose = async () => {
   if (saving || $("cd").open) return;
   if (formState() !== snapshot && !(await ask("تجاهل التعديلات؟", "التغييرات اللي عملتيها لسه ما اتحفظتش.", "تجاهل"))) return;
@@ -110,7 +110,7 @@ document.addEventListener("keydown", (e) => {
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
-/* tabs */
+
 const titles = { orders: "الطلبات", products: "المنتجات", customers: "العميلات" };
 document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => {
   document.querySelectorAll(".tabs button").forEach((x) => { if (x === b) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
@@ -162,7 +162,7 @@ async function loadAll() {
   if (o.error || p.error || c.error) {
     toast("حصلت مشكلة في تحميل البيانات. حدّثي الصفحة.", true);
     if (firstLoad) ["orders", "plist", "customers"].forEach((k) => ($(k).innerHTML = '<div class="empty" role="alert">مقدرناش نحمّل البيانات. <button type="button" class="btn ghost sm" onclick="location.reload()">إعادة المحاولة</button></div>'));
-    return false; // نسيب آخر بيانات صحيحة ظاهرة
+    return false; 
   }
   orders = o.data || []; products = p.data || []; const cust = c.data || [];
   const conf = orders.filter((x) => x.status === "confirmed");
@@ -213,12 +213,12 @@ $("orders").onclick = async (e) => {
   toast(done);
   const leaves = del || (filter !== "all" && filter !== s);
   if (leaves && cardOf(id)) await flash(cardOf(id));
-  // العملية نجحت: نحدّث القايمة محليًا حتى لو إعادة التحميل فشلت
+  
   if (del) orders = orders.filter((x) => String(x.id) !== id);
   else orders.forEach((x) => { if (String(x.id) === id) x.status = s; });
   busy.delete(id);
   if (!(await loadAll())) { renderOrders(); toast(done + "، بس البيانات ما اتحدّثتش. حدّثي الصفحة.", true); }
-  // التركيز: نفس الطلب لو لسه ظاهر، وإلا اللي بعده، وإلا عنوان القسم
+  
   const a = document.activeElement;
   if ($("orders").hidden || (a !== document.body && !$("orders").contains(a))) return;
   const cards = [...$("orders").querySelectorAll(".card[data-o]")];
@@ -260,7 +260,7 @@ const save = async () => {
   if (price !== null && (isNaN(price) || price < 0)) return fail($("p-price"), "السعر لازم يكون رقم صحيح.");
   if (!$("p-img").value.trim() && !$("p-file").files[0]) return fail($("p-img"), "الصورة مطلوبة: حطي رابط أو ارفعي صورة.");
   const url = $("p-url").value.trim();
-  if (url && !/^https?:\/\//i.test(url)) return fail($("p-url"), "رابط التحميل لازم يبدأ بـ https://");
+  if (url && !/^https?:\/\
   setSaving(true);
   let img = $("p-img").value.trim(); const f = $("p-file").files[0];
   if (f) {
@@ -276,7 +276,7 @@ const save = async () => {
   const res = id ? await sb.from("products").update(row).eq("id", id).select("id").single() : await sb.from("products").insert(row).select("id").single();
   if (res.error) { setSaving(false); console.error(res.error); return (msg.textContent = "تعذر حفظ المنتج. راجع البيانات وحاول مرة أخرى."); }
   id = res.data.id;
-  // keep the new id and uploaded image so a retry updates this product instead of inserting a copy
+  
   $("p-id").value = id; $("p-img").value = img; $("p-file").value = "";
   const sec = await sb.from("product_secrets").upsert({ product_id: id, delivery_url: url || null });
   setSaving(false);

@@ -1,4 +1,4 @@
-/* قائمة الموبايل: فتح/إغلاق + إمكانية الوصول */
+
 (function () {
   "use strict";
 
@@ -42,7 +42,7 @@
     });
   }
 
-  // أي ضغطة على لينك داخل القائمة تقفلها
+  
   nav.addEventListener("click", function (e) {
     if (e.target.closest("a")) setOpen(false, false);
   });
@@ -55,7 +55,7 @@
       return;
     }
 
-    // نخلّي التاب يلف جوّه القائمة
+    
     if (e.key === "Tab") {
       var items = nav.querySelectorAll("a[href], button");
       if (!items.length) return;
@@ -71,14 +71,14 @@
     }
   });
 
-  // لو الشاشة كبرت (مثلاً لفّ الموبايل) نقفل القائمة
+  
   function onResize(e) {
     if (e.matches) setOpen(false, false);
   }
   if (desktop.addEventListener) desktop.addEventListener("change", onResize);
   else desktop.addListener(onResize);
 
-  // الرجوع بزرار Back (bfcache)
+  
   window.addEventListener("pageshow", function () {
     html.classList.remove("nav-open");
     btn.setAttribute("aria-expanded", "false");

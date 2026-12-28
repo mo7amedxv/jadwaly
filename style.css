@@ -232,7 +232,7 @@ header ul {
   border-radius: var(--radius-sm);
 }
 
-/* ===== Products ===== */
+
 
 .section-sub {
   color: var(--c-text-2);
@@ -473,7 +473,7 @@ header ul {
   }
 }
 
-/* Small screens: the grids become swipeable rows */
+
 @media (max-width: 859px) {
   #courses-grid,
   #school-grid,
@@ -541,7 +541,7 @@ header ul {
   }
 }
 
-/* Small screens: swipeable row, same as product cards */
+
 @media (max-width: 899px) {
   .testimonials-grid {
     display: flex;
@@ -966,7 +966,7 @@ html {
   }
 }
 
-/* ===== Light refresh ===== */
+
 
 header {
   border-bottom: 1px solid color-mix(in srgb, var(--c-text) 6%, transparent);
@@ -1090,7 +1090,7 @@ header {
 
   .pcard:hover,
 }
-/* ===== الأسئلة الشائعة ===== */
+
 .faq-section {
   padding: 70px 0;
   background: var(--c-white);
@@ -1241,7 +1241,7 @@ header {
     animation: none;
   }
 }
-/* ===== رؤى تربوية ونصائح للأهل ===== */
+
 .tips-section {
   padding: 60px 0;
 }
@@ -1310,9 +1310,9 @@ header {
   }
 }
 
-/* ================= redesign: العناوين + الأسئلة الشائعة ================= */
 
-/* ===== العناوين ===== */
+
+
 .section-title {
   text-align: start;
   max-width: 46rem;
@@ -1375,7 +1375,7 @@ header {
   line-height: 1.7;
 }
 
-/* ===== الأسئلة الشائعة: قائمة مفتوحة بدل الكارت، من غير ترقيم ===== */
+
 .faq-layout {
   display: block;
   max-width: 52rem;
@@ -1445,7 +1445,7 @@ header {
   }
 }
 
-/* ================= redesign: صفحة الدخول ================= */
+
 .login-page {
   margin: 0;
   min-height: 100vh;
@@ -1685,7 +1685,7 @@ header {
   color: var(--c-text-2);
 }
 
-/* ================= redesign: كيف ندرّس + مركز الخدمات ================= */
+
 .method-section {
   padding-block: var(--space-xxl);
 }
@@ -1845,7 +1845,7 @@ header {
     border-inline-start: 2px dashed var(--c-action);
   }
 }
-/* ================= redesign: كروت المنتجات ================= */
+
 .pcard {
   box-shadow: none;
   border: 1px solid var(--c-line);
@@ -1897,7 +1897,7 @@ header {
   }
 }
 
-/* ================= redesign: المدونة بالعرض (نفس تصميم الكارت القديم) ================= */
+
 .tips-grid {
   display: flex;
   gap: var(--space-lg);
@@ -1907,7 +1907,7 @@ header {
   padding: 0.75rem 0.25rem 1.5rem;
 }
 .tips-grid {
-  scrollbar-width: none; /* أزرار التنقل تحت الكروت بتغني عن الشريط */
+  scrollbar-width: none; 
 }
 .tips-grid::-webkit-scrollbar {
   display: none;
@@ -1921,7 +1921,7 @@ header {
   scroll-snap-align: start;
 }
 
-/* سكشن التقوية المدرسية: سكرول جانبي على كل الشاشات */
+
 #school-grid {
   display: flex;
   overflow-x: auto;
@@ -1940,7 +1940,7 @@ header {
   display: block;
 }
 
-/* صورة اللوحة الجانبية في صفحة الدخول */
+
 .login-page .side {
   position: relative;
   isolation: isolate;
@@ -1965,9 +1965,9 @@ header {
   }
 }
 
-/* ================= redesign: قائمة الموبايل (Drawer) ================= */
 
-/* على الديسكتوب: عناصر القائمة الجانبية مخفية */
+
+
 .menu-btn,
 .nav-overlay,
 .nav-head,
@@ -1976,7 +1976,7 @@ header {
 }
 
 @media (max-width: 768px) {
-  /* زرار الهامبرجر */
+  
   .menu-btn {
     display: flex;
     flex-direction: column;
@@ -2029,7 +2029,7 @@ header {
     outline-offset: 2px;
   }
 
-  /* الطبقة الشفافة ورا القائمة */
+  
   .nav-overlay {
     display: block;
     position: fixed;
@@ -2043,7 +2043,7 @@ header {
       visibility 0s linear 0.3s;
   }
 
-  /* القائمة نفسها: تنزلق من اليمين */
+  
   .site-nav {
     position: fixed;
     top: 0;
@@ -2084,7 +2084,7 @@ header {
     transition-delay: 0s;
   }
 
-  /* رأس القائمة */
+  
   .nav-head {
     display: flex;
     align-items: center;
@@ -2141,7 +2141,7 @@ header {
     background-color: var(--c-action-hover);
   }
 
-  /* الروابط */
+  
   .site-nav ul {
     flex-direction: column;
     text-align: start;
@@ -2187,7 +2187,7 @@ header {
     transform: translateX(-4px) rotate(45deg);
   }
 
-  /* زرار واتساب في آخر القائمة */
+  
   header .site-nav .nav-cta {
     display: flex;
     align-items: center;
@@ -2218,7 +2218,7 @@ header {
     margin-bottom: var(--space-xl);
   }
 
-  /* ظهور الروابط واحد ورا التاني */
+  
   .site-nav li {
     opacity: 0;
     transform: translateX(18px);
@@ -2261,7 +2261,7 @@ header {
   }
 }
 
-/* ================= منتج واحد في السكشن: عرض كامل في النص، من غير سكرول بار ================= */
+
 :is(#pdf-grid, #courses-grid, #school-grid, #extra-grid).is-single {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2301,7 +2301,7 @@ header {
   }
 }
 
-/* ================= redesign: مركز الخدمات (نموذجين) ================= */
+
 .svc-section {
   padding-block: var(--space-xxl);
   background: var(--c-section);
@@ -2315,7 +2315,7 @@ header {
   margin-inline: auto;
 }
 
-/* --- الاختيار --- */
+
 .svc-side {
   display: flex;
   flex-direction: column;
@@ -2407,7 +2407,7 @@ header {
   font-size: 1.1rem;
 }
 
-/* --- النموذج --- */
+
 .svc-form {
   position: relative;
   padding: 0;
@@ -2508,7 +2508,7 @@ header {
   box-shadow: 0 0 0 3px var(--c-err-bg) !important;
 }
 
-/* خيارات الاختيار السريع */
+
 .svc-chips {
   display: flex;
   flex-wrap: wrap;
@@ -2587,7 +2587,7 @@ header {
   outline-offset: 2px;
 }
 
-/* سهم صغير من الاختيار النشط ناحية النموذج */
+
 @media (min-width: 861px) {
   .svc-tabs [role="tab"].on::after {
     content: "";
@@ -2672,7 +2672,7 @@ header {
   }
 }
 
-/* Colors for the small horizontal-card scroll indicators. */
+
 :root {
   color-scheme: light;
   --sb-thumb: color-mix(in srgb, var(--c-text) 45%, transparent);
@@ -2680,8 +2680,8 @@ header {
   --sb-track: color-mix(in srgb, var(--c-text) 5%, transparent);
 }
 
-/* ================= CTAs ================= */
-/* 1) سطر خفيف قبل الملفات */
+
+
 .cta-inline-row {
   display: flex;
   align-items: center;
@@ -2715,7 +2715,7 @@ header {
   color: var(--c-action);
 }
 
-/* 2) شريط غامق صغير قبل الخدمات */
+
 .cta-bar-box {
   display: flex;
   align-items: center;
@@ -2788,7 +2788,7 @@ header {
   }
 }
 
-/* SVG icons (replace Font Awesome) */
+
 .icon {
   display: inline-block;
   width: 1em;
@@ -2799,7 +2799,7 @@ header {
   box-sizing: border-box;
 }
 
-/* ================= CTA: التسجيل (قبل الفوتر) ================= */
+
 .cta-reg {
   --cta-accent: var(--c-action);
   position: relative;
@@ -2902,7 +2902,7 @@ header {
   color: var(--cta-accent);
 }
 
-/* المرئي: قوس (زي صورة الهيرو) + كارت صفحة الحساب */
+
 .cta-reg__visual {
   position: relative;
   width: min(100%, 20rem);
@@ -3060,7 +3060,7 @@ header {
   .cta-reg__btn:hover,
 }
 
-/* ================= الفوتر ================= */
+
 .site-footer {
   background-color: var(--c-band);
   color: var(--c-line);
@@ -3073,7 +3073,7 @@ header {
   gap: var(--space-xxl);
   padding-block: var(--space-xl) var(--space-lg);
 }
-/* المطوّر على اليمين، وجدولي ولينكاته الناحية التانية */
+
 .sf-dev { grid-column: 1; grid-row: 1; }
 .sf-main { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(3, 1fr); align-content: start; gap: var(--space-lg) var(--space-md); }
 .sf-main .sf-brand { grid-column: 1 / -1; padding-bottom: var(--space-lg); border-bottom: 1px solid color-mix(in srgb, var(--c-white) 12%, transparent); }
@@ -3102,13 +3102,12 @@ header {
 .sf-col a:hover {
   color: var(--c-white);
 }
-/* عمود المطوّر: رسالة من صاحب الشغل */
-/* ===== بورتريه المطوّر =====
-   --face-y: مكان الوش في الصورة (٠٪ = فوق، ١٠٠٪ = تحت)، و --face-zoom: قد إيه مقرّبة */
+
+
 .sf-dev {
-  --face-y: 10%;       /* object-position: أقل = يظهر أعلى الصورة (الشعر) كامل */
-  --face-zoom: 1.4;    /* ١ = من غير زووم */
-  --face-origin: 6%;   /* نقطة الارتكاز: ٠٪ = مفيش قص من فوق خالص، وكل ما تزيد بيتقص فراغ أكتر (وشعر لو زادت) */
+  --face-y: 10%;       
+  --face-zoom: 1.4;    
+  --face-origin: 6%;   
   --sf-shape: 46% 54% 41% 59% / 37% 41% 59% 63%;
   --sf-ring: 53% 47% 56% 44% / 43% 37% 63% 57%;
   display: grid;
@@ -3118,11 +3117,11 @@ header {
   gap: .875rem;
   min-width: 0;
 }
-/* الهوية: صورة + اسم + لقب + لينكات كوحدة واحدة، والنص ملاصق للصورة ومتوسّط معاها */
+
 .sf-dev-id { grid-area: id; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: .5rem .9rem; width: 100%; margin: 0; text-align: start; }
 .sf-dev-id p { flex: 0 1 auto; min-width: 0; }
 
-/* الإطار: مساحة صغيرة للتوهج والحلقة جوه الـ layout عشان مفيش قص */
+
 .sf-dev-mark {
   --pw: 7.75rem;
   position: relative;
@@ -3134,7 +3133,7 @@ header {
   perspective: 520px;
   touch-action: manipulation;
 }
-/* الصورة جوه إطار بيقص: الإطار والظلال ثابتين، والزووم على الصورة نفسها */
+
 .sf-dev-photo {
   position: absolute;
   inset: 0;
@@ -3164,7 +3163,7 @@ header {
   transform: scale(var(--face-zoom));
   transform-origin: 50% var(--face-origin);
 }
-/* توهج وردي ناعم مزاح ناحية تحت/الطرف */
+
 .sf-dev-mark::before {
   content: "";
   position: absolute;
@@ -3178,7 +3177,7 @@ header {
   pointer-events: none;
   transition: opacity .5s ease, transform .6s cubic-bezier(.22, .8, .3, 1);
 }
-/* حلقة رفيعة مزاحة: بتظهر كهلال ورا الصورة */
+
 .sf-dev-mark::after {
   content: "";
   position: absolute;
@@ -3192,7 +3191,7 @@ header {
 }
 
 
-/* الرسالة: ديل الفقاعة فوق ناحية البداية، باتجاه الصورة */
+
 .sf-dev-bubble { grid-area: bubble; padding: 1rem 1.25rem 1.1rem; border-radius: 22px; border-start-start-radius: 6px; background: var(--c-soft); color: var(--c-text); font-size: 1rem; line-height: 1.75; }
 .sf-dev-hook { margin-bottom: .25rem; color: var(--c-text); font-size: clamp(1.25rem, 1.15rem + .4vw, 1.4375rem); font-weight: var(--fw-bold); line-height: 1.5; text-wrap: balance; }
 .sf-dev-bubble p { text-wrap: pretty; }
@@ -3205,7 +3204,7 @@ header {
 .sf-dev .sf-dev-cta:hover { background: var(--c-action-hover); }
 .sf-dev-social { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: .25rem; font-size: .9375rem; }
 .sf-dev .sf-dev-social a { padding-block: .25rem; color: var(--c-white); text-decoration: underline; text-decoration-color: var(--c-accent-on-dark); text-underline-offset: 5px; }
-/* ٢ و٦ بيلزقوا في بعض في الخط ده */
+
 #sf-year {
   font-family: Tahoma, Arial, sans-serif;
 }
@@ -3258,7 +3257,7 @@ header {
   }
 }
 
-/* ================= Responsive: الخطوات ================= */
+
 .step h3,
 .step p {
   text-wrap: pretty;
@@ -3267,7 +3266,7 @@ header {
   align-items: stretch;
 }
 
-/* تابلت صغير وموبايل: الخطوات تحت بعض بدل ٣ أعمدة ضيقة */
+
 @media (max-width: 760px) {
   .steps-section {
     padding-block: var(--space-lg);
@@ -3299,7 +3298,7 @@ header {
   }
 }
 
-/* ================= الهيدر: إعادة تصميم ================= */
+
 header {
   background-color: color-mix(in srgb, var(--c-white) 96%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--c-text) 6%, transparent);
@@ -3361,7 +3360,7 @@ header .site-nav a:focus-visible {
   header .site-nav li a:hover::after {
     transform: scaleX(1);
   }
-  /* "حسابي" كشارة صغيرة آخر القائمة */
+  
   header .site-nav li:last-child {
     margin-inline-start: var(--space-xs);
   }
@@ -3421,7 +3420,7 @@ header .site-nav a:focus-visible {
   .menu-btn {
     background-color: var(--c-section);
   }
-  /* زرار واتساب في القائمة: نص غامق على الأخضر (تباين أعلى) */
+  
   header .site-nav .nav-cta,
   header .site-nav .nav-cta:hover {
     color: var(--c-on-action);
@@ -3438,7 +3437,7 @@ header .site-nav a:focus-visible {
   }
 }
 
-/* ================= اللوجو: نفس اللوجو الأصلي كـ SVG ================= */
+
 .logo-svg {
   display: block;
   width: auto;
@@ -3472,8 +3471,8 @@ header .logo-svg {
   }
 }
 
-/* ================= layout-shift fixes ================= */
-/* reserve a card row while products load (JS fills the grids later) */
+
+
 .product-grid:empty {
   min-height: 22rem;
 }
@@ -3481,8 +3480,7 @@ header .logo-svg {
   min-height: 18rem;
 }
 
-/* single-product grids: keep the (invisible) slider indicator's space on phones,
-   so it does not collapse/expand when .is-single toggles */
+
 @media (max-width: 859px) {
   :is(#courses-grid, #school-grid, #extra-grid).is-single
     + .scroll-indicator-wrap {
@@ -3497,7 +3495,7 @@ header .logo-svg {
   }
 }
 
-/* ================= CTAs: بطاقات أكبر (مش سكشن كامل) ================= */
+
 .cta-inline-row,
 .cta-bar-box {
   border-radius: 24px;
@@ -3506,7 +3504,7 @@ header .logo-svg {
   margin-block: var(--space-xl);
 }
 
-/* 1) فاتحة، بلون الهوية */
+
 .cta-inline-row {
   background: var(--c-soft);
   border: 0;
@@ -3540,7 +3538,7 @@ header .logo-svg {
   color: var(--c-white);
 }
 
-/* 2) غامقة */
+
 .cta-bar-box p {
   font-size: var(--fs-title);
   line-height: 1.5;
@@ -3570,12 +3568,9 @@ header .logo-svg {
   }
 }
 
-/* =====================================================================
-   حياة أكتر (3 → 7): خلفيات باستيل + حواف مموّجة، تفاعلات، خطوات، شريط تقدم، زرار واتساب
-   كله transform/opacity بس عشان ما يرجّعش layout shift
-   ===================================================================== */
 
-/* ---------- 3) خلفيات باستيل + حواف مموّجة بين السكاشن ---------- */
+
+
 :root {
   --wv-h: clamp(20px, 3.2vw, 44px);
 }
@@ -3659,20 +3654,20 @@ header .logo-svg {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V30C1000 62 800 0 600 28S200 58 0 24Z'/%3E%3C/svg%3E")
     0 0 / 100% 100% no-repeat;
 }
-/* السكاشن اللي بادينجها صغير: مساحة للموجة فوق العنوان */
+
 :is(.steps-section, #pdfs, #courses, #school, #extra, .testimonials) {
   padding-top: calc(var(--space-lg) + var(--wv-h));
 }
 
-/* ---------- 4) تفاعلات صغيرة ---------- */
+
 .header-cta {
   position: relative;
 }
-/* السهم يتحرك عند الوقوف */
+
 .cta-inline-link .icon {
   transition: transform 200ms ease;
 }
-/* الأسئلة الشائعة تفتح بحركة ناعمة (المتصفحات اللي بتدعم ::details-content) */
+
 @media (prefers-reduced-motion: no-preference) {
   @supports selector(::details-content) {
     .faq-list {
@@ -3691,7 +3686,7 @@ header .logo-svg {
   }
 }
 
-/* ---------- 7) زرار واتساب عايم (موبايل بس) ---------- */
+
 .wa-float {
   display: none;
 }
@@ -3730,8 +3725,8 @@ header .logo-svg {
   }
 }
 
-/* ===== حقل كلمة السر: أيقونة عين (SVG) ===== */
-/* الأيقونة على الشمال والنص LTR بيبدأ من الشمال، فالمسافة لازم تكون على نفس الجنب */
+
+
 .login-page .pw input {
   padding: 0 1rem 0 3rem;
 }
@@ -3769,7 +3764,7 @@ header .logo-svg {
   display: block;
 }
 
-/* ===== أسهم السلايدر + مؤشر صغير (بدل الشريط الطويل) ===== */
+
 .slider-ctrl {
   display: flex;
   align-items: center;
@@ -3834,42 +3829,42 @@ header .logo-svg {
   will-change: transform;
 }
 
-/* ===== press feedback + no accidental selection on controls ===== */
-/* Controls only: never body text, prices, phone numbers, order codes or inputs. */
-:is(button, summary, [role="button"], .btn, .btn-primary, .cta-btn, .header-cta, .nav-cta, .hero-btn,
+
+
+:is(button, [role="button"], .btn, .btn-primary, .cta-btn, .header-cta, .nav-cta, .hero-btn,
     .pcard-btn, .svc-btn, .slider-btn, .cta-bar-btn, .cta-reg__btn, .menu-btn, .nav-close, .pd-btn) {
-  -webkit-tap-highlight-color: transparent; /* the blue/grey flash on tap */
+  -webkit-tap-highlight-color: transparent; 
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
-  touch-action: manipulation;               /* no double-tap delay; pinch-zoom still works */
+  touch-action: manipulation;               
   transition-property: transform, background-color, color, border-color, box-shadow, opacity;
   transition-duration: 0.15s;
   transition-timing-function: ease;
 }
-:is(button, summary, [role="button"], .btn, .btn-primary, .cta-btn, .header-cta, .nav-cta, .hero-btn,
+:is(button, [role="button"], .btn, .btn-primary, .cta-btn, .header-cta, .nav-cta, .hero-btn,
     .pcard-btn, .svc-btn, .slider-btn, .cta-bar-btn, .cta-reg__btn, .menu-btn, .nav-close, .pd-btn):active:not(:disabled, [aria-disabled="true"]) {
   transform: scale(0.96);
 }
-/* purely decorative bits */
+
 .icon, i[class*="fa-"], .pcard-badge, .pd-badge { -webkit-user-select: none; user-select: none; }
-/* form fields must always stay selectable (Safari breaks typing otherwise) */
+
 input, textarea, select, [contenteditable] { -webkit-user-select: text; user-select: text; }
 @media (prefers-reduced-motion: reduce) {
-  :is(button, summary, [role="button"], .btn, .btn-primary, .cta-btn, .header-cta, .nav-cta, .hero-btn,
+  :is(button, [role="button"], .btn, .btn-primary, .cta-btn, .header-cta, .nav-cta, .hero-btn,
       .pcard-btn, .svc-btn, .slider-btn, .cta-bar-btn, .cta-reg__btn, .menu-btn, .nav-close, .pd-btn):active:not(:disabled, [aria-disabled="true"]) {
     transform: none;
-    opacity: 0.8; /* feedback without motion */
+    opacity: 0.8; 
   }
 }
 
-/* ===== سلايدر الآراء: الكارت بيقف في النص والأسهم بتنقل كارت كارت ===== */
+
 @media (max-width: 899px) {
   .testimonials .container {
     container-type: inline-size;
   }
   .testimonials-grid {
-    /* عرض الشاشة كله (الكونتينر + البادينج بتاعه) عشان الكروت اللي جنب تبان */
+    
     --full: calc(100cqw + 2 * var(--space-md));
     --tw: min(calc(var(--full) * 0.8), 340px);
     --edge: calc((var(--full) - var(--tw)) / 2);
@@ -3887,7 +3882,7 @@ input, textarea, select, [contenteditable] { -webkit-user-select: text; user-sel
 
 @media (max-width: 640px) {
   .curricula-marquee .track span::after {
-    display: none; /* النقطة الفاصلة ملهاش لازمة لما السطور بتلف */
+    display: none; 
   }
 }
 
@@ -3895,7 +3890,7 @@ input, textarea, select, [contenteditable] { -webkit-user-select: text; user-sel
   .wa-float { transition: none; }
 }
 
-/* ---- color system: states and refinements ---- */
+
 header .site-nav a:active, header a[aria-current] { color: var(--c-action); }
 .svc-section { background: var(--c-white); }
 .faq-section { --wv-from: var(--c-white); }
@@ -3905,7 +3900,7 @@ header .site-nav a:active, header a[aria-current] { color: var(--c-action); }
 .svc-msg:not(.ok) { color: var(--c-err); }
 :focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
 .m-band .m-k { color: var(--c-accent-on-dark); }
-/* ---- color system: fixes from rendered review ---- */
+
 .header-cta, header a.header-cta { background-color: var(--c-action); color: var(--c-on-action); }
 .header-cta:hover, header a.header-cta:hover { background-color: var(--c-action-hover); color: var(--c-on-action); }
 header a.header-cta:active { background-color: var(--c-action-press); }

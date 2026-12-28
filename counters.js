@@ -1,4 +1,4 @@
-// Count the stats up once, the first time each enters the viewport. Final text is kept exactly.
+
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   const fmt = new Intl.NumberFormat("ar-EG");
@@ -25,7 +25,7 @@
       const view = document.createElement("span"), spoken = document.createElement("span");
       view.setAttribute("aria-hidden", "true");
       view.textContent = text;
-      spoken.textContent = text; // screen readers always get the final value
+      spoken.textContent = text; 
       spoken.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)";
       el.textContent = "";
       el.append(view, spoken);

@@ -11,7 +11,7 @@
   const detailsHref = (p) =>
     p.id ? `product.html?id=${encodeURIComponent(p.id)}` : `product.html?n=${encodeURIComponent(p.name)}`;
 
-  // يقبل مصفوفة أو نص كل سطر فيه ميزة
+  
   const toList = (v) => {
     if (Array.isArray(v)) return v.map((x) => String(x).trim()).filter(Boolean);
     if (typeof v === "string") return v.split(/\r?\n/).map((s) => s.replace(/^[-•*]\s*/, "").trim()).filter(Boolean);
@@ -97,7 +97,7 @@
     <div class="pd-bar">${hasPrice ? `<div class="pd-bar-info"><span>${esc(p.name)}</span><b>${J.fmt.format(p.price)} ج.م</b></div>` : `<span></span>`}<a class="pd-btn pd-btn-primary" href="${esc(buyHref)}">${label}</a></div>
   `;
 
-  // show the mobile buy bar only after the main actions scroll out of view
+  
   const bar = root.querySelector(".pd-bar"), actions = root.querySelector(".pd-actions");
   if (bar && actions) {
     if (!("IntersectionObserver" in window)) bar.classList.add("is-on");

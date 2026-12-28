@@ -1,7 +1,7 @@
-const whatsappNumber = "201221339731"; // used by js/common.js if needed
+const whatsappNumber = "201221339731"; 
 
-// Products come from js/common.js: the database when accounts are set up,
-// otherwise the built-in list in js/catalog.js.
+
+
 async function renderProducts() {
   const J = window.Jadwaly;
   const pdfGrid = document.getElementById("pdf-grid");
@@ -25,7 +25,7 @@ async function renderProducts() {
     const { products } = await J.loadProducts();
     const fill = (grid, type) => {
       const list = products.filter((p) => p.type === type);
-      // منتج واحد: بنشيل السكرول بار والكارت ياخد العرض كله في النص
+      
       grid.classList.toggle("is-single", list.length === 1);
       grid.innerHTML = list.length
         ? list.map(J.cardHTML).join("")
@@ -52,7 +52,7 @@ renderProducts();
 const SLIDER_ARROW = (d) =>
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
 
-// small controls under every horizontal slider: prev arrow, tiny progress pill, next arrow
+
 function initSlider(grid) {
   if (grid.dataset.slider) return;
   grid.dataset.slider = "1";
@@ -66,7 +66,7 @@ function initSlider(grid) {
     '<button type="button" class="slider-btn" data-dir="1" aria-label="التالي">' + SLIDER_ARROW("m15 6-6 6 6 6") + "</button>";
   grid.after(ctrl);
 
-  // wide screens: move the arrows onto the section's heading row
+  
   const title = grid.closest("section")?.querySelector(".section-title");
   if (title) {
     const wide = matchMedia("(min-width: 860px)");
@@ -128,7 +128,7 @@ document.querySelectorAll(".product-grid, .tips-grid, .testimonials-grid").forEa
 })();
 
 
-/* 7) زرار واتساب عايم على الموبايل بعد أول سكرول */
+
 (function () {
   const src = document.querySelector(".header-cta");
   if (!src) return;

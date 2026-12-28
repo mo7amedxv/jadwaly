@@ -23,7 +23,7 @@ let tt;
 const toast = (m, err) => { const t = $("toast"); t.textContent = m; t.className = "acct-toast show" + (err ? " err" : ""); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); };
 $("out").onclick = async () => { await J.signOut(); location.href = "index.html"; };
 
-const links = new Map(), isUrl = (u) => !!u && /^https?:\/\//i.test(u);
+const links = new Map(), isUrl = (u) => !!u && /^https?:\/\
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 function steps(status, free) {
@@ -39,7 +39,7 @@ async function loadOrders(user) {
   box.removeAttribute("aria-busy");
   if (error) return (box.innerHTML = '<div class="empty" role="alert">مقدرناش نحمّل الطلبات. حدّثي الصفحة وجرّبي تاني.</div>');
   if (!data.length) return (box.innerHTML = '<div class="empty">لسه مفيش طلبات.<br><a class="btn" style="margin-top:.75rem" href="index.html#pdfs">شوفي الملفات والكورسات</a></div>');
-  // روابط التحميل بتتجاب مقدمًا عشان الفتح يحصل مع الضغطة نفسها (آيفون بيمنع النوافذ بعد الانتظار)
+  
   const ids = data.filter((o) => o.status === "confirmed").map((o) => o.product_id);
   if (ids.length) {
     const { data: secrets } = await J.sb.from("product_secrets").select("product_id,delivery_url").in("product_id", ids);
@@ -59,7 +59,7 @@ async function loadOrders(user) {
   celebrate(data);
 }
 
-/* كونفيتي خفيف مرة واحدة لكل طلب اتأكد */
+
 const celebrated = new Set();
 function celebrate(list) {
   try {
@@ -121,7 +121,7 @@ $("orders").onclick = async (e) => {
   const pending = (t) => { btn.setAttribute("aria-disabled", "true"); btn.removeAttribute("aria-label"); btn.textContent = t; };
   const restore = () => { btn.removeAttribute("aria-disabled"); btn.setAttribute("aria-label", name); btn.textContent = text; };
   if (links.has(pid)) {
-    openLink(links.get(pid)); // متزامن مع الضغطة
+    openLink(links.get(pid)); 
     pending("بيتفتح...");
     setTimeout(restore, 1500);
     return;

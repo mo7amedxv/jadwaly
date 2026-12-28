@@ -1,10 +1,10 @@
-/* Jadwaly variant B (self-contained). Load after flat.css. */
-/* A: neutral surfaces. Crimson elements untouched. */
+
+
 :root{--c-section:#f8f7f7;--c-line:#e8e5e7}
 .cta-reg{background-color:var(--c-white)}
 .pcard-media,.pd-media,.tcard-avatar,.pcard.is-skeleton{background-color:var(--c-section)}
 .cta-inline-row{background:var(--c-section)}
-/* B: crimson = action, selection, one highlight per view */
+
 .section-title .tag,.faq-intro .tag,.tag,.article-tag,.tips-cat,.sf-dev-role,.cta-reg__tag,.m-k{color:var(--c-text-2)}
 .tag,.article-tag,.pd-tag,.pd-badge{background:var(--c-section);color:var(--c-text-2)}
 .section-title .tag::before,.faq-intro .tag::before,.cta-reg__tag::before,.heading::before,.pd-section h2::after,.login-page h1::after,.tips-card::before,.tips-card:nth-child(even)::before{display:none}

@@ -2,7 +2,7 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
 
-  // scroll reveal for cards only (cheap: one observer, each element observed once then released)
+  
   const REVEAL = ".step, .tcard, .tips-card, .pcard:not(.is-skeleton), .pd-rcard";
   const io = new IntersectionObserver((entries) => {
     entries.filter((e) => e.isIntersecting).forEach((e, i) => {
@@ -20,7 +20,7 @@
     io.observe(el);
   }
   $$(REVEAL).forEach(tag);
-  // products render async from the database: pick up new cards only
+  
   const grids = $$(".product-grid");
   grids.forEach((g) => new MutationObserver(() => $$(REVEAL, g).forEach(tag)).observe(g, { childList: true }));
   document.documentElement.classList.add("mo-on");

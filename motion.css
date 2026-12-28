@@ -1,7 +1,7 @@
-/* Jadwaly motion — kept intentionally light (page transitions only; cheap properties only). */
+
 :root { --mo-ease: cubic-bezier(.2, .8, .2, 1); }
 
-/* page transitions: native cross-document View Transitions (no JS, no cost on old browsers) */
+
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { animation: mo-vt-out .2s ease both; }
 ::view-transition-new(root) { animation: mo-vt-in .35s var(--mo-ease) both; }

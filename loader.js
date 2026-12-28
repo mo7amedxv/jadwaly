@@ -1,4 +1,4 @@
-/* جدولي — اللودر: جدول أسبوعي بيتملي (بيظهر مرة واحدة في الجلسة) */
+
 (function () {
   var root = document.getElementById("loader");
   var html = document.documentElement;
@@ -12,10 +12,10 @@
   var bar = root.querySelector(".ld-bar i");
   var nf = new Intl.NumberFormat("ar-EG");
 
-  var MIN = reduce ? 300 : 800;    // أقل وقت يظهر فيه
-  var MAX = 4000;                  // أقصى وقت، بعده يدخل غصب
+  var MIN = reduce ? 300 : 800;    
+  var MAX = 4000;                  
 
-  /* ---------- بناء الجدول: ٥ أيام × ٤ حصص ---------- */
+  
   var DAYS = ["سبت", "أحد", "اتنين", "تلات", "أربع"];
   var COLORS = ["#ff4d86", "#ffd166", "#5b7cff", "#4fcfae", "#b18cff"];
   var COLS = 5, ROWS = 4, N = COLS * ROWS;
@@ -37,7 +37,7 @@
   }
   grid.appendChild(frag);
 
-  /* ---------- الجاهزية: الصفحة + الخطوط + المنتجات ---------- */
+  
   var ready = false;
   function markReady() { ready = true; }
   function waitProducts() {
@@ -54,7 +54,7 @@
   else addEventListener("load", whenLoaded);
   setTimeout(markReady, MAX);
 
-  /* ---------- التقدم والنصوص ---------- */
+  
   var STAGES = [
     [0, "بنجهّز جدولك…"],
     [35, "بنرتّب الحصص…"],
@@ -99,10 +99,10 @@
   }
   requestAnimationFrame(frame);
 
-  /* ---------- الخروج: الخانات بتختفي والستارة بتطلع ---------- */
+  
   function done() {
     try { sessionStorage.setItem("jadwaly-intro", "1"); } catch (e) {}
-    html.classList.remove("has-loader");   // هنا أنيميشنات الصفحة بتبدأ
+    html.classList.remove("has-loader");   
     root.remove();
     window.dispatchEvent(new Event("jadwaly:loaded"));
   }
@@ -110,6 +110,6 @@
     root.setAttribute("aria-busy", "false");
     if (reduce) { root.classList.add("is-fade"); setTimeout(done, 300); return; }
     root.classList.add("is-exit");
-    setTimeout(done, 1100);   // 0.34s تأخير + 0.6s ستارة + هامش
+    setTimeout(done, 1100);   
   }
 })();

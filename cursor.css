@@ -1,12 +1,12 @@
-/* Shared interaction tweaks */
+
 .scroll-track { height: 3px; }
 .scroll-thumb { transition: background-color .2s ease, margin-right .12s ease-out, width .2s ease; }
 
-/* free scrolling: no card-to-card snapping anywhere */
+
 * { scroll-snap-type: none !important; }
 
-/* text selection: a light brand tint, text keeps its own color */
+
 ::selection { background: rgba(192, 24, 90, .16); }
-/* dark and filled surfaces need a light tint to stay visible */
+
 .login-page .side ::selection,
 :is(.cta-reg__btn, .hero-btn-primary, .svc-btn, .pcard--featured .pcard-btn)::selection { background: rgba(255, 255, 255, .24); }

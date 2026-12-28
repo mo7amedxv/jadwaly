@@ -1,4 +1,4 @@
-/* A product image that fails to load gets the matching cover instead of a broken box. */
+
 document.addEventListener("error", (e) => {
   const img = e.target;
   if (!img.matches?.(".pcard-media img, .pd-media img, .pd-rcard img, #plist img") || img.dataset.cover) return;

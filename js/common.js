@@ -26,7 +26,7 @@
       products: data.map((r) => ({
         id: r.id, type: r.type, name: r.name, desc: r.description, price: r.price != null ? +r.price : null,
         was: r.was_price ? +r.was_price : 0, badge: r.badge, featured: r.featured, img: r.image_url || `imgs/cover-${r.type === "pdf" ? "pdf" : "course"}.svg`,
-        details: r.details, features: r.features, // اختياريين: لو الأعمدة موجودة بتتعرض في صفحة التفاصيل
+        details: r.details, features: r.features,
       })),
     };
   }
