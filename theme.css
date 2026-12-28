@@ -88,8 +88,7 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 12px;
-  --fs-xs: 0.75rem;
-  --fs-sm: 0.84rem;
+    --fs-sm: 0.84rem;
   --fs-md: 0.95rem;
   --fs-lg: 1.05rem;
 }

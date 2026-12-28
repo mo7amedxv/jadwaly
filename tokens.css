@@ -19,9 +19,7 @@
   --c-info-bg: #edf0fb;
   --c-focus: #2641b7;
   --c-band: #272125;
-  --c-on-band: #ffffff;
-  --c-on-band-2: #e0d9dd;
-  --c-ok: #0f6b37;
+      --c-ok: #0f6b37;
   --c-ok-bg: #e4f5ea;
   --c-warn: #7a4e00;
   --c-warn-bg: #fff2cf;
@@ -30,5 +28,4 @@
   --c-attention: #9a6a00;
   --c-wa: #0f7a40;
   --c-wa-hover: #0b5c30;
-  --c-wa-icon: #25d366;
-}
+  }
