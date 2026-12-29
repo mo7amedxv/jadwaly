@@ -2035,3 +2035,22 @@ body .curricula-marquee .track span::before {
     padding: 8px 6px;
   }
 }
+
+/* 2px bottom edge, Raspberry primary buttons only.
+   Translucent, so it stays one step darker than the current background. */
+:root {
+  --c-action-edge: color-mix(in srgb, var(--c-action-press) 60%, transparent);
+}
+/* Borderless buttons: inset shadow, so size and label position do not change */
+body :is(.svc-btn, .cta-reg__btn, .pd-btn-primary, .pcard--featured .pcard-btn, .pcard .pcard-btn--buy, .login-page .btn) {
+  box-shadow: inset 0 -2px 0 var(--c-action-edge);
+}
+/* Hero button has a transparent border: paint the edge to its outer box */
+body .hero-btn-primary {
+  background-image: linear-gradient(to top, var(--c-action-edge) 2px, #0000 2px);
+  background-origin: border-box;
+}
+/* Panel buttons already have a 2px border: recolour its bottom side */
+body .btn:not(.ghost, .danger, .bad, .wa) {
+  border-bottom-color: var(--c-action-edge);
+}
