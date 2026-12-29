@@ -187,9 +187,6 @@ html body {
 html body.pd-page {
   background: var(--c-surface);
 }
-body.pd-page .site-footer {
-  background: var(--c-surface) !important;
-}
 body.pd-page main {
   position: relative;
   isolation: isolate;
@@ -684,25 +681,6 @@ body .tips-text {
   max-width: 65ch;
   line-height: 1.95;
 }
-body .sf-top {
-  display: block;
-}
-body .sf-main {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 32px 64px;
-  align-items: start;
-}
-body .sf-brand {
-  flex: 1 1 260px;
-  border: 0;
-  padding: 0;
-  margin: 0;
-}
-body .site-footer :is(.sf-col a, .sf-dev-social a, .sf-up) {
-  display: inline-block;
-  min-height: 32px;
-}
 @media (min-width: 900px) {
   body .svc-wrap {
     display: grid;
@@ -815,10 +793,6 @@ li,
 dd {
   color: #3d353a;
 }
-footer p,
-footer li {
-  color: #e8e2e5;
-}
 h1,
 h1 *,
 h2,
@@ -850,30 +824,6 @@ button,
 #faq .faq-layout {
   max-width: 880px;
   margin-inline: auto;
-}
-
-body .site-footer {
-  background: var(--paper);
-  color: #272125;
-  padding-block: 48px 24px;
-}
-body .site-footer * {
-  border-color: transparent !important;
-  color: #272125;
-}
-body .site-footer hr {
-  display: none;
-}
-body .site-footer .sf-logo img {
-  width: 120px;
-  height: auto;
-  filter: none;
-}
-body .site-footer .sf-title {
-  font-weight: 800 !important;
-}
-body .site-footer a:hover {
-  color: #c0185a !important;
 }
 
 body .faq-section :is(.faq-list, .faq-item, details):first-of-type {
@@ -912,47 +862,6 @@ body {
 }
 html {
   scroll-padding-top: 96px;
-}
-
-body .site-footer .sf-top {
-  display: flex !important;
-  flex-direction: column;
-  gap: 32px;
-}
-body .site-footer .sf-main {
-  display: grid;
-  grid-template-columns: 1.6fr repeat(3, 1fr);
-  gap: 32px;
-  align-items: start;
-  width: 100%;
-}
-body .site-footer .sf-main > * {
-  grid-column: auto;
-  margin: 0;
-  padding: 0;
-}
-body .site-footer .sf-about {
-  max-width: 32ch;
-}
-body .site-footer .sf-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-top: 24px;
-}
-@media (max-width: 760px) {
-  body .site-footer .sf-main {
-    grid-template-columns: 1fr 1fr;
-  }
-  body .site-footer .sf-brand {
-    grid-column: 1/-1;
-  }
-}
-
-body .site-footer .sf-up span {
-  display: none;
 }
 
 .curricula-marquee span > svg {
@@ -1155,29 +1064,6 @@ body .tips-section .tips-card {
 body .tips-section .tips-title {
   font-size: 1.15rem !important;
 }
-body .site-footer .sf-up {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 12px;
-  background: var(--c-surface);
-  text-decoration: none;
-}
-body .site-footer .sf-up svg {
-  display: block;
-}
-body .site-footer .sf-bottom {
-  margin-top: 8px;
-}
-body .site-footer a.sf-up {
-  display: inline-flex;
-  white-space: nowrap;
-}
-.sf-bottom .sf-up:hover {
-  color: var(--c-text) !important;
-}
-
 body :is(.pcard, .tcard),
 body #courses .pcard,
 body #pdf-grid .pcard {
@@ -1493,98 +1379,6 @@ body .cta-reg__actions {
   justify-content: center;
 }
 
-/* Footer */
-body .site-footer:has(.maker) .sf-top {
-  display: block;
-}
-
-/* Developer introduction */
-body .site-footer .maker {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 20px 24px;
-  align-items: center;
-  margin-block: 32px 24px;
-  padding-block: 32px;
-  border-block: 1px solid var(--c-line) !important;
-}
-body .maker__photo {
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  object-fit: cover;
-  align-self: start;
-}
-body .maker__text h3 {
-  margin: 0;
-  font-size: 1.25rem;
-}
-body .maker__text p {
-  margin: 6px 0 0;
-  max-width: 52ch;
-  line-height: 1.8;
-}
-body .site-footer .maker__text p {
-  color: var(--c-text-2);
-}
-body .maker__text .maker__role {
-  margin: 0;
-  font-size: 0.875rem;
-  text-align: right;
-}
-body .maker__contact {
-  display: grid;
-  gap: 8px;
-  justify-items: stretch;
-}
-body .site-footer a.maker__wa {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding-inline: 24px;
-  border-radius: 12px;
-  background: var(--c-wa);
-  font-weight: 700;
-}
-body .site-footer a.maker__wa,
-body .site-footer a.maker__wa * {
-  color: #fff;
-}
-body .site-footer a.maker__wa:hover {
-  background: var(--c-wa-hover);
-  color: var(--c-white) !important;
-}
-body .maker__links {
-  display: flex;
-  justify-content: center;
-  gap: 4px 18px;
-  flex-wrap: wrap;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-body .maker__links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 0.9375rem;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-body .site-footer .maker a:focus-visible {
-  outline: 3px solid var(--c-focus);
-  outline-offset: 2px;
-}
-@media (max-width: 860px) {
-  body .site-footer .maker {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-  body .maker__contact {
-    grid-column: 1 / -1;
-  }
-}
 @media (max-width: 700px) {
   body .cta-reg {
     padding-block: 8px 40px;
@@ -1593,36 +1387,6 @@ body .site-footer .maker a:focus-visible {
     padding: 32px 18px;
     border-radius: 16px;
   }
-  body .site-footer .maker {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
-  body .maker__photo {
-    align-self: center;
-  }
-  body .maker__text .maker__role {
-    text-align: center;
-  }
-  body .maker__text p {
-    margin-inline: auto;
-  }
-  body .maker__contact {
-    justify-self: stretch;
-  }
-}
-
-body .maker__links a {
-  gap: 6px;
-}
-body .maker__links .icon {
-  width: 18px;
-  height: 18px;
-  fill: currentColor;
-  flex: none;
-}
-body .site-footer a.sf-up {
-  background: transparent;
 }
 
 /* Curricula: titled row of flat chips */

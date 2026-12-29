@@ -11,8 +11,8 @@
       crossorigin
     />
     <link rel="stylesheet" href="tokens.css?v=55" />
-    <link rel="stylesheet" href="style.css?v=61" />
-    <link rel="stylesheet" href="product.css?v=60" />
+    <link rel="stylesheet" href="style.css?v=62" />
+    <link rel="stylesheet" href="product.css?v=61" />
     <link rel="shortcut icon" href="imgs/fav.avif" type="image/x-icon" />
     <meta
       name="description"
@@ -20,8 +20,9 @@
       id="pd-meta-desc"
     />
     <title>جدولي — تفاصيل المنتج</title>
-    <link rel="stylesheet" href="theme.css?v=67" />
+    <link rel="stylesheet" href="theme.css?v=68" />
     <link rel="stylesheet" href="header.css?v=5" />
+    <link rel="stylesheet" href="footer.css?v=1" />
     <script src="theme.js?v=50"></script>
   </head>
   <body class="pd-page">
@@ -171,67 +172,145 @@
       </div>
     </main>
 
-    <footer class="pd-footer">
-      <div class="pd-footer-inner">
-        <div class="pd-footer-top">
-          <div class="pd-footer-brand">
-            <a href="index.html" aria-label="جدولي، الرئيسية"
-              ><img src="imgs/logo.avif" alt="" width="112" height="66"
-            /></a>
-            <p>ملفات ودورات للمعلمين والحضانات، وأكاديمية أونلاين للأطفال.</p>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="sf-top">
+          <div class="sf-main">
+            <div class="sf-brand">
+              <a href="index.html" class="sf-logo" aria-label="جدولي، الرئيسية"
+                ><img src="imgs/logo.avif" alt="جدولي" width="120" height="70"
+              /></a>
+              <p class="sf-about">
+                ملفات ودورات للمعلمين والحضانات، وأكاديمية أونلاين للأطفال.
+              </p>
+            </div>
+
+            <nav class="sf-col" aria-labelledby="sf-h-browse">
+              <h3 class="sf-title" id="sf-h-browse">تصفح</h3>
+              <ul>
+                <li><a href="index.html#pdfs">ملفات الحضانات</a></li>
+                <li><a href="index.html#courses">الكورسات</a></li>
+                <li><a href="index.html#school">كورسات التقوية</a></li>
+                <li><a href="index.html#extra">برامج المعلمات</a></li>
+              </ul>
+            </nav>
+
+            <nav class="sf-col" aria-labelledby="sf-h-help">
+              <h3 class="sf-title" id="sf-h-help">مساعدة</h3>
+              <ul>
+                <li><a href="index.html#how">طريقة الشراء</a></li>
+                <li><a href="index.html#services">الخدمات والتقييم</a></li>
+                <li><a href="index.html#faq">الأسئلة الشائعة</a></li>
+                <li><a href="index.html#articles">المدونة</a></li>
+                <li><a href="login.html">حسابي</a></li>
+              </ul>
+            </nav>
+
+            <nav class="sf-col sf-contact" aria-labelledby="sf-h-contact">
+              <h3 class="sf-title" id="sf-h-contact">تواصل معنا</h3>
+              <ul>
+                <li>
+                  <a
+                    href="https://wa.me/201221339731?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%83%D9%86%D8%AA%20%D8%AD%D8%A7%D8%A8%D8%A9%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%85%D9%84%D9%81%D8%A7%D8%AA%20%D9%88%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%88%D9%84%D9%8A"
+                    target="_blank"
+                    rel="noopener"
+                    >واتساب</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.facebook.com/profile.php?id=61579392955780"
+                    target="_blank"
+                    rel="noopener"
+                    >فيسبوك</a
+                  >
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+
+        <section class="maker" aria-labelledby="maker-title">
+          <img
+            class="maker__photo"
+            src="imgs/mohamed.avif"
+            alt="محمد حاتم"
+            width="88"
+            height="88"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="maker__text">
+            <h3 id="maker-title">أهلًا، أنا محمد حاتم</h3>
+            <p class="maker__role" dir="ltr" lang="en">
+              Mohamed Hatem · Web Developer
+            </p>
+            <p>
+              أنا اللي صمّمت وبرمجت موقع جدولي. لو محتاجة موقع لحضانتك أو لشغلك،
+              ابعتيلي فكرتك ونتكلم فيها براحتنا.
+            </p>
+          </div>
+          <div class="maker__contact">
             <a
-              class="pd-footer-wa"
-              href="https://wa.me/201221339731?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%83%D9%86%D8%AA%20%D8%AD%D8%A7%D8%A8%D8%A9%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%85%D9%84%D9%81%D8%A7%D8%AA%20%D9%88%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%88%D9%84%D9%8A"
+              class="maker__wa"
+              href="https://wa.me/201221121083?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20%D8%AC%D8%AF%D9%88%D9%84%D9%8A%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A9%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%B9%D9%85%D9%84%20%D9%85%D9%88%D9%82%D8%B9"
               target="_blank"
               rel="noopener"
+              ><svg class="icon icon-whatsapp" aria-hidden="true">
+                <use href="#i-whatsapp" /></svg
+              >كلّميني على واتساب</a
             >
-              <svg
-                class="pd-icon pd-icon-whatsapp"
-                aria-hidden="true"
-                viewBox="0 0 448 512"
-              >
-                <use href="#i-whatsapp" />
-              </svg>
-              تواصل على واتساب
-            </a>
+            <ul class="maker__links">
+              <li><a href="tel:+201221121083" dir="ltr">01221121083</a></li>
+              <li>
+                <a
+                  href="https://www.instagram.com/mohamed.webdev/"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#i-instagram" /></svg
+                  >إنستجرام</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/mohamed-hatem-webdev/"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#i-linkedin-in" /></svg
+                  >لينكد إن</a
+                >
+              </li>
+            </ul>
           </div>
-          <nav class="pd-footer-col" aria-labelledby="pd-f1">
-            <h2 id="pd-f1">تصفح</h2>
-            <ul>
-              <li><a href="index.html#pdfs">ملفات الحضانات</a></li>
-              <li><a href="index.html#courses">الكورسات</a></li>
-              <li><a href="index.html#school">كورسات التقوية</a></li>
-              <li><a href="index.html#extra">برامج المعلمات</a></li>
-            </ul>
-          </nav>
-          <nav class="pd-footer-col" aria-labelledby="pd-f2">
-            <h2 id="pd-f2">مساعدة</h2>
-            <ul>
-              <li><a href="index.html#how">طريقة الشراء</a></li>
-              <li><a href="index.html#services">الخدمات والتقييم</a></li>
-              <li><a href="index.html#faq">الأسئلة الشائعة</a></li>
-              <li><a href="index.html#articles">المدونة</a></li>
-              <li><a href="login.html">حسابي</a></li>
-            </ul>
-          </nav>
-        </div>
-        <div class="pd-footer-bottom">
-          <span>© جدولي JADWALY</span>
-          <a href="index.html"
-            >الرجوع للموقع<svg
-              class="pd-icon"
+        </section>
+
+        <div class="sf-bottom">
+          <p>© <span id="sf-year">٢٠٢٦</span> جدولي. جميع الحقوق محفوظة.</p>
+          <a class="sf-up" href="#top"
+            >لأول الصفحة
+            <svg
+              class="up-ic"
               viewBox="0 0 24 24"
+              width="16"
+              height="16"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.8"
+              stroke-width="2.2"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d="M19 12H5M11 18l-6-6 6-6"></path></svg
+              <path d="M12 19V5M5 12l7-7 7 7" /></svg
           ></a>
         </div>
       </div>
+      <script>
+        document.getElementById("sf-year").textContent = new Date()
+          .getFullYear()
+          .toLocaleString("ar-EG", { useGrouping: false });
+      </script>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
