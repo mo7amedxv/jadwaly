@@ -2094,24 +2094,45 @@ body .product-grid .pcard .pcard-media:has(img) .pcard-badge {
   position: absolute !important;
   margin: 0 !important;
 }
-body .product-grid .pcard .pcard-desc {
-  display: block !important;
-  -webkit-line-clamp: unset !important;
-  line-clamp: unset !important;
-  overflow: visible !important;
-  max-height: none !important;
-}
 @media (min-width: 900px) {
-  body #pdf-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px !important;
+  /* Small PDF cards: image flush on the side, text beside it */
+  body #pdf-grid:not(.is-single) .pcard:not(.pcard--featured):has(.pcard-media img) {
+    display: grid !important;
+    grid-template-columns: 180px minmax(0, 1fr);
+    align-items: stretch !important;
   }
-  body #pdf-grid .pcard.pcard {
-    grid-column: auto;
-    grid-row: auto;
-    justify-content: flex-start;
+  body #pdf-grid:not(.is-single) .pcard:not(.pcard--featured) .pcard-media:has(img) {
+    height: auto !important;
+    margin: -20px 0;
+    margin-inline-start: -20px;
   }
-  body #pdf-grid .pcard:not(.pcard--featured) .pcard-body {
-    padding: var(--space-md);
+  body #pdf-grid:not(.is-single) .pcard:not(.pcard--featured) .pcard-body {
+    padding: 0;
+  }
+  /* Featured card: image on top fills the spare height */
+  body #pdf-grid:not(.is-single) .pcard--featured .pcard-media:has(img) {
+    flex: 1 1 300px !important;
+    height: auto !important;
+    min-height: 300px !important;
+  }
+  body #pdf-grid:not(.is-single) .pcard--featured .pcard-body {
+    flex: 0 0 auto;
+  }
+}
+@media (min-width: 700px) {
+  /* A section with one product: text beside the image */
+  body .product-grid.is-single .pcard:has(.pcard-media img) {
+    flex-direction: row !important;
+  }
+  body .product-grid.is-single .pcard .pcard-media:has(img) {
+    flex: 0 0 42% !important;
+    height: auto !important;
+    min-height: 320px !important;
+    margin: -20px 0;
+    margin-inline-start: -20px;
+  }
+  body .product-grid.is-single .pcard .pcard-body {
+    justify-content: center;
+    min-width: 0;
   }
 }

@@ -31,6 +31,15 @@
     };
   }
 
+  // Shorten card text only; product.html shows the full description
+  const DESC_LIMIT = 110;
+  const shorten = (t) => {
+    const s = String(t || "");
+    if (s.length <= DESC_LIMIT) return s;
+    const cut = s.slice(0, DESC_LIMIT + 1);
+    return cut.slice(0, cut.lastIndexOf(" ") > 0 ? cut.lastIndexOf(" ") : DESC_LIMIT).replace(/[\s.،,؛:]+$/, "") + "…";
+  };
+
   function cardHTML(p) {
     const saving = p.was && p.price ? p.was - p.price : 0;
     const label = p.type === "course" || p.type === "extra" ? "سجّلي الآن" : "اشتري الآن";
@@ -44,7 +53,7 @@
         </div>
         <div class="pcard-body">
           <h3 class="pcard-title"><a href="${esc(details)}" class="pcard-link">${esc(p.name)}</a></h3>
-          <p class="pcard-desc">${esc(p.desc)}</p>
+          <p class="pcard-desc">${esc(shorten(p.desc))}</p>
           ${saving > 0 ? `<p class="pcard-save">وفّري ${fmt.format(saving)} ج.م عن شراء الباقتين لوحدهم</p>` : ""}
           <div class="pcard-footer">
             <p class="pcard-price">
