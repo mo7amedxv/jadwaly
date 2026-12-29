@@ -302,7 +302,7 @@ header ul {
   top: var(--space-sm);
   inset-inline-start: var(--space-sm);
   padding: 0.1rem var(--space-sm);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-sm);
   background-color: var(--c-white);
   color: var(--c-action);
   font-size: var(--fs-sm);
@@ -1363,13 +1363,13 @@ header {
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding: 4px;
-  border-radius: 999px;
+  border-radius: 16px;
   background: var(--c-section);
   margin-bottom: 2rem;
 }
 .login-page .seg button {
   border: 0;
-  border-radius: 999px;
+  border-radius: 12px;
   padding: 0.7rem;
   background: none;
   font: inherit;
@@ -1467,7 +1467,7 @@ header {
   width: 100%;
   height: 3.1rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: 12px;
   background: var(--c-action);
   color: var(--c-white);
   font: inherit;
@@ -1582,8 +1582,8 @@ header {
   width: 3rem;
   height: 3rem;
   border-radius: 50%;
-  background: var(--c-action);
-  color: var(--c-white);
+  background: var(--c-soft);
+  color: var(--c-action);
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
 }
@@ -2698,7 +2698,7 @@ header {
     background-color 200ms ease;
 }
 header.is-scrolled {
-  box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--c-text) 28%, transparent);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--c-text) 8%, transparent);
 }
 header .container {
   min-height: 4.25rem;
@@ -3209,8 +3209,7 @@ header a.header-cta:active { background-color: var(--c-action-press); }
 .login-page input:focus-visible, .svc-form input:not([type="radio"]):focus-visible { outline: 3px solid var(--c-focus); outline-offset: 1px; }
 .slider-btn { border-color: var(--c-control); }
 
-:root{--f-r-field:8px;--f-r-card:14px;--f-line:1px solid var(--c-line);
---f-lift:0 6px 16px color-mix(in srgb,var(--c-text) 9%,transparent);
+:root{--f-r-field:8px;--f-r-card:16px;--f-line:1px solid var(--c-line);
 --f-float:0 4px 16px color-mix(in srgb,var(--c-text) 14%,transparent)}
 
 .section-title .heading::after,.faq-intro .heading::after{display:none}
@@ -3223,8 +3222,6 @@ header a.header-cta:active { background-color: var(--c-action-press); }
 .pcard-price .amount{font-size:1.5rem;font-weight:600}
 .pcard-btn,.slider-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .slider-btn{min-width:44px}
-@media(hover:hover){.pcard:hover{box-shadow:var(--f-lift);border-color:var(--c-control)}
-.pcard--featured:hover{border-color:var(--c-action)}}
 .pcard-btn:active,.hero-btn-primary:active,.svc-btn:active,.cta-reg__btn:active,.pd-btn-primary:active,.login-page .btn:active{background:var(--c-action-press);color:var(--c-on-action)}
 button:disabled,[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 .svc-form input:not([type="radio"]),.svc-form textarea,.login-page input{border-radius:var(--f-r-field)}
@@ -3252,8 +3249,6 @@ button:disabled,[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 html{scroll-padding-top:5rem}
 section[id]{scroll-margin-top:0}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-.pcard:hover{box-shadow:none!important;transform:none!important;border-color:var(--c-line)!important}
-.pcard--featured:hover{border-color:var(--c-action)!important}
 @media(hover:hover){.pcard:hover .pcard-title a{color:var(--c-action)}}
 .faq-section .faq-layout{display:grid;grid-template-columns:4fr 7fr;gap:4rem;align-items:start;max-width:66rem}
 .faq-section .faq-intro{position:sticky;top:6.5rem;text-align:start;margin:0}

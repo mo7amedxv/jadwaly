@@ -96,7 +96,6 @@
   stroke: var(--c-muted);
 }
 .curricula-marquee .track span:not(:last-child)::after,
-.m-path li::before,
 .login-page .side li::before {
   background: var(--c-control);
 }
@@ -294,7 +293,7 @@ body select,
 body textarea {
   min-height: 48px;
   border: 1px solid var(--c-control);
-  border-radius: 10px;
+  border-radius: 8px;
   background-color: var(--c-surface);
   font-size: 1rem;
 }
@@ -320,6 +319,13 @@ body
 }
 body :is(#pdfs, #courses, .faq-section) {
   background-color: var(--c-white);
+}
+body #pdfs,
+body .testimonials {
+  border-top: 1px solid var(--c-line);
+}
+body .faq-section {
+  border-block: 1px solid var(--c-line);
 }
 body .hero-hl {
   box-shadow: none;
@@ -472,8 +478,6 @@ body .pcard-media img {
     grid-column: 1;
     grid-row: 1 / span 3;
     background: var(--c-soft);
-    border: 0;
-    border-radius: 24px;
     padding: 32px;
     justify-content: center;
   }
@@ -512,10 +516,10 @@ body .pd-rcard {
   min-width: 0;
   overflow: hidden;
   background: var(--c-card);
-  border: 1px solid #e7ded7;
-  border-radius: 18px;
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
   padding: 16px;
-  box-shadow: 0 4px 14px rgba(39, 33, 37, 0.06);
+  box-shadow: none;
   text-decoration: none;
 }
 body .pd-rcard img {
@@ -538,11 +542,6 @@ body .pd-rcard div {
 }
 body .pd-rcard:not(:has(img[src*="."])) img {
   display: none;
-}
-body .pd-rcard:hover {
-  border-color: #e2d5cc;
-  box-shadow: 0 7px 18px rgba(39, 33, 37, 0.09);
-  transform: translateY(-2px);
 }
 body .pd-trust {
   background: none;
@@ -594,7 +593,7 @@ body #orders.ogrid {
   display: block;
   background: var(--c-surface);
   border: 1px solid var(--c-line);
-  border-radius: 20px;
+  border-radius: 16px;
   padding-inline: 24px;
 }
 body #orders .oc {
@@ -636,7 +635,7 @@ body .desk .stats {
   gap: 0;
   background: var(--c-surface);
   border: 1px solid var(--c-line);
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
 }
 body .desk .stat {
@@ -648,7 +647,7 @@ body .desk .list {
   display: block;
   background: var(--c-surface);
   border: 1px solid var(--c-line);
-  border-radius: 14px;
+  border-radius: 16px;
 }
 body .desk .list .card {
   border: 0;
@@ -690,7 +689,7 @@ body .desk .list .card.pending {
     text-align: start;
     flex: none;
     border: 0;
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 10px 14px;
   }
   body .desk nav.tabs button[aria-current] {
@@ -1031,9 +1030,6 @@ body .site-footer a:hover {
   color: #c0185a !important;
 }
 
-body #courses .pcard {
-  border: 0 !important;
-}
 body .faq-section :is(.faq-list, .faq-item, details):first-of-type {
   border-top: 0 !important;
 }
@@ -1079,15 +1075,15 @@ body > header {
   margin: 12px auto !important;
   background: #fff !important;
   border: 1px solid #eae3de !important;
-  border-radius: 20px;
-  box-shadow: 0 8px 24px rgba(39, 33, 37, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 3px 10px rgb(39 33 37 / 0.08);
 }
 body > header .container {
   padding: 8px 16px;
   min-height: 0;
 }
 body > header .site-nav a:not(.nav-cta) {
-  border-radius: 10px;
+  border-radius: 12px;
   border-color: transparent;
 }
 @media (min-width: 900px) {
@@ -1312,11 +1308,9 @@ body .site-footer .sf-up span {
 body :is(.pcard, .tcard, .article-card, .oc),
 body #courses .pcard,
 body #pdf-grid .pcard {
-  box-shadow: none !important;
+  box-shadow: none;
   background: #fff !important;
-  border: 1px solid #e7ded7 !important;
-  border-bottom: 5px solid #e2d5cc !important;
-  border-radius: 18px !important;
+  border-radius: 16px !important;
   padding: 20px !important;
   transition:
     transform 0.15s,
@@ -1324,22 +1318,22 @@ body #pdf-grid .pcard {
 }
 body #pdf-grid .pcard--featured {
   background: #f8e8ee !important;
-  border-color: #eccbd8 !important;
-  border-bottom-color: #e3b4c6 !important;
 }
 
 body :is(.pcard, .tcard, .article-card, .oc),
 body #courses .pcard,
 body #pdf-grid .pcard {
   background: #f5f0ec !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  border-radius: 18px !important;
+  box-shadow: none;
+  border-radius: 16px !important;
   padding: 20px !important;
   transition: transform 0.2s ease;
 }
 body #pdf-grid .pcard--featured {
   background: #f8e8ee !important;
+}
+body :is(.article-card, .oc) {
+  border: 0 !important;
 }
 body .pcard::after,
 body .pcard::before {
@@ -1352,9 +1346,8 @@ body #pdf-grid {
   row-gap: 16px !important;
 }
 body #pdf-grid .pcard--featured .pcard-badge {
-  position: static;
-  align-self: flex-start;
-  margin-bottom: 8px;
+  position: absolute;
+  margin: 0;
 }
 
 .curricula-marquee span:has(use[href="#fl-egypt"])::before {
@@ -1475,7 +1468,7 @@ body .tips-section .tips-card {
   grid-area: auto !important;
   border: none !important;
   background: #fff;
-  border-radius: 18px;
+  border-radius: 16px;
   padding: 24px !important;
   margin: 0;
 }
@@ -1487,7 +1480,7 @@ body .site-footer .sf-up {
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fff;
   text-decoration: none;
 }
@@ -1508,11 +1501,9 @@ body .site-footer a.sf-up {
 body :is(.pcard, .tcard),
 body #courses .pcard,
 body #pdf-grid .pcard {
-  box-shadow: none !important;
+  box-shadow: none;
 }
-body .tcard,
-body #school .pcard,
-body #extra .pcard {
+body .tcard {
   border: 1px solid var(--c-line) !important;
 }
 body :is(#school, #extra) .pcard {
@@ -1522,15 +1513,36 @@ body .desk .stats .stat,
 body .desk .list .card:not(.pending) {
   background: var(--c-card);
 }
-body :is(#pdfs, #courses, #school, #extra) .pcard,
+body :is(#pdfs, #courses, #school, #extra) .pcard {
+  border: 1px solid var(--c-line);
+  box-shadow: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+body #pdf-grid .pcard--featured {
+  border-color: color-mix(in srgb, var(--c-action) 22%, var(--c-surface));
+}
 body #articles .tips-card {
   border: 0 !important;
   box-shadow:
     0 1px 3px 0 rgb(0 0 0 / 0.05),
-    0 1px 2px -1px rgb(0 0 0 / 0.05) !important;
+    0 1px 2px -1px rgb(0 0 0 / 0.05);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
+}
+@media (hover: hover) {
+  body :is(#pdfs, #courses, #school, #extra) .pcard:hover,
+  body .pd-rcard:hover {
+    border-color: #d9cec5;
+    box-shadow: 0 4px 12px rgb(39 33 37 / 0.06);
+  }
+  body #pdf-grid .pcard--featured:hover {
+    border-color: color-mix(in srgb, var(--c-action) 35%, var(--c-surface));
+    box-shadow: 0 4px 12px rgb(39 33 37 / 0.06);
+  }
 }
 
 @media (min-width: 860px) {
@@ -1834,7 +1846,7 @@ body .cta-reg__body {
   text-align: center;
   background: #fff;
   border: 1px solid var(--c-line);
-  border-radius: 24px;
+  border-radius: 16px;
 }
 body .cta-reg__text {
   margin-inline: auto;
@@ -1943,7 +1955,7 @@ body .site-footer .maker a:focus-visible {
   }
   body .cta-reg__body {
     padding: 32px 18px;
-    border-radius: 20px;
+    border-radius: 16px;
   }
   body .site-footer .maker {
     grid-template-columns: 1fr;
