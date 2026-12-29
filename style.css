@@ -3278,3 +3278,4 @@ section[id]{scroll-margin-top:0}
 .svc-section .section-title{max-width:46rem;margin-inline:auto}
 #pdfs,#courses,#school,#extra{scroll-margin-top:0}
 .svc-section .svc-tabs [role=tab].on .svc-d{color:var(--c-muted);opacity:1}
+.svc-section .svc-tabs [role=tab]:active{transform:none}
