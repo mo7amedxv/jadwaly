@@ -2063,3 +2063,55 @@ body .hero-btn-primary {
 body .btn:not(.ghost, .danger, .bad, .wa) {
   border-bottom-color: var(--c-action-edge);
 }
+
+/* Product cards: full-width image with one fixed height, text below */
+body .product-grid .pcard:has(.pcard-media img) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+body .product-grid .pcard .pcard-media:has(img) {
+  position: relative;
+  flex: 0 0 220px !important;
+  width: auto !important;
+  height: 220px !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  margin: -20px -20px 0; /* cancels the card's 20px padding */
+  overflow: hidden;
+}
+body .product-grid .pcard .pcard-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0; /* the card's own corners clip the image */
+  clip-path: none;
+}
+body .product-grid .pcard .pcard-media:has(img) .pcard-badge {
+  position: absolute !important;
+  margin: 0 !important;
+}
+body .product-grid .pcard .pcard-desc {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  overflow: visible !important;
+  max-height: none !important;
+}
+@media (min-width: 900px) {
+  body #pdf-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px !important;
+  }
+  body #pdf-grid .pcard.pcard {
+    grid-column: auto;
+    grid-row: auto;
+    justify-content: flex-start;
+  }
+  body #pdf-grid .pcard:not(.pcard--featured) .pcard-body {
+    padding: var(--space-md);
+  }
+}
