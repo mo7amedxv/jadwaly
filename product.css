@@ -61,16 +61,6 @@
 }
 @media (prefers-reduced-motion:reduce){.pd-btn{transition:none}}
 
-.pd-page header .logo img {
-  height: 3.1rem;
-  width: auto;
-  aspect-ratio: 281 / 165;
-  max-width: none;
-}
-@media (max-width: 768px) {
-  .pd-page header .logo img { height: 2.6rem; }
-}
-
 #pd-root { min-height: 100vh; } 
 
 /* Related products */

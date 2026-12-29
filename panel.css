@@ -17,15 +17,6 @@ h2,h3{font-weight:600;line-height:1.4}
 main:focus,h1:focus{outline:none}
 
 
-.top,.mast{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:.75rem;
-  padding:.5rem max(1rem,env(safe-area-inset-right)) .5rem max(1rem,env(safe-area-inset-left));background:color-mix(in srgb, var(--c-surface) 96%, transparent);
-  backdrop-filter:blur(8px);border-bottom:1px solid var(--c-line)}
-.top>a:first-child img,.brand img{height:34px;width:auto}
-.acts,.foot{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;justify-content:flex-end}
-.acts a,.foot a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.75rem;font-weight:500;color:var(--c-text);text-decoration:none;border-radius:12px}
-.acts a:hover,.foot a:hover{background:var(--c-soft);color:var(--c-action-hover)}
-
-
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:48px;padding:.5rem 1.25rem;border:2px solid var(--c-action);
   border-radius:999px;background:var(--c-action);color:var(--c-white);font-weight:600;cursor:pointer;text-decoration:none;text-align:center;
   transition:background .15s,border-color .15s}
@@ -171,8 +162,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--c-info)}
   .card .btns .btn{flex:1 1 100%}
 }
 @media(max-width:360px){
-  .top,.mast{gap:.25rem;padding-inline:.5rem}
-  .acts a,.foot a{padding-inline:.5rem;font-size:.9375rem}
   .btn.sm{padding-inline:.75rem}
   .stat{padding:.75rem}.stat b{font-size:1.35rem}
   .steps li{font-size:0.875rem}
