@@ -52,7 +52,7 @@ If you're picking this project up to maintain it, the sections you most need are
 | Front end | HTML5, CSS3, vanilla JavaScript. No framework, bundler or `package.json`. |
 | Back end | [Supabase](https://supabase.com): Auth, Postgres, Storage, via `@supabase/supabase-js@2` from jsDelivr. |
 | Icons | Font Awesome Free 6.5.1. `product.html` loads the stylesheet from cdnjs; `index.html` uses inline SVG symbols. |
-| Font | Readex Pro (Arabic, weights 400/500/600), self-hosted as WOFF2 in `fonts/`. |
+| Font | IBM Plex Sans Arabic (weights 400/500/600/700), self-hosted as WOFF2 in `fonts/`. |
 | Images | AVIF, plus one PNG for the social preview. |
 | Hosting | GitHub Pages. See [Deployment](#deployment). |
 
@@ -80,7 +80,7 @@ If you're picking this project up to maintain it, the sections you most need are
 ├── product.css         product.html styles
 ├── theme.css           Final theme, interaction, motion and shared refinements
 │
-├── fonts/              Readex Pro WOFF2 files
+├── fonts/              IBM Plex Sans Arabic WOFF2 files
 └── imgs/               Logo, favicon, hero and login images, og-image.png
 ```
 
@@ -200,7 +200,7 @@ The live site is at `https://mo7amedxv.github.io/jadwaly/` (the same URL appears
 
 There's no `LICENSE` file. The earlier README carried "© 2026 Jadwaly — all rights reserved", so assume the code and assets are proprietary unless the owner says otherwise.
 
-Third-party pieces: Font Awesome Free 6.5.1 (icons under CC BY 4.0; keep the attribution comment in `index.html`), the Readex Pro font files in `fonts/` (check their license before redistributing), and the Supabase JS client, loaded from CDN.
+Third-party pieces: Font Awesome Free 6.5.1 (icons under CC BY 4.0; keep the attribution comment in `index.html`), the IBM Plex Sans Arabic font files in `fonts/` (check their license before redistributing), and the Supabase JS client, loaded from CDN.
 
 Maintained by [@mo7amedxv](https://github.com/mo7amedxv).
 

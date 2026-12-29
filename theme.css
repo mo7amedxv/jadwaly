@@ -103,85 +103,67 @@
   color: var(--c-text-2);
 }
 
+
 @font-face {
-  font-family: "JD Display";
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/alexandria-arabic-600-normal.woff2) format("woff2");
-  unicode-range:
-    U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
-}
-@font-face {
-  font-family: "JD Display";
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/alexandria-latin-600-normal.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F, U+20AC;
-}
-@font-face {
-  font-family: "JD Display";
-  font-weight: 700;
-  font-display: swap;
-  src: url(fonts/alexandria-arabic-700-normal.woff2) format("woff2");
-  unicode-range:
-    U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
-}
-@font-face {
-  font-family: "JD Display";
-  font-weight: 700;
-  font-display: swap;
-  src: url(fonts/alexandria-latin-700-normal.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F, U+20AC;
-}
-@font-face {
-  font-family: "JD Text";
+  font-family: "IBM Plex Sans Arabic";
   font-weight: 400;
   font-display: swap;
   src: url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");
-  unicode-range:
-    U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
 }
 @font-face {
-  font-family: "JD Text";
+  font-family: "IBM Plex Sans Arabic";
   font-weight: 400;
   font-display: swap;
   src: url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");
   unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F, U+20AC;
 }
 @font-face {
-  font-family: "JD Text";
+  font-family: "IBM Plex Sans Arabic";
   font-weight: 500;
   font-display: swap;
   src: url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2");
-  unicode-range:
-    U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
 }
 @font-face {
-  font-family: "JD Text";
+  font-family: "IBM Plex Sans Arabic";
   font-weight: 500;
   font-display: swap;
   src: url(fonts/ibm-plex-sans-arabic-latin-500-normal.woff2) format("woff2");
   unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F, U+20AC;
 }
 @font-face {
-  font-family: "JD Text";
+  font-family: "IBM Plex Sans Arabic";
   font-weight: 600;
   font-display: swap;
   src: url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");
-  unicode-range:
-    U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
 }
 @font-face {
-  font-family: "JD Text";
+  font-family: "IBM Plex Sans Arabic";
   font-weight: 600;
   font-display: swap;
   src: url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2");
   unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F, U+20AC;
 }
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F, U+20AC;
+}
 
 :root {
-  --font: "JD Text", Tahoma, sans-serif;
-  --font-display: "JD Display", "JD Text", Tahoma, sans-serif;
+  --font: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --font-display: var(--font);
   --paper: #f7f7f7;
   --c-soft: #f8e9ee;
   --c-text: #272125;
@@ -190,9 +172,9 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 12px;
-  --fs-sm: 0.84rem;
-  --fs-md: 0.95rem;
-  --fs-lg: 1.05rem;
+  --fs-sm: 0.9rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
 }
 html body {
   background: var(--c-surface);
@@ -818,19 +800,10 @@ body.login-page button {
   }
 }
 
-:root,
-body {
-  --font: "JD Text", Tahoma, sans-serif !important;
-}
-body,
-body *:not(h1, h2, h1 *, h2 *, svg, svg *) {
-  font-family: "JD Text", Tahoma, sans-serif !important;
-}
 h1,
 h2,
 h1 *,
 h2 * {
-  font-family: "JD Display", "JD Text", Tahoma, sans-serif !important;
   line-height: 1.4;
 }
 .grid-empty a {
@@ -850,7 +823,7 @@ label,
 input,
 select,
 textarea {
-  font-weight: 500 !important;
+  font-weight: 400 !important;
 }
 p,
 li,
@@ -877,7 +850,7 @@ button,
 
 #how .container,
 #faq .faq-layout {
-  display: block !important;
+  display: block;
 }
 #how .container > *,
 #faq .faq-layout > * {
@@ -894,34 +867,15 @@ button,
   margin-inline: auto;
 }
 
-@font-face {
-  font-family: "Cairo";
-  font-weight: 200 1000;
-  font-display: swap;
-  src: url(fonts/cairo-arabic-wght-normal.woff2) format("woff2");
-  unicode-range:
-    U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
-}
-@font-face {
-  font-family: "Cairo";
-  font-weight: 200 1000;
-  font-display: swap;
-  src: url(fonts/cairo-latin-wght-normal.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F, U+20AC;
-}
-body,
-body *:not(svg, svg *) {
-  font-family: "Cairo", Tahoma, sans-serif !important;
-}
 
 body .site-footer {
-  background: var(--paper) !important;
-  color: #272125 !important;
+  background: var(--paper);
+  color: #272125;
   padding-block: 48px 24px;
 }
 body .site-footer * {
   border-color: transparent !important;
-  color: #272125 !important;
+  color: #272125;
 }
 body .site-footer hr {
   display: none;
@@ -939,15 +893,15 @@ body .site-footer a:hover {
 }
 
 body .faq-section :is(.faq-list, .faq-item, details):first-of-type {
-  border-top: 0 !important;
+  border-top: 0;
 }
 body .faq-section .faq-list {
-  border: 0 !important;
+  border: 0;
 }
 
 @media (min-width: 900px) {
   body #pdf-grid:not(:has(.pcard--featured)) {
-    grid-template-columns: 1fr 1fr !important;
+    grid-template-columns: 1fr 1fr;
     gap: 24px;
   }
   body #pdf-grid:not(:has(.pcard--featured)) .pcard {
@@ -976,13 +930,13 @@ html {
   scroll-padding-top: 96px;
 }
 body > header {
-  position: sticky !important;
+  position: sticky;
   top: 12px;
   z-index: 100;
   width: min(1200px, 100% - 24px);
-  margin: 12px auto !important;
+  margin: 12px auto;
   background: transparent !important;
-  border: 1px solid var(--c-line) !important;
+  border: 1px solid var(--c-line);
   border-radius: 16px;
   box-shadow: 0 3px 10px rgb(39 33 37 / 0.08);
 }
@@ -1024,14 +978,14 @@ body .site-footer .sf-top {
   gap: 32px;
 }
 body .site-footer .sf-main {
-  display: grid !important;
+  display: grid;
   grid-template-columns: 1.6fr repeat(3, 1fr);
   gap: 32px;
   align-items: start;
   width: 100%;
 }
 body .site-footer .sf-main > * {
-  grid-column: auto !important;
+  grid-column: auto;
   margin: 0;
   padding: 0;
 }
@@ -1051,42 +1005,17 @@ body .site-footer .sf-bottom {
     grid-template-columns: 1fr 1fr;
   }
   body .site-footer .sf-brand {
-    grid-column: 1/-1 !important;
+    grid-column: 1/-1;
   }
 }
 
-@font-face {
-  font-family: "PoppinsLatin";
-  font-weight: 100 500;
-  font-display: swap;
-  src: url(fonts/poppins-latin-500-normal.woff2) format("woff2");
-  unicode-range: U+0041-005A, U+0061-007A;
-}
-@font-face {
-  font-family: "PoppinsLatin";
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/poppins-latin-600-normal.woff2) format("woff2");
-  unicode-range: U+0041-005A, U+0061-007A;
-}
-@font-face {
-  font-family: "PoppinsLatin";
-  font-weight: 700 900;
-  font-display: swap;
-  src: url(fonts/poppins-latin-700-normal.woff2) format("woff2");
-  unicode-range: U+0041-005A, U+0061-007A;
-}
-body,
-body *:not(svg, svg *) {
-  font-family: "PoppinsLatin", "Cairo", Tahoma, sans-serif !important;
-}
 
 body > header {
   top: 16px;
-  margin-top: 16px !important;
+  margin-top: 16px;
 }
 body > header .container {
-  padding: 14px 28px !important;
+  padding: 14px 28px;
 }
 body > header .site-nav a:not(.nav-cta)[href="#"]::before,
 body > header .site-nav a:not(.nav-cta)[href="index.html"]::before {
@@ -1164,30 +1093,30 @@ body > header .site-nav a:not(.nav-cta)[href$="account.html"]::before {
 body > header + * .hero:first-child,
 body > header ~ .hero,
 body > header ~ main > .hero:first-child {
-  margin-top: -112px !important;
-  padding-top: 152px !important;
+  margin-top: -112px;
+  padding-top: 152px;
 }
 @media (max-width: 899px) {
   body > header .container {
-    padding: 12px 18px !important;
+    padding: 12px 18px;
   }
 }
 @media (max-width: 860px) {
   body > header {
-    position: sticky !important;
-    top: 0 !important;
+    position: sticky;
+    top: 0;
     z-index: 1000;
     width: 100%;
-    margin: 0 !important;
-    border: 0 !important;
-    border-bottom: 1px solid var(--c-line) !important;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--c-line);
     border-radius: 0;
     box-shadow: none;
   }
   body > header ~ .hero,
   body > header ~ main > .hero:first-child {
-    margin-top: 0 !important;
-    padding-top: 0 !important;
+    margin-top: 0;
+    padding-top: 0;
   }
 }
 
@@ -1197,11 +1126,11 @@ body > header .site-nav a:not(.nav-cta)::before {
 
 body > header .site-nav a::after,
 body .site-footer .sf-up span {
-  display: none !important;
+  display: none;
 }
 
 .curricula-marquee span > svg {
-  display: none !important;
+  display: none;
 }
 .curricula-marquee span:has(> svg)::before {
   content: "INT";
@@ -1213,7 +1142,7 @@ body .site-footer .sf-up span {
   border-radius: 50%;
   background: #f8e8ee;
   color: #a3144c;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   vertical-align: middle;
 }
@@ -1234,9 +1163,9 @@ body :is(.pcard, .tcard, .article-card, .oc),
 body #courses .pcard,
 body #pdf-grid .pcard {
   box-shadow: none;
-  background: var(--c-surface) !important;
-  border-radius: 16px !important;
-  padding: 20px !important;
+  background: var(--c-surface);
+  border-radius: 16px;
+  padding: 20px;
   transition:
     transform 0.15s,
     border-color 0.15s;
@@ -1276,49 +1205,49 @@ body #pdf-grid .pcard--featured .pcard-badge {
 }
 
 .curricula-marquee span:has(use[href="#fl-egypt"])::before {
-  content: "" !important;
+  content: "";
   width: 30px;
   height: 20px;
   border-radius: 4px;
   border: 1px solid var(--c-line);
   background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%23ce1126%22%20d%3D%22M0%200h30v7H0z%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%206.6h30v6.8H0z%22/%3E%3Cpath%20d%3D%22M0%2013.4h30V20H0z%22/%3E%3Cpath%20fill%3D%22%23c09300%22%20d%3D%22M13%208.2l2%201%202-1-.6%203.6h-2.8z%22/%3E%3C/svg%3E")
-    center/cover no-repeat !important;
+    center/cover no-repeat;
 }
 .curricula-marquee span:has(use[href="#ic-gulf"])::before {
-  content: "" !important;
+  content: "";
   width: 30px;
   height: 20px;
   border-radius: 4px;
   border: 1px solid var(--c-line);
   background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%23006c35%22%20d%3D%22M0%200h30v20H0z%22/%3E%3Ctext%20x%3D%2215%22%20y%3D%2214%22%20font-size%3D%2214%22%20font-family%3D%22Tahoma%2Csans-serif%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%D8%B9%3C/text%3E%3C/svg%3E")
-    center/cover no-repeat !important;
+    center/cover no-repeat;
 }
 .curricula-marquee span:has(use[href="#fl-uk"])::before {
-  content: "" !important;
+  content: "";
   width: 30px;
   height: 20px;
   border-radius: 4px;
   border: 1px solid var(--c-line);
   background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%23012169%22%20d%3D%22M0%200h30v20H0z%22/%3E%3Cpath%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20d%3D%22M0%200l30%2020M30%200L0%2020%22/%3E%3Cpath%20stroke%3D%22%23c8102e%22%20stroke-width%3D%221.6%22%20d%3D%22M0%200l30%2020M30%200L0%2020%22/%3E%3Cpath%20stroke%3D%22%23fff%22%20stroke-width%3D%226.6%22%20d%3D%22M15%200v20M0%2010h30%22/%3E%3Cpath%20stroke%3D%22%23c8102e%22%20stroke-width%3D%224%22%20d%3D%22M15%200v20M0%2010h30%22/%3E%3C/svg%3E")
-    center/cover no-repeat !important;
+    center/cover no-repeat;
 }
 .curricula-marquee span:has(use[href="#fl-us"])::before {
-  content: "" !important;
+  content: "";
   width: 30px;
   height: 20px;
   border-radius: 4px;
   border: 1px solid var(--c-line);
   background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h30v20H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%200.00h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%203.08h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%206.15h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%209.23h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%2012.31h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%2015.38h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%2018.46h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%233c3b6e%22%20d%3D%22M0%200h13v11H0z%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E")
-    center/cover no-repeat !important;
+    center/cover no-repeat;
 }
 .curricula-marquee span:has(use[href="#ic-globe"])::before {
-  content: "" !important;
+  content: "";
   width: 30px;
   height: 20px;
   border-radius: 4px;
   border: 1px solid var(--c-line);
   background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%232641b7%22%20d%3D%22M0%200h30v20H0z%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.2%22%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2210%22%20r%3D%227%22/%3E%3Cellipse%20cx%3D%2215%22%20cy%3D%2210%22%20rx%3D%223.2%22%20ry%3D%227%22/%3E%3Cpath%20d%3D%22M8%2010h14%22/%3E%3C/g%3E%3C/svg%3E")
-    center/cover no-repeat !important;
+    center/cover no-repeat;
 }
 
 @media (max-width: 640px) {
@@ -1339,7 +1268,7 @@ body #pdf-grid .pcard--featured .pcard-badge {
     border: 1px solid var(--c-line);
     border-radius: 10px;
     background: var(--c-surface);
-    font-size: 0.82rem;
+    font-size: 0.875rem;
     line-height: 1.45;
     text-align: center;
   }
@@ -1375,7 +1304,7 @@ body .pcard-media img {
 }
 
 body .tips-section .container {
-  display: block !important;
+  display: block;
 }
 body .tips-section .section-title {
   max-width: none;
@@ -1384,17 +1313,17 @@ body .tips-section .section-title {
   position: static;
 }
 body .tips-section .tips-grid {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
-  grid-template-rows: none !important;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-rows: none;
   gap: 20px;
 }
 body .tips-section .tips-card {
-  grid-area: auto !important;
-  border: none !important;
+  grid-area: auto;
+  border: none;
   background: var(--c-surface);
   border-radius: 16px;
-  padding: 24px !important;
+  padding: 24px;
   margin: 0;
 }
 body .tips-section .tips-title {
@@ -1416,7 +1345,7 @@ body .site-footer .sf-bottom {
   margin-top: 8px;
 }
 body .site-footer a.sf-up {
-  display: inline-flex !important;
+  display: inline-flex;
   white-space: nowrap;
 }
 .sf-bottom .sf-up:hover {
@@ -1429,7 +1358,7 @@ body #pdf-grid .pcard {
   box-shadow: none;
 }
 body .tcard {
-  border: 1px solid var(--c-line) !important;
+  border: 1px solid var(--c-line);
 }
 body :is(#school, #extra) .pcard {
   background: var(--c-card) !important;
@@ -1450,7 +1379,7 @@ body #pdf-grid .pcard--featured {
   border-color: color-mix(in srgb, var(--c-action) 22%, var(--c-surface));
 }
 body #articles .tips-card {
-  border: 0 !important;
+  border: 0;
   box-shadow:
     0 1px 3px 0 rgb(0 0 0 / 0.05),
     0 1px 2px -1px rgb(0 0 0 / 0.05);
@@ -1566,7 +1495,7 @@ body :is(#courses, #school, #extra, .svc-section) {
   padding-block-start: 0 !important;
 }
 body :is(#school, #extra) {
-  background: var(--c-surface) !important;
+  background: var(--c-surface);
 }
 body .section-title {
   margin-block-end: 24px !important;
@@ -1593,7 +1522,7 @@ body .section-title p {
     padding-block: 40px !important;
   }
   body :is(#courses, #school, #extra, .svc-section) {
-    padding-block-start: 0 !important;
+    padding-block-start: 0;
   }
   body .section-title {
     margin-block-end: 20px !important;
@@ -1635,9 +1564,9 @@ body .slider-btn:disabled {
 }
 
 body > header .header-cta {
-  background: transparent !important;
-  color: var(--c-action) !important;
-  border: 1px solid var(--c-action) !important;
+  background: transparent;
+  color: var(--c-action);
+  border: 1px solid var(--c-action);
 }
 body .pcard:not(.pcard--featured) .pcard-btn {
   background: var(--c-soft);
@@ -1730,7 +1659,7 @@ body .cta-reg {
 }
 body .cta-reg::before {
   content: "";
-  display: block !important;
+  display: block;
   position: absolute;
   inset: auto 0 calc(100% - 1px) !important;
   height: 56px !important;
@@ -1758,7 +1687,7 @@ body .cta-reg {
   overflow: visible;
 }
 body .cta-reg::before {
-  display: none !important;
+  display: none;
 }
 body .cta-reg__grid {
   display: block;
@@ -1811,7 +1740,7 @@ body .maker__text p {
   line-height: 1.8;
 }
 body .site-footer .maker__text p {
-  color: var(--c-text-2) !important;
+  color: var(--c-text-2);
 }
 body .maker__text .maker__role {
   margin: 0;
@@ -1836,7 +1765,7 @@ body .site-footer a.maker__wa {
 }
 body .site-footer a.maker__wa,
 body .site-footer a.maker__wa * {
-  color: #fff !important;
+  color: #fff;
 }
 body .site-footer a.maker__wa:hover {
   background: var(--c-wa-hover);
@@ -1907,7 +1836,7 @@ body .maker__links .icon {
   flex: none;
 }
 body .site-footer a.sf-up {
-  background: transparent !important;
+  background: transparent;
 }
 
 /* Curricula: titled row of flat chips */
@@ -2054,3 +1983,18 @@ body:has(> header.top) { display: flow-root; }
 body #app.wrap .hero h1 { font-size: 2rem; line-height: 1.4; overflow-wrap: anywhere; }
 body #orders.ogrid:has(> .empty) { border: 0; padding: 0; background: none; }
 body #orders.ogrid > .empty { padding-block: 48px; border: 1px solid var(--c-line); border-radius: 16px; }
+
+button,
+input,
+select,
+textarea,
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font);
+}
+
+html {
+  font-size: 106.25%;
+}
