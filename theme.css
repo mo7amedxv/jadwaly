@@ -1768,7 +1768,7 @@ body .cta-reg__body {
   margin: 0;
   padding: 48px 24px;
   text-align: center;
-  background: var(--c-surface);
+  background: var(--c-white);
   border: 1px solid var(--c-line);
   border-radius: 16px;
 }
