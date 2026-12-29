@@ -2136,3 +2136,15 @@ body .product-grid .pcard .pcard-media:has(img) .pcard-badge {
     min-width: 0;
   }
 }
+
+/* Account page: the header's top margin must not add scroll height */
+body:has(> header.top) { display: flow-root; }
+body #app.wrap .hero h1 { font-size: 2rem; line-height: 1.4; overflow-wrap: anywhere; }
+body #orders.ogrid:has(> .empty) { border: 0; padding: 0; background: none; }
+body #orders.ogrid > .empty { padding-block: 48px; border: 1px solid var(--c-line); border-radius: 16px; }
+
+/* Product page: related cards match the home cards */
+body .pd-rcard { padding: 0; }
+body .pd-rcard img { height: 220px; aspect-ratio: auto; border-radius: 0; clip-path: none; }
+body .pd-rcard div { align-items: flex-start; text-align: start; gap: 8px; padding: 16px 20px 20px; }
+body .pd-rcard span { margin-block-start: auto; font-size: 1.25rem; }
