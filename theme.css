@@ -185,10 +185,10 @@
 :root {
   --font: "JD Text", Tahoma, sans-serif;
   --font-display: "JD Display", "JD Text", Tahoma, sans-serif;
-  --paper: #fbf8f4;
-  --c-section: #f5f0ea;
+  --paper: #fdfdfc;
+  --c-section: #f8f7f4;
   --c-soft: #f8e9ee;
-  --c-line: #e9e1d9;
+  --c-line: #e8e7e3;
   --c-text: #272125;
   --c-text-2: #554b4f;
   --c-muted: #6f6468;
@@ -1007,7 +1007,7 @@ body *:not(svg, svg *) {
 }
 
 body .site-footer {
-  background: linear-gradient(180deg, #fcf0f4 0, #f5f1ec 88px) !important;
+  background: linear-gradient(180deg, #fcf0f4 0, var(--c-section) 88px) !important;
   color: #272125 !important;
   padding-block: 48px 24px;
 }
@@ -1074,7 +1074,7 @@ body > header {
   width: min(1200px, 100% - 24px);
   margin: 12px auto !important;
   background: transparent !important;
-  border: 1px solid #eae3de !important;
+  border: 1px solid var(--c-line) !important;
   border-radius: 16px;
   box-shadow: 0 3px 10px rgb(39 33 37 / 0.08);
 }
@@ -1272,7 +1272,7 @@ body > header ~ main > .hero:first-child {
     width: 100%;
     margin: 0 !important;
     border: 0 !important;
-    border-bottom: 1px solid #eae3de !important;
+    border-bottom: 1px solid var(--c-line) !important;
     border-radius: 0;
     box-shadow: none;
   }
@@ -1340,7 +1340,7 @@ body #pdf-grid .pcard--featured {
 body :is(.pcard, .tcard, .article-card, .oc),
 body #courses .pcard,
 body #pdf-grid .pcard {
-  background: #f5f0ec !important;
+  background: var(--c-section) !important;
   box-shadow: none;
   border-radius: 16px !important;
   padding: 20px !important;
@@ -1372,7 +1372,7 @@ body #pdf-grid .pcard--featured .pcard-badge {
   width: 30px;
   height: 20px;
   border-radius: 4px;
-  border: 1px solid #e2dbd5;
+  border: 1px solid var(--c-line);
   background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%23ce1126%22%20d%3D%22M0%200h30v7H0z%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%206.6h30v6.8H0z%22/%3E%3Cpath%20d%3D%22M0%2013.4h30V20H0z%22/%3E%3Cpath%20fill%3D%22%23c09300%22%20d%3D%22M13%208.2l2%201%202-1-.6%203.6h-2.8z%22/%3E%3C/svg%3E")
     center/cover no-repeat !important;
 }
@@ -1381,7 +1381,7 @@ body #pdf-grid .pcard--featured .pcard-badge {
   width: 30px;
   height: 20px;
   border-radius: 4px;
-  border: 1px solid #e2dbd5;
+  border: 1px solid var(--c-line);
   background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%23006c35%22%20d%3D%22M0%200h30v20H0z%22/%3E%3Ctext%20x%3D%2215%22%20y%3D%2214%22%20font-size%3D%2214%22%20font-family%3D%22Tahoma%2Csans-serif%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%D8%B9%3C/text%3E%3C/svg%3E")
     center/cover no-repeat !important;
 }
@@ -1390,7 +1390,7 @@ body #pdf-grid .pcard--featured .pcard-badge {
   width: 30px;
   height: 20px;
   border-radius: 4px;
-  border: 1px solid #e2dbd5;
+  border: 1px solid var(--c-line);
   background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%23012169%22%20d%3D%22M0%200h30v20H0z%22/%3E%3Cpath%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20d%3D%22M0%200l30%2020M30%200L0%2020%22/%3E%3Cpath%20stroke%3D%22%23c8102e%22%20stroke-width%3D%221.6%22%20d%3D%22M0%200l30%2020M30%200L0%2020%22/%3E%3Cpath%20stroke%3D%22%23fff%22%20stroke-width%3D%226.6%22%20d%3D%22M15%200v20M0%2010h30%22/%3E%3Cpath%20stroke%3D%22%23c8102e%22%20stroke-width%3D%224%22%20d%3D%22M15%200v20M0%2010h30%22/%3E%3C/svg%3E")
     center/cover no-repeat !important;
 }
@@ -1399,7 +1399,7 @@ body #pdf-grid .pcard--featured .pcard-badge {
   width: 30px;
   height: 20px;
   border-radius: 4px;
-  border: 1px solid #e2dbd5;
+  border: 1px solid var(--c-line);
   background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h30v20H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%200.00h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%203.08h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%206.15h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%209.23h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%2012.31h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%2015.38h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%2018.46h30v1.54H0z%22/%3E%3Cpath%20fill%3D%22%233c3b6e%22%20d%3D%22M0%200h13v11H0z%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%221.4%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%223.6%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%225.800000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%228.0%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%221.4%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%223.6999999999999997%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%226.0%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%228.299999999999999%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2210.6%22%20cy%3D%2210.200000000000001%22%20r%3D%22.55%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E")
     center/cover no-repeat !important;
 }
@@ -1408,7 +1408,7 @@ body #pdf-grid .pcard--featured .pcard-badge {
   width: 30px;
   height: 20px;
   border-radius: 4px;
-  border: 1px solid #e2dbd5;
+  border: 1px solid var(--c-line);
   background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%232641b7%22%20d%3D%22M0%200h30v20H0z%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.2%22%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2210%22%20r%3D%227%22/%3E%3Cellipse%20cx%3D%2215%22%20cy%3D%2210%22%20rx%3D%223.2%22%20ry%3D%227%22/%3E%3Cpath%20d%3D%22M8%2010h14%22/%3E%3C/g%3E%3C/svg%3E")
     center/cover no-repeat !important;
 }
@@ -1428,7 +1428,7 @@ body #pdf-grid .pcard--featured .pcard-badge {
     white-space: normal;
     padding: 8px 6px;
     gap: 8px;
-    border: 1px solid #eae3de;
+    border: 1px solid var(--c-line);
     border-radius: 10px;
     background: #fff;
     font-size: 0.82rem;
@@ -1553,7 +1553,7 @@ body #articles .tips-card {
 @media (hover: hover) {
   body :is(#pdfs, #courses, #school, #extra) .pcard:hover,
   body .pd-rcard:hover {
-    border-color: #d9cec5;
+    border-color: #d5d3ce;
     box-shadow: 0 4px 12px rgb(39 33 37 / 0.06);
   }
   body #pdf-grid .pcard--featured:hover {
@@ -1874,7 +1874,7 @@ body .cta-reg__actions {
 
 /* Footer */
 body .site-footer:has(.maker) {
-  background: #f5f1ec !important;
+  background: var(--c-section) !important;
 }
 body .site-footer:has(.maker) .sf-top {
   display: block;
@@ -1888,7 +1888,7 @@ body .site-footer .maker {
   align-items: center;
   margin-block: 32px 24px;
   padding-block: 32px;
-  border-block: 1px solid #ddd5cf !important;
+  border-block: 1px solid var(--c-line) !important;
 }
 body .maker__photo {
   width: 88px;
