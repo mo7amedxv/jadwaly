@@ -88,9 +88,11 @@
         </div>
         <ul class="pd-trust">${trust.map(([icon, text]) => `<li>${icon}${esc(text)}</li>`).join("")}</ul>
       </div>
-    </div>
+      <div class="pd-body">
     ${longText ? `<section class="pd-section pd-text"><h2>عن المنتج</h2>${longText}</section>` : ""}
     ${features.length ? `<section class="pd-section"><h2>هتاخدي إيه؟</h2><ul class="pd-features">${features.map((f) => `<li>${icons.check}<span>${esc(f)}</span></li>`).join("")}</ul></section>` : ""}
+      </div>
+    </div>
     ${related.length ? `<section class="pd-section"><h2>ممكن يعجبك كمان</h2><div class="pd-related">${related.map((r) => `
       <a class="pd-rcard" href="${esc(detailsHref(r))}">${r.img ? `<img loading="lazy" src="${esc(r.img)}" alt="${esc(r.name)}" />` : ""}
       <div><b>${esc(r.name)}</b>${r.price ? `<span>${J.fmt.format(r.price)} ج.م</span>` : ""}</div></a>`).join("")}</div></section>` : ""}
