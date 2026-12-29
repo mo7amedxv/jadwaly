@@ -1,14 +1,14 @@
 
 :root {
   --c-white: #ffffff;
-  --c-surface: #ffffff;
-  --c-section: #fbf6f8;
+  --c-surface: #fcfcfc;
+  --c-section: #f3f3f3;
   --c-soft: #fbe9f0;
-  --c-card: #fefefd;
+  --c-card: #fcfcfc;
   --c-text: #272125;
   --c-text-2: #51474d;
   --c-muted: #6f646b;
-  --c-line: #ece4e8;
+  --c-line: #e8e8e8;
   --c-control: #8e8289;
   --c-action: #c0185a;
   --c-action-hover: #a3144c;

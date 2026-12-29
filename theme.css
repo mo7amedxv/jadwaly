@@ -48,7 +48,7 @@
 }
 
 .cta-reg {
-  background-color: var(--c-white);
+  background-color: var(--c-surface);
 }
 .pcard-media,
 .pd-media,
@@ -185,10 +185,8 @@
 :root {
   --font: "JD Text", Tahoma, sans-serif;
   --font-display: "JD Display", "JD Text", Tahoma, sans-serif;
-  --paper: #fdfdfc;
-  --c-section: #f8f7f4;
+  --paper: #f7f7f7;
   --c-soft: #f8e9ee;
-  --c-line: #e8e7e3;
   --c-text: #272125;
   --c-text-2: #554b4f;
   --c-muted: #6f6468;
@@ -200,18 +198,18 @@
   --fs-lg: 1.05rem;
 }
 html body {
-  background: var(--paper);
+  background: var(--c-surface);
   font-family: var(--font);
   line-height: 1.75;
 }
 html body.pd-page {
-  background: var(--paper);
+  background: var(--c-surface);
 }
 body.pd-page header {
-  background: var(--c-white);
+  background: var(--c-surface);
 }
 body.pd-page .site-footer {
-  background: var(--c-white) !important;
+  background: var(--c-surface) !important;
 }
 body.pd-page main {
   position: relative;
@@ -226,7 +224,7 @@ body.pd-page main::before {
   left: 50%;
   width: 100vw;
   transform: translateX(-50%);
-  background: var(--paper);
+  background: var(--c-surface);
   pointer-events: none;
 }
 body.pd-page .pd-wrap:has(.pd-related) {
@@ -236,7 +234,7 @@ body.pd-page .pd-footer {
   max-width: none;
   margin-inline: calc(50% - 50vw);
   padding-inline: max(16px, calc((100vw - 1120px) / 2));
-  background: var(--c-white);
+  background: var(--c-surface);
 }
 body :is(button, input, select, textarea, .faq-section, .pd-page) {
   font-family: var(--font);
@@ -252,7 +250,7 @@ body :focus-visible {
   outline-offset: 2px;
 }
 body header {
-  background: var(--paper);
+  background: var(--c-surface);
   border-bottom: 1px solid var(--c-line);
   box-shadow: none;
 }
@@ -302,7 +300,7 @@ body textarea {
 }
 
 body .hero {
-  background: var(--c-section);
+  background: var(--paper);
 }
 body
   :is(
@@ -318,7 +316,7 @@ body
   background-color: var(--paper);
 }
 body :is(#pdfs, #courses, .faq-section) {
-  background-color: var(--c-white);
+  background-color: var(--c-surface);
 }
 body #pdfs,
 body .testimonials {
@@ -558,7 +556,7 @@ body .pd-section:has(.pd-related) {
   border: 0;
   border-block-start: 1px solid var(--c-line);
   border-radius: 0;
-  background: var(--c-white);
+  background: var(--c-surface);
 }
 @media (max-width: 700px) {
   body .pd-section:has(.pd-related) {
@@ -654,9 +652,6 @@ body .desk .list .card {
   border-block-end: 1px solid var(--c-line);
   border-radius: 0;
   margin: 0;
-}
-body .desk .list .card.pending {
-  background: #fffaf0;
 }
 @media (min-width: 960px) {
   body #app.desk {
@@ -1007,7 +1002,7 @@ body *:not(svg, svg *) {
 }
 
 body .site-footer {
-  background: linear-gradient(180deg, #fcf0f4 0, var(--c-section) 88px) !important;
+  background: var(--paper) !important;
   color: #272125 !important;
   padding-block: 48px 24px;
 }
@@ -1086,11 +1081,11 @@ body > header::before {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: var(--c-white);
+  background: var(--c-surface);
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   body > header::before {
-    background: color-mix(in srgb, var(--c-white) 90%, transparent);
+    background: color-mix(in srgb, var(--c-surface) 90%, transparent);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
@@ -1326,7 +1321,7 @@ body :is(.pcard, .tcard, .article-card, .oc),
 body #courses .pcard,
 body #pdf-grid .pcard {
   box-shadow: none;
-  background: #fff !important;
+  background: var(--c-surface) !important;
   border-radius: 16px !important;
   padding: 20px !important;
   transition:
@@ -1430,7 +1425,7 @@ body #pdf-grid .pcard--featured .pcard-badge {
     gap: 8px;
     border: 1px solid var(--c-line);
     border-radius: 10px;
-    background: #fff;
+    background: var(--c-surface);
     font-size: 0.82rem;
     line-height: 1.45;
     text-align: center;
@@ -1452,7 +1447,7 @@ body #pdf-grid .pcard--featured .pcard-badge {
 body :is(.pcard, .tcard, .article-card),
 body #courses .pcard,
 body #pdf-grid .pcard {
-  background: #fff !important;
+  background: var(--c-surface) !important;
   transition: none;
 }
 body :is(#pdfs, #courses) .pcard,
@@ -1484,7 +1479,7 @@ body .tips-section .tips-grid {
 body .tips-section .tips-card {
   grid-area: auto !important;
   border: none !important;
-  background: #fff;
+  background: var(--c-surface);
   border-radius: 16px;
   padding: 24px !important;
   margin: 0;
@@ -1498,7 +1493,7 @@ body .site-footer .sf-up {
   gap: 8px;
   padding: 8px 16px;
   border-radius: 12px;
-  background: #fff;
+  background: var(--c-surface);
   text-decoration: none;
 }
 body .site-footer .sf-up svg {
@@ -1553,7 +1548,7 @@ body #articles .tips-card {
 @media (hover: hover) {
   body :is(#pdfs, #courses, #school, #extra) .pcard:hover,
   body .pd-rcard:hover {
-    border-color: #d5d3ce;
+    border-color: #d6d6d6;
     box-shadow: 0 4px 12px rgb(39 33 37 / 0.06);
   }
   body #pdf-grid .pcard--featured:hover {
@@ -1659,7 +1654,7 @@ body :is(#courses, #school, #extra, .svc-section) {
   padding-block-start: 0 !important;
 }
 body :is(#school, #extra) {
-  background: #fff !important;
+  background: var(--c-surface) !important;
 }
 body .section-title {
   margin-block-end: 24px !important;
@@ -1779,7 +1774,7 @@ body .pdf-products::before {
   pointer-events: none;
 }
 body .pdf-products::before {
-  background: #fff;
+  background: var(--c-surface);
 }
 @media (max-width: 700px) {
   body .pdf-products::before {
@@ -1861,7 +1856,7 @@ body .cta-reg__body {
   margin: 0;
   padding: 48px 24px;
   text-align: center;
-  background: #fff;
+  background: var(--c-surface);
   border: 1px solid var(--c-line);
   border-radius: 16px;
 }
@@ -1873,9 +1868,6 @@ body .cta-reg__actions {
 }
 
 /* Footer */
-body .site-footer:has(.maker) {
-  background: var(--c-section) !important;
-}
 body .site-footer:has(.maker) .sf-top {
   display: block;
 }
@@ -2028,7 +2020,7 @@ body .curricula-marquee .track span {
   gap: 10px;
   min-height: 48px;
   padding: 8px 18px;
-  background: #fff;
+  background: var(--c-surface);
   border: 1px solid var(--c-line);
   border-radius: 12px;
 }

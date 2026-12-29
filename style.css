@@ -36,7 +36,7 @@ img {
 
 body {
   font-family: var(--font);
-  background-color: var(--c-white);
+  background-color: var(--c-surface);
   direction: rtl;
   line-height: 1.8;
   color: var(--c-text);
@@ -58,7 +58,7 @@ body {
 }
 
 header {
-  background-color: color-mix(in srgb, var(--c-white) 95%, transparent);
+  background-color: color-mix(in srgb, var(--c-surface) 95%, transparent);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -100,7 +100,6 @@ header ul {
 
 .hero {
   --hero-accent: var(--c-action);
-  background-color: #fdf6f2;
   container-type: inline-size;
 }
 .hero-content {
@@ -303,7 +302,7 @@ header ul {
   inset-inline-start: var(--space-sm);
   padding: 0.1rem var(--space-sm);
   border-radius: var(--radius-sm);
-  background-color: var(--c-white);
+  background-color: var(--c-surface);
   color: var(--c-action);
   font-size: var(--fs-sm);
   font-weight: var(--fw-bold);
@@ -722,7 +721,7 @@ header ul {
 
 @media (max-width: 768px) {
   header {
-    background-color: var(--c-white);
+    background-color: var(--c-surface);
   }
   header .container {
     padding-inline: 1rem;
@@ -940,7 +939,7 @@ header {
 
 .faq-section {
   padding: 70px 0;
-  background: var(--c-white);
+  background: var(--c-surface);
 }
 .faq-layout {
   display: grid;
@@ -961,7 +960,7 @@ header {
 
 .faq-list {
   counter-reset: q;
-  background: var(--c-white);
+  background: var(--c-surface);
   border: 1px solid var(--c-line);
   border-radius: 24px;
   overflow: hidden;
@@ -1088,7 +1087,7 @@ header {
   display: flex;
   flex-direction: column;
   padding: 32px 24px 28px;
-  background: var(--c-white);
+  background: var(--c-surface);
   border: 1px solid var(--c-line);
   border-radius: 24px;
   overflow: hidden;
@@ -1285,7 +1284,7 @@ header {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   font-family: "Readex Pro Arabic", Tahoma, sans-serif;
   color: var(--c-text);
-  background: var(--c-white);
+  background: var(--c-surface);
 }
 .login-page .side {
   background: var(--c-band);
@@ -1298,7 +1297,7 @@ header {
 }
 .login-page .side .logo {
   align-self: flex-start;
-  background: var(--c-white);
+  background: var(--c-surface);
   padding: 0.5rem 0.9rem;
   border-radius: var(--radius-md);
 }
@@ -1418,7 +1417,7 @@ header {
   border-radius: 0.75rem;
   font: inherit;
   color: var(--c-text);
-  background: var(--c-white);
+  background: var(--c-surface);
   transition: border-color 0.2s;
 }
 .login-page input:hover {
@@ -1888,7 +1887,7 @@ header {
     padding-bottom: max(var(--space-lg), env(safe-area-inset-bottom));
     overflow-y: auto;
     overscroll-behavior: contain;
-    background-color: var(--c-white);
+    background-color: var(--c-surface);
     box-shadow: -16px 0 40px color-mix(in srgb, var(--c-text) 18%, transparent);
     transform: translateX(100%);
     visibility: hidden;
@@ -2277,7 +2276,7 @@ header {
   padding: 0 1rem;
   border: 1.5px solid var(--c-control);
   border-radius: 0.75rem;
-  background: var(--c-white);
+  background: var(--c-surface);
   color: var(--c-text);
   font: inherit;
   transition:
@@ -2323,7 +2322,7 @@ header {
   padding: 0.55rem 1.1rem;
   border: 1.5px solid var(--c-control);
   border-radius: var(--radius-lg);
-  background: var(--c-white);
+  background: var(--c-surface);
   color: var(--c-text);
   transition:
     background-color 0.2s,
@@ -2482,7 +2481,7 @@ header {
   position: relative;
   overflow-x: clip;
   padding-block: var(--space-xxl);
-  background-color: color-mix(in srgb, var(--cta-accent) 5%, var(--c-white));
+  background-color: color-mix(in srgb, var(--cta-accent) 5%, var(--c-surface));
 }
 .cta-reg__grid {
   display: grid;
@@ -2691,7 +2690,7 @@ header {
 
 
 header {
-  background-color: color-mix(in srgb, var(--c-white) 96%, transparent);
+  background-color: color-mix(in srgb, var(--c-surface) 96%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--c-text) 6%, transparent);
   transition:
     box-shadow 200ms ease,
@@ -2714,7 +2713,7 @@ header .site-nav a:focus-visible {
 
 @media (min-width: 769px) {
   header {
-    background-color: color-mix(in srgb, var(--c-white) 97%, transparent);
+    background-color: color-mix(in srgb, var(--c-surface) 97%, transparent);
   }
   header .site-nav {
     margin-inline: auto;
@@ -2879,28 +2878,28 @@ header .logo-svg {
 }
 .steps-section {
   background: var(--c-section);
-  --wv-from: var(--c-white);
+  --wv-from: var(--c-surface);
 }
 .method-section {
   --wv-from: var(--c-section);
 }
 #pdfs {
   background: var(--c-section);
-  --wv-from: var(--c-white);
+  --wv-from: var(--c-surface);
 }
 #courses {
   --wv-from: var(--c-section);
 }
 #school {
   background: var(--c-section);
-  --wv-from: var(--c-white);
+  --wv-from: var(--c-surface);
 }
 #extra {
   --wv-from: var(--c-section);
 }
 .testimonials {
   background: var(--c-section);
-  --wv-from: var(--c-white);
+  --wv-from: var(--c-surface);
 }
 .svc-section {
   background: var(--c-section);
@@ -2914,7 +2913,7 @@ header .logo-svg {
   --wv-from: var(--c-section);
 }
 .cta-reg {
-  --wv-from: var(--c-white);
+  --wv-from: var(--c-surface);
 }
 
 :is(
@@ -2950,7 +2949,7 @@ header .logo-svg {
   top: -1px;
   inset-inline: 0;
   height: var(--wv-h);
-  background: var(--wv-from, var(--c-white));
+  background: var(--wv-from, var(--c-surface));
   pointer-events: none;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V30C1000 62 800 0 600 28S200 58 0 24Z'/%3E%3C/svg%3E")
     0 0 / 100% 100% no-repeat;
@@ -3084,7 +3083,7 @@ header .logo-svg {
   padding: 0;
   border: 1px solid var(--c-line);
   border-radius: 50%;
-  background: var(--c-white);
+  background: var(--c-surface);
   color: var(--c-text);
   cursor: pointer;
   transition:
@@ -3191,8 +3190,8 @@ input, textarea, select, [contenteditable] { -webkit-user-select: text; user-sel
 
 
 header .site-nav a:active, header a[aria-current] { color: var(--c-action); }
-.svc-section { background: var(--c-white); }
-.faq-section { --wv-from: var(--c-white); }
+.svc-section { background: var(--c-surface); }
+.faq-section { --wv-from: var(--c-surface); }
 :is(.cta-bar-box, .site-footer, .m-band, .login-page .side) { --c-focus: var(--c-white); }
 :is(.pcard-btn, .cta-btn, .header-cta, .svc-btn, .cta-inline-link, .pd-btn-primary, .login-page .btn, .cta-reg__btn):active:not(:disabled) { background-color: var(--c-action-press); color: var(--c-on-action); }
 .svc-msg:not(.ok):not(:empty)::before, .login-page .msg:not(.ok):not(:empty)::before { content: "\26A0\FE0E  "; }

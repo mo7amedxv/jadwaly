@@ -108,7 +108,7 @@
 }
 .pd-btn-primary { background: var(--c-action); color: var(--c-white); flex: 1 1 200px; }
 .pd-btn-primary:hover { background: var(--c-action-hover); }
-.pd-btn-ghost { background: var(--c-white); color: var(--c-text); border: 1.5px solid var(--c-control); }
+.pd-btn-ghost { background: var(--c-surface); color: var(--c-text); border: 1.5px solid var(--c-control); }
 .pd-btn-ghost:hover { border-color: var(--c-wa-hover); color: var(--c-wa-hover); }
 .pd-btn:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
 
@@ -221,7 +221,7 @@
     justify-content: space-between;
     gap: var(--space-md);
     padding: 0.7rem var(--space-md) calc(0.7rem + env(safe-area-inset-bottom, 0px));
-    background: color-mix(in srgb, var(--c-white) 96%, transparent);
+    background: color-mix(in srgb, var(--c-surface) 96%, transparent);
     border-top: 1px solid var(--c-line);
     box-shadow: 0 -8px 24px color-mix(in srgb, var(--c-text) 8%, transparent);
   }
