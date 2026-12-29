@@ -1073,10 +1073,27 @@ body > header {
   z-index: 100;
   width: min(1200px, 100% - 24px);
   margin: 12px auto !important;
-  background: #fff !important;
+  background: transparent !important;
   border: 1px solid #eae3de !important;
   border-radius: 16px;
   box-shadow: 0 3px 10px rgb(39 33 37 / 0.08);
+}
+/* Header fill. The blur is on ::before because backdrop-filter on the header
+   itself would trap the fixed mobile menu inside it. */
+body > header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--c-white);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  body > header::before {
+    background: color-mix(in srgb, var(--c-white) 90%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
 }
 body > header .container {
   padding: 8px 16px;
