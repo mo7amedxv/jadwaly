@@ -1,0 +1,78 @@
+/* الطلب في ٣ خطوات + نظام الدراسة */
+body .steps-section .container{display:block}
+body :is(#how,#method) .section-title{text-align:start;margin-bottom:2rem}
+:is(.jd-order,.jd-journey,.jd-formats){list-style:none;margin:0;padding:0;display:grid}
+:is(#how,#method) :is(h3,h4){margin:0 0 .4rem;color:var(--c-text);line-height:1.6;text-align:start}
+:is(#how,#method) p{margin:0;color:var(--c-text-2);font-size:1rem;line-height:1.8;text-align:start}
+#how h3,#method h4{font-size:1.125rem}
+
+/* three steps: one sheet, three columns */
+.jd-order{counter-reset:o;grid-template-columns:repeat(3,1fr);background:var(--c-white);border:1px solid var(--c-line);border-radius:12px}
+.jd-order li{counter-increment:o;padding:1.75rem}
+.jd-order li+li{border-inline-start:1px solid var(--c-line)}
+.jd-order li::before{content:counter(o,arabic-indic);display:block;font-size:3.5rem;font-weight:700;line-height:1.3;color:var(--c-action);margin-bottom:.5rem}
+body #how .jd-help{margin-top:1.25rem}
+.jd-help a{color:var(--c-wa);font-weight:700;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:.5rem .25rem}
+
+/* نظام الدراسة: warm, light */
+body #method{background:#faf7f2}
+#method ol,#method ul{list-style:none;margin:0;padding:0}
+#method :is(h3,h4){margin:0}
+#method h3{font-size:clamp(1.625rem,3vw,2.25rem);line-height:1.5}
+#method h4{font-size:1.1875rem}
+
+/* journey: numbered list beside headline, or beside a photo when one exists */
+.jm-journey{background:var(--c-white);border-radius:28px;overflow:hidden}
+.jm-copy{padding:2.5rem;display:grid;grid-template-columns:1fr 2fr;gap:2rem;align-items:start}
+.jm-copy ol{counter-reset:s;display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
+.jm-copy li{counter-increment:s;display:grid;grid-template-columns:2.5rem 1fr;padding:1.25rem 0;border-top:1px solid #ece4d8}
+.jm-copy li::before{content:counter(s,arabic-indic);grid-row:span 2;font-size:1.75rem;font-weight:700;line-height:1.2;color:var(--c-action)}
+.jm-journey figure{margin:0;position:relative;min-height:22rem}
+.jm-journey img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.jm-journey:has(figure){display:grid;grid-template-columns:1fr 1fr}
+.jm-journey:has(figure) .jm-copy,.jm-journey:has(figure) ol{grid-template-columns:1fr}
+.jm-journey:has(figure) .jm-copy{gap:1rem}
+
+/* formats + stages: two matching sand boxes */
+.jm-pair{margin-top:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.jm-box{background:#f2ebe0;border-radius:28px;padding:2rem 2.5rem}
+.jm-box h3{padding-bottom:1rem}
+.jm-box li{padding:1.125rem 0;border-top:1px solid #ddd1bf}
+.jm-box li:last-child{padding-bottom:0}
+
+@media (max-width:899px){
+  .jm-journey:has(figure),.jm-copy,.jm-pair{grid-template-columns:1fr}
+  .jm-copy{gap:1rem;padding:1.5rem}
+  .jm-journey figure{order:-1;min-height:14rem}
+  .jm-box{padding:1.5rem}
+  .jm-journey,.jm-box{border-radius:20px}
+}
+@media (max-width:639px){
+  .jm-copy ol{grid-template-columns:1fr}
+  .jd-order{grid-template-columns:1fr}
+  .jd-order li{display:grid;grid-template-columns:3rem 1fr;gap:0 .75rem;padding:1.25rem}
+  .jd-order li::before{grid-row:span 2;font-size:2.5rem}
+  .jd-order li+li{border-inline-start:0;border-top:1px solid var(--c-line)}
+}
+
+/* refinement: soft depth and hierarchy */
+body #method{background:#f8f4ed}
+.jm-journey{border-radius:24px;box-shadow:0 1px 2px rgb(92 70 45/.05),0 12px 32px -16px rgb(92 70 45/.14)}
+#method h3{font-weight:700}
+#method h4{font-weight:600;line-height:1.6}
+#method .jm-copy h3{line-height:1.4}
+#method .jm-copy p,#method .jm-box p{font-size:.9375rem;line-height:1.7;color:var(--c-muted)}
+.jm-copy li{grid-template-columns:2.5rem 1fr;column-gap:1rem;padding:1.25rem 0;border-top-color:#f0e9df}
+.jm-copy li::before{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:12px;background:var(--c-soft);font-size:1.25rem;line-height:1;margin-top:.125rem}
+.jm-pair{gap:1.25rem;margin-top:1.25rem}
+.jm-box{display:flex;flex-direction:column;background:#f0e8da;border-radius:24px;padding:.5rem;box-shadow:0 1px 2px rgb(92 70 45/.05),0 10px 24px -18px rgb(92 70 45/.18)}
+#method .jm-box h3{font-size:1.375rem;padding:1rem 1.25rem 1.125rem}
+#method .jm-box ul{flex:1;background:#fdfbf7;border-radius:16px;padding:0 1.25rem}
+.jm-box li{padding:1.125rem 0;border-top:0}
+.jm-box li+li{border-top:1px solid #efe7da}
+.jm-box li:last-child{padding-bottom:1.125rem}
+@media (max-width:899px){
+  .jm-journey,.jm-box{border-radius:20px}
+  .jm-box{padding:.375rem}
+  #method .jm-box ul{border-radius:14px}
+}

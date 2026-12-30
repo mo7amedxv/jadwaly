@@ -84,3 +84,24 @@
     btn.setAttribute("aria-expanded", "false");
   });
 })();
+
+// Mark the header link of the section on screen.
+(function () {
+  var items = Array.prototype.map
+    .call(document.querySelectorAll('#site-nav a[href^="#"]'), function (a) {
+      return { link: a, section: document.getElementById(a.hash.slice(1)) };
+    })
+    .filter(function (x) { return x.section; });
+  if (!items.length) return;
+  function update() {
+    var line = window.innerHeight * 0.35;
+    items.forEach(function (x) {
+      var r = x.section.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) x.link.setAttribute("aria-current", "true");
+      else x.link.removeAttribute("aria-current");
+    });
+  }
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+})();
