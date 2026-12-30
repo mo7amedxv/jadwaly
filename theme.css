@@ -854,7 +854,9 @@ body #pdf-grid .pcard-badge {
   margin-top: 8px;
 }
 
-p,
+p {
+  font-weight: 400 !important;
+}
 li,
 dd {
   font-weight: 600 !important;
@@ -1578,4 +1580,17 @@ pre {
 
 html {
   font-size: 106.25%;
+}
+
+/* Product cards and product page: light text, prices stay strong */
+body :is(.pcard, .pd-main, .pd-related) :is(p, li, dd) {
+  font-weight: 400 !important;
+}
+body :is(.pcard, .pd-main, .pd-related) :is(.pcard-price, .pcard-save, .pd-price, .pd-save, .pd-rprice) {
+  font-weight: 600 !important;
+}
+
+/* Hero paragraph: light */
+body p.hero-subtitle {
+  font-weight: 400 !important;
 }

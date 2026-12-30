@@ -44,10 +44,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ar_EG" />
     <title>جدولي — ملفات للحضانات وكورسات للأطفال والمعلمين</title>
-    <link rel="stylesheet" href="theme.css?v=69" />
+    <link rel="stylesheet" href="theme.css?v=74" />
     <link rel="stylesheet" href="header.css?v=18" />
     <link rel="stylesheet" href="problem.css?v=5" />
     <link rel="stylesheet" href="footer.css?v=1" />
+    <link rel="stylesheet" href="curricula.css?v=5" />
     <link rel="stylesheet" href="sections.css?v=7" />
     <script src="theme.js?v=50"></script>
   </head>
@@ -197,14 +198,9 @@
             <span>بنبدأ من <span class="hero-hl">مستوى طفلك</span></span>
           </h1>
           <p class="hero-subtitle">
-            <span
-              >أكاديمية أونلاين لطفلك من 4 سنين لحد سادسة ابتدائي، بكل
-              المناهج.</span
-            >
-            <span
-              >وللمعلمين وأصحاب الحضانات: ملفات إدارية وتعليمية، وكورسات للتطبيق
-              مع الأطفال.</span
-            >
+            أكاديمية أونلاين لطفلك من 4 سنين لحد سادسة ابتدائي، بكل المناهج.
+            وللمعلمين وأصحاب الحضانات: ملفات إدارية وتعليمية، وكورسات للتطبيق مع
+            الأطفال.
           </p>
           <div class="hero-actions">
             <a href="#pdfs" class="hero-btn hero-btn-primary"
@@ -311,83 +307,23 @@
         </symbol>
       </defs>
     </svg>
-
-    <section class="curricula-marquee" aria-label="المناهج المتاحة">
-      <p class="curricula-title" aria-hidden="true">
-        ملفات وكورسات تناسب منهجك
-      </p>
-      <div class="viewport">
-        <div class="track">
-          <span
-            ><svg class="flag"><use href="#fl-egypt" /></svg>المنهج المصري</span
-          >
-          <span
-            ><svg class="ic"><use href="#ic-gulf" /></svg>المناهج الخليجية
-            والعربية</span
-          >
-          <span
-            ><svg class="flag"><use href="#fl-uk" /></svg>المنهج البريطاني</span
-          >
-          <span
-            ><svg class="flag"><use href="#fl-us" /></svg>المنهج الأمريكي</span
-          >
-          <span
-            ><svg class="ic"><use href="#ic-globe" /></svg>المناهج الدولية</span
-          >
-        </div>
-      </div>
-    </section>
-    <section class="stats-section">
-      <div class="container">
-        <div class="stats-container">
-          <div class="stat-item">
-            <div class="stat-icon">
-              <svg class="icon icon-graduation-cap" aria-hidden="true">
-                <use href="#i-graduation-cap" />
-              </svg>
-            </div>
-            <div class="stat-info">
-              <span class="stat-number">+٣٬٢٠٠</span>
-              <span class="stat-label">دورة مباعة</span>
-            </div>
-          </div>
-
-          <div class="stat-item">
-            <div class="stat-icon">
-              <svg class="icon icon-file-pdf" aria-hidden="true">
-                <use href="#i-file-pdf" />
-              </svg>
-            </div>
-            <div class="stat-info">
-              <span class="stat-number">+١٢٬٥٠٠</span>
-              <span class="stat-label">ملف PDF محمّل</span>
-            </div>
-          </div>
-
-          <div class="stat-item">
-            <div class="stat-icon">
-              <svg class="icon icon-user-check" aria-hidden="true">
-                <use href="#i-user-check" />
-              </svg>
-            </div>
-            <div class="stat-info">
-              <span class="stat-number">+١٬٨٠٠</span>
-              <span class="stat-label">اشتراك نشط</span>
-            </div>
-          </div>
-
-          <div class="stat-item">
-            <div class="stat-icon">
-              <svg class="icon icon-globe" aria-hidden="true">
-                <use href="#i-globe" />
-              </svg>
-            </div>
-            <div class="stat-info">
-              <span class="stat-number">+١٤</span>
-              <span class="stat-label">دولة وصلنا لها</span>
-            </div>
-          </div>
-        </div>
+    <section class="jx" aria-label="أرقام المنصة">
+      <div class="jx-wrap">
+        <ul class="jx-stats" aria-label="أرقام المنصة">
+          <li>
+            <strong class="stat-number">+٣٬٢٠٠</strong><span>دورة مباعة</span>
+          </li>
+          <li>
+            <strong class="stat-number">+١٢٬٥٠٠</strong
+            ><span>ملف PDF محمّل</span>
+          </li>
+          <li>
+            <strong class="stat-number">+١٬٨٠٠</strong><span>اشتراك نشط</span>
+          </li>
+          <li>
+            <strong class="stat-number">+١٤</strong><span>دولة وصلنا لها</span>
+          </li>
+        </ul>
       </div>
     </section>
     <section class="ps" aria-labelledby="ps-title">
@@ -581,6 +517,16 @@
           <p class="section-sub">
             شرح مبسّط ومتابعة مستمرة لمستوى الطفل في المواد الدراسية.
           </p>
+          <div class="jx-curricula">
+            <h3 id="jx-title">المناهج المتاحة</h3>
+            <ul class="jx-list">
+              <li>المنهج المصري</li>
+              <li>المناهج الخليجية والعربية</li>
+              <li>المنهج البريطاني</li>
+              <li>المنهج الأمريكي</li>
+              <li>المناهج الدولية</li>
+            </ul>
+          </div>
         </div>
         <div class="product-grid" id="school-grid"></div>
       </div>
@@ -594,7 +540,6 @@
         <div class="product-grid" id="extra-grid"></div>
       </div>
     </section>
-
     <section class="testimonials">
       <div class="container">
         <div class="section-title">
