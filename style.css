@@ -2370,46 +2370,6 @@ html {
 }
 
 
-.wa-float {
-  display: none;
-}
-@media (max-width: 768px) {
-  .wa-float {
-    position: fixed;
-    inset-inline-end: 1rem;
-    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-    z-index: 900;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    padding: 0.7rem 1.15rem;
-    border-radius: var(--radius-lg);
-    background: var(--c-wa);
-    color: var(--c-white);
-    font-weight: var(--fw-bold);
-    font-size: var(--fs-md);
-    box-shadow: 0 8px 20px color-mix(in srgb, var(--c-wa) 35%, transparent);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(12px);
-    transition:
-      opacity 0.25s ease,
-      transform 0.25s ease,
-      visibility 0.25s;
-  }
-  .wa-float.is-on {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-  }
-  .wa-float .icon-whatsapp {
-    color: var(--c-white);
-    font-size: 1.3rem;
-  }
-}
-
-
-
 .login-page .pw input {
   padding: 0 1rem 0 3rem;
 }
@@ -2568,11 +2528,6 @@ input, textarea, select, [contenteditable] { -webkit-user-select: text; user-sel
     display: none; 
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .wa-float { transition: none; }
-}
-
 
 .svc-section { background: var(--c-surface); }
 .faq-section { --wv-from: var(--c-surface); }

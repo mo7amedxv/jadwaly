@@ -121,32 +121,16 @@ document.querySelectorAll(".product-grid, .tips-grid, .testimonials-grid").forEa
 (function () {
   const header = document.querySelector("header");
   if (!header) return;
-  const update = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  const photo = document.querySelector(".hero-photo");
+  const update = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
+    if (photo) header.classList.toggle("is-floating", photo.getBoundingClientRect().bottom <= header.offsetHeight);
+  };
   window.addEventListener("scroll", update, { passive: true });
   update();
 })();
 
 
-
-(function () {
-  const src = document.querySelector(".header-cta");
-  if (!src) return;
-  const a = document.createElement("a");
-  a.className = "wa-float";
-  a.href = src.href;
-  a.target = "_blank";
-  a.rel = "noopener";
-  a.setAttribute("aria-label", "كلمينا على واتساب (يفتح في نافذة جديدة)");
-  a.innerHTML = '<svg class="icon icon-whatsapp" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>كلمينا</span>';
-  document.body.appendChild(a);
-  let scrolled = false, atFooter = false;
-  const sync = () => a.classList.toggle("is-on", scrolled && !atFooter);
-  addEventListener("scroll", () => { const s = scrollY > 400; if (s !== scrolled) { scrolled = s; sync(); } }, { passive: true });
-  const footer = document.querySelector(".site-footer");
-  if (footer && "IntersectionObserver" in window) {
-    new IntersectionObserver((es) => { atFooter = es.some((e) => e.isIntersecting); sync(); }).observe(footer);
-  }
-})();
 
 // Stat counters (.stat-number)
 (() => {

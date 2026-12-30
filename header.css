@@ -812,3 +812,68 @@ header .logo-svg {
     font-weight: 700;
   }
 }
+
+/* Home page on phones: the header starts flat and floats once the hero photo is scrolled past.
+   Its height never changes, so the page does not jump. */
+@media (max-width: 860px) {
+  body > header.hero-flat {
+    top: 0;
+    width: 100%;
+    margin: 0 auto;
+    border-color: transparent transparent var(--c-line);
+    border-radius: 0;
+    box-shadow: none;
+    transition:
+      top 0.25s ease,
+      width 0.25s ease,
+      border-radius 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  body > header.hero-flat.is-floating {
+    top: 12px;
+    width: calc(100% - 30px);
+    border-color: rgb(255 255 255 / 0.9);
+    border-radius: 999px;
+    box-shadow: 0 0 38px -2px rgb(0 0 0 / 0.08);
+  }
+
+  body > header.hero-flat .header-cta {
+    display: inline-flex;
+    padding-inline: 14px;
+  }
+
+  body > header.hero-flat:not(.top):not(.mast) ~ .hero {
+    margin-top: 0;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  body > header.hero-flat {
+    transition: none;
+  }
+}
+
+/* Phones with the menu button: logo on one side, WhatsApp next to the menu on the other */
+@media (max-width: 768px) {
+  body > header.hero-flat .container {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  body > header.hero-flat .header-cta {
+    grid-area: cta;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 340px) {
+  body > header.hero-flat .header-cta {
+    padding-inline: 10px;
+    font-size: 0.875rem;
+  }
+
+  body > header.hero-flat .header-cta .icon {
+    display: none;
+  }
+}
