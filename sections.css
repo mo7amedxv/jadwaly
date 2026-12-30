@@ -219,9 +219,6 @@ body #method {
 }
 .jm-journey {
   border-radius: 24px;
-  box-shadow:
-    0 1px 2px rgb(92 70 45/0.05),
-    0 12px 32px -16px rgb(92 70 45/0.14);
 }
 #method h3 {
   font-weight: 700;
@@ -266,9 +263,6 @@ body #method {
   background: #f0e8da;
   border-radius: 24px;
   padding: 0.5rem;
-  box-shadow:
-    0 1px 2px rgb(92 70 45/0.05),
-    0 10px 24px -18px rgb(92 70 45/0.18);
 }
 #method .jm-box h3 {
   font-size: 1.375rem;
@@ -307,22 +301,26 @@ body .ps-card p,
 body .jd-order p {
   font-weight: 400 !important;
 }
-body .pcard,
-body .ps-card,
-body .jd-order {
+/* shadow only on buyable cards; borders carry the rest */
+body .pcard {
   box-shadow:
     0 1px 2px rgba(39, 33, 37, 0.05),
     0 12px 28px -12px rgba(39, 33, 37, 0.16) !important;
 }
+body .ps-card,
+body .jd-order,
 body .tcard,
-body .svc-form {
-  box-shadow:
-    0 1px 2px rgba(39, 33, 37, 0.05),
-    0 12px 28px -12px rgba(39, 33, 37, 0.16) !important;
+body .svc-form,
+body .tips-card {
+  box-shadow: none !important;
+}
+body .tips-card,
+body .svc-form,
+body #method .jm-box,
+body #method .jm-journey {
+  border: 1px solid var(--c-line);
 }
 
-body .tips-card {
-  box-shadow:
-    0 1px 2px rgba(39, 33, 37, 0.05),
-    0 12px 28px -12px rgba(39, 33, 37, 0.16) !important;
+body #articles .tips-card {
+  border: 1px solid var(--c-line) !important;
 }

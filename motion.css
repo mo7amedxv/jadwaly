@@ -1,0 +1,65 @@
+/* Scroll-linked motion. CSS only: without support or with reduced motion, the page stays as designed. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* 1. Hero: the photo trails the text slightly */
+    body .hero-photo { overflow: clip; }
+    body .hero-photo img {
+      animation: hero-drift 1ms linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 600px;
+    }
+
+    /* 2. Problem: scattered papers settle into order */
+    .ps-art { view-timeline: --mess block; }
+    .ps-art > * {
+      animation: tidy 1ms ease-in-out both;
+      animation-timeline: --mess;
+      animation-range: cover 30% cover 58%;
+    }
+
+    /* 3. Order steps: a line fills and each number lights up in turn */
+    #how .jd-order { position: relative; view-timeline: --order block; }
+    #how .jd-order::after {
+      content: "";
+      position: absolute;
+      top: -1px;
+      inset-inline: 12px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--c-action);
+      transform-origin: right;
+      animation: fill-x 1ms linear both;
+      animation-timeline: --order;
+      animation-range: cover 20% cover 50%;
+    }
+    #how .jd-order li::before {
+      animation: light 1ms linear both;
+      animation-timeline: --order;
+    }
+    #how .jd-order li:nth-child(1)::before { animation-range: cover 18% cover 24%; }
+    #how .jd-order li:nth-child(2)::before { animation-range: cover 30% cover 36%; }
+    #how .jd-order li:nth-child(3)::before { animation-range: cover 42% cover 48%; }
+
+    @media (max-width: 639px) {
+      #how .jd-order::after {
+        top: 12px;
+        bottom: 12px;
+        inset-inline: -1px auto;
+        width: 3px;
+        height: auto;
+        transform-origin: top;
+        animation-name: fill-y;
+      }
+    }
+  }
+}
+
+@keyframes hero-drift { to { translate: 0 56px; } }
+.ps-art .ps-msg { --x: -24px; }
+.ps-art .ps-msg2 { --x: 24px; }
+@keyframes tidy { to { rotate: 0deg; translate: var(--x, 0px) 0; } }
+@keyframes fill-x { from { scale: 0 1; } }
+@keyframes fill-y { from { scale: 1 0; } }
+@keyframes light { from { opacity: 0.28; } }
+
+@media print { .hero-photo img, .ps-art > *, .jd-order::after, .jd-order li::before { animation: none !important; } }
