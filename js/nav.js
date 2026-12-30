@@ -89,15 +89,21 @@
 (function () {
   var items = Array.prototype.map
     .call(document.querySelectorAll('#site-nav a[href^="#"]'), function (a) {
-      return { link: a, section: document.getElementById(a.hash.slice(1)) };
+      var ids = [a.hash.slice(1)];
+      // The school courses section belongs to the courses link too.
+      if (ids[0] === "courses") ids.push("school");
+      return { link: a, sections: ids.map(function (id) { return document.getElementById(id); }).filter(Boolean) };
     })
-    .filter(function (x) { return x.section; });
+    .filter(function (x) { return x.sections.length; });
   if (!items.length) return;
   function update() {
     var line = window.innerHeight * 0.35;
     items.forEach(function (x) {
-      var r = x.section.getBoundingClientRect();
-      if (r.top <= line && r.bottom > line) x.link.setAttribute("aria-current", "true");
+      var on = x.sections.some(function (section) {
+        var r = section.getBoundingClientRect();
+        return r.top <= line && r.bottom > line;
+      });
+      if (on) x.link.setAttribute("aria-current", "true");
       else x.link.removeAttribute("aria-current");
     });
   }

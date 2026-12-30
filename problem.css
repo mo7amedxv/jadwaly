@@ -25,8 +25,8 @@
 .ps-mini li { display: flex; justify-content: space-between; padding: 6px 12px; border-radius: 8px; background: var(--c-white); font-size: .95rem; }
 .ps-mini li::after { content: "✓"; color: var(--c-ok); font-weight: 700; }
 .ps-card h3 { margin: 0 0 4px; font-size: 1.15rem; color: var(--c-text); }
-.ps-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 2rem; padding-inline: 28px; border-radius: 999px; background: var(--c-action); color: var(--c-on-action); font-weight: 700; text-decoration: none; }
-.ps-cta:hover { background: var(--c-action-hover); }
+.ps-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 2rem; padding-inline: 28px; border-radius: 999px; background: #000; color: #fff; font-weight: 700; text-decoration: none; }
+.ps-cta:hover { background: #222; color: #fff; }
 
 @media (max-width: 800px) {
   .ps-problem, .ps-cards { grid-template-columns: 1fr; }
